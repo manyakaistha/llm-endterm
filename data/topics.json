@@ -1,0 +1,16 @@
+{
+ "held": "2026T2_ET_AN",
+ "tiers": {"A": "Must know", "B": "Should know", "C": "If time allows"},
+ "topics": [
+  {"id": "positions", "name": "Position encodings", "blurb": "Sinusoidal, learned, relative with clipping, RoPE rotations, ALiBi penalties, longer sequences"},
+  {"id": "fastattn", "name": "Fast and sparse attention", "blurb": "Quadratic cost, strided, block, random and global patterns, sparsity, linear and Flash Attention"},
+  {"id": "kvcache", "name": "KV cache, MQA and GQA", "blurb": "Cache size in bytes, shared key and value heads, paged attention"},
+  {"id": "attention", "name": "Attention by hand and masks", "blurb": "Queries, keys and values with numbers, causal and prefix masks, counting scores and links"},
+  {"id": "transformer", "name": "Transformer parts and parameter counts", "blurb": "Weights per layer, batch and layer normalisation, encoder and decoder blocks"},
+  {"id": "decoding", "name": "Decoding: greedy, beam, top-k, top-p", "blurb": "Temperature, nucleus size, which settings give the same text every run"},
+  {"id": "bertgpt", "name": "GPT, BERT and fine-tuning", "blurb": "Causal and masked training, teacher forcing, next-sentence prediction, task heads, zero-shot prompting"},
+  {"id": "t5bart", "name": "T5, BART and training objectives", "blurb": "Span corruption, prefix language modelling, text-to-text labels, adapters, gradual unfreezing"},
+  {"id": "tokenizers", "name": "Tokenizers", "blurb": "BPE merges, WordPiece scores, the best split by log-probability, vocabulary size"},
+  {"id": "data", "name": "Training data and scaling", "blurb": "The C4 cleaning rules, repeated text, token counts, scaling laws"}
+ ]
+}

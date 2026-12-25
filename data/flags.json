@@ -1,0 +1,178 @@
+{
+ "6406531326588": {
+  "drop": true
+ },
+ "6406531529872": {
+  "drop": true
+ },
+ "6406532280227": {
+  "alt": {
+   "lo": -28.25,
+   "hi": -28.1
+  },
+  "note": "The official answer key gives -22 to -19. The matrices and formulas printed in the question give -28.18, as shown below. A sign slip in the rotation is the likely cause, but the key does not explain itself. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406532124845": {
+  "alt": {
+   "L": [
+    "A",
+    "C",
+    "D"
+   ]
+  },
+  "note": "The official answer key says A, B, D. The T5 experiments found the opposite for B and C: training on many tasks at once did not help every task, while training on many tasks and then fine-tuning on one did well. So A, C, D is the answer the evidence supports. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531863546": {
+  "alt": {
+   "L": [
+    "A",
+    "B"
+   ]
+  },
+  "note": "The official answer key also marks C as true, which is the usual textbook line: without position encodings, attention sees a bag of words. With a causal mask that is not strictly right, because each token sees a different set of earlier tokens. The January 2026 paper even mentions this implicit order. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531863528": {
+  "note": "The option to learn here is C. The usual WordPiece score gives 120/(128 × 120) for the first merge and 8/(128 × 8) for the second. Both equal 1/128, so the score alone cannot choose.",
+  "sol": "**Idea.** WordPiece does not merge the most frequent pair. It uses $\\text{score}(a,b)=\\dfrac{\\text{count}(ab)}{\\text{count}(a)\\times\\text{count}(b)}$.\n\n**Steps.**\n1. Count the pieces using only these two words: `un` appears $120+8=128$ times, `happy` $120$ times, `helpful` $8$ times.\n2. Merge A: $\\dfrac{120}{128\\times120}=\\dfrac{1}{128}$.\n3. Merge B: $\\dfrac{8}{128\\times8}=\\dfrac{1}{128}$.\n4. The scores tie. If the pieces also appear in other words, their full counts are missing. Either way you cannot decide, so the answer is C.\n\n**Watch out.** $120>8$ settles the question for BPE, not for WordPiece.",
+  "w8": {
+   "A": "Wrong. This is what BPE would do, because it only looks at the pair count.",
+   "B": "Wrong. Its score is not higher. On these two words it ties with merge A at $1/128$.",
+   "C": "Correct. The two scores tie on the words given, and the counts of the pieces elsewhere are not given."
+  }
+ },
+ "6406531859516": {
+  "note": "The wording says sets, but the official answer counts every matrix: 6 layers × 8 heads × 3 matrices = 144. Counting each query, key and value trio as one set would give 48.",
+  "sol": "**Idea.** Every head in every layer has its own $W_Q$, $W_K$ and $W_V$. Nothing is shared.\n\n**Steps.**\n1. Matrices in one head: $3$.\n2. Matrices in one layer: $8\\times3=24$.\n3. Matrices in six layers: $6\\times24=144$.\n\n**Watch out.** The word \"sets\" can be read as one trio per head, which gives $48$. The official answer counts single matrices, so use $144$."
+ },
+ "640653821576": {
+  "alt": {
+   "T": [
+    "something somewhere incredible is waiting be"
+   ]
+  },
+  "note": "The official answer ends with [end]. In the last printed row, the token be has probability 0.23 and [end] has 0.22, so greedy search picks be. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653821575": {
+  "alt": {
+   "L": [
+    "A",
+    "B",
+    "E"
+   ]
+  },
+  "note": "The official answer key says A and B. Option E is also deterministic: a positive temperature changes the probabilities but never which token is largest. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653820876": {
+  "alt": {
+   "L": [
+    "A",
+    "B",
+    "E"
+   ]
+  },
+  "note": "The official answer key says A and B. Option E is also deterministic: a positive temperature changes the probabilities but never which token is largest. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653821567": {
+  "alt": {
+   "lo": 2363,
+   "hi": 2369
+  },
+  "note": "The official answer key gives 2566. The question never states the vocabulary size, and the parts it does state add up to about 2366 thousand, as shown below. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653820868": {
+  "alt": {
+   "lo": 2363,
+   "hi": 2369
+  },
+  "note": "The official answer key gives 2566. The question never states the vocabulary size, and the parts it does state add up to about 2366 thousand, as shown below. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653821563": {
+  "alt": {
+   "lo": 1.64,
+   "hi": 1.7
+  },
+  "note": "The official answer key gives 2.0 to 2.12, which matches the sum before the output matrix is applied (2.093). Applying the output matrix that the question provides gives 1.68, as shown below. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "640653820864": {
+  "alt": {
+   "lo": 1.56,
+   "hi": 1.62
+  },
+  "note": "The official answer key gives 1.75 to 1.95, which matches the sum before the output matrix is applied (1.916). Applying the output matrix that the question provides gives 1.59, as shown below. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531040922": {
+  "alt": {
+   "L": [
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  "note": "The official answer key says B and C. It reads A as a claim about every self-attention block, and an encoder block needs no causal mask. If you read A as a claim about some blocks, it is true, because the decoder masks its self-attention. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531040923": {
+  "alt": {
+   "L": [
+    "A",
+    "B",
+    "D"
+   ]
+  },
+  "note": "The official answer key says A and D, because fine-tuning minimises the loss of the new task. The first GPT paper also kept next-token prediction as a small extra loss during fine-tuning, so B can be defended. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531040932": {
+  "alt": {
+   "L": [
+    "A"
+   ]
+  },
+  "note": "The official answer key says A and B. Either mapping turns the label into text, which is all T5 needs. You would choose one of them, and words such as positive carry more meaning for the model. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531040943": {
+  "alt": {
+   "L": [
+    "E"
+   ]
+  },
+  "note": "The official answer key says A. The formula in the Transformer-XL paper has a key matrix in its second term, which every printed option leaves out, so E can also be defended. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531040938": {
+  "note": "The official answer counts a window of 5 centred on each token, two on each side, with the edges cut off.",
+  "sol": "**Idea.** With $c=5$, each token looks at itself and $2$ tokens on each side. Tokens near the ends have fewer neighbours.\n\n**Steps.**\n1. Without edges, $16$ tokens each keep $5$ scores: $16\\times5=80$.\n2. The first token misses $2$ neighbours and the second misses $1$. That is $3$ at the left end, and $3$ more at the right end.\n3. Scores calculated: $80-6=74$.\n\n**Watch out.** $T\\times c$ is only the approximate count. When the answer is an exact number, subtract the missing neighbours at both ends."
+ },
+ "6406531046034": {
+  "alt": {
+   "lo": 0.5,
+   "hi": 0.5
+  },
+  "note": "The official answer key gives 1.0. The word blast appears twice, so l, a and the pair la each have a count of 2, and the score is 2/(2 × 2) = 0.5. The key matches only if you ignore how often each word occurs. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531046027": {
+  "alt": {
+   "L": [
+    "C"
+   ]
+  },
+  "note": "The official answer key says B. Because the output layer shares its weights with the embeddings, softmax gives every word a small non-zero probability, so in theory every row gets some update, which is option C. The updates can be too small to matter in practice. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531046029": {
+  "alt": {
+   "L": [
+    "A",
+    "B"
+   ]
+  },
+  "note": "The official answer key also marks C as true, using context length to mean the number of tokens a text turns into. If you read it as the fixed limit of the model, C is false. Both answers are accepted here. This question is left out of mock papers and drills."
+ },
+ "6406531046028": {
+  "note": "Only one option is accepted here, and it is greedy search. Standard beam search also gives the same text every time, and other papers with one-or-more questions mark both as correct."
+ },
+ "6406531046043": {
+  "alt": {
+   "lo": 154,
+   "hi": 154
+  },
+  "note": "The official answer key gives 164. The morning paper of the same term asks this with 16 tokens and its key is 74, which is 16 × 5 minus 6 missing neighbours at the edges. The same method with 32 tokens gives 154. Both answers are accepted here. This question is left out of mock papers and drills.",
+  "sol": "**Idea.** With $c=5$, each token looks at itself and $2$ tokens on each side. Tokens near the ends have fewer neighbours.\n\n**Steps.**\n1. Without edges, $32$ tokens each keep $5$ scores: $32\\times5=160$.\n2. The first token misses $2$ neighbours and the second misses $1$. That is $3$ at the left end, and $3$ more at the right end.\n3. Scores calculated: $160-6=154$.\n\n**Watch out.** $T\\times c$ is only the approximate count. When the answer is an exact number, subtract the missing neighbours at both ends."
+ }
+}

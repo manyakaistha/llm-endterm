@@ -1,0 +1,1404 @@
+{
+ "2026T2_ET_AN": {
+  "2": [
+   "attention",
+   "masks-causal"
+  ],
+  "3": [
+   "positions",
+   "sinusoidal-facts"
+  ],
+  "4": [
+   "decoding",
+   "strategy-choice"
+  ],
+  "5": [
+   "bertgpt",
+   "bert-inputs-nsp"
+  ],
+  "6": [
+   "transformer",
+   "batch-vs-layer-norm"
+  ],
+  "7": [
+   "tokenizers",
+   "unigram-best-split"
+  ],
+  "8": [
+   "positions",
+   "relative-clipping"
+  ],
+  "9": [
+   "decoding",
+   "top-p-by-hand"
+  ],
+  "10": [
+   "decoding",
+   "top-p-by-hand"
+  ],
+  "11": [
+   "bertgpt",
+   "zero-shot-prompting"
+  ],
+  "12": [
+   "t5bart",
+   "objective-inputs-targets"
+  ],
+  "13": [
+   "t5bart",
+   "objective-inputs-targets"
+  ],
+  "14": [
+   "fastattn",
+   "strided-local-cost"
+  ],
+  "15": [
+   "kvcache",
+   "kv-cache-tradeoff"
+  ],
+  "16": [
+   "kvcache",
+   "kv-cache-size"
+  ],
+  "17": [
+   "positions",
+   "longer-sequences"
+  ],
+  "18": [
+   "positions",
+   "rope-by-hand"
+  ],
+  "19": [
+   "positions",
+   "rope-by-hand"
+  ],
+  "20": [
+   "positions",
+   "rope-by-hand"
+  ],
+  "21": [
+   "positions",
+   "rope-by-hand"
+  ]
+ },
+ "2026T1_ET_AN": {
+  "2": [
+   "attention",
+   "masks-causal"
+  ],
+  "3": [
+   "t5bart",
+   "objective-inputs-targets"
+  ],
+  "4": [
+   "fastattn",
+   "strided-local-cost"
+  ],
+  "5": [
+   "positions",
+   "longer-sequences"
+  ],
+  "6": [
+   "bertgpt",
+   "bert-inputs-nsp"
+  ],
+  "7": [
+   "bertgpt",
+   "fine-tuning-vs-prompting"
+  ],
+  "8": [
+   "decoding",
+   "top-p-by-hand"
+  ],
+  "9": [
+   "data",
+   "token-counts-epochs"
+  ],
+  "10": [
+   "fastattn",
+   "quadratic-cost"
+  ],
+  "11": [
+   "decoding",
+   "temperature-softmax"
+  ],
+  "12": [
+   "fastattn",
+   "strided-local-cost"
+  ],
+  "13": [
+   "t5bart",
+   "adapters-unfreezing"
+  ],
+  "14": [
+   "positions",
+   "why-position-encoding"
+  ],
+  "15": [
+   "kvcache",
+   "mqa-gqa-heads"
+  ],
+  "16": [
+   "kvcache",
+   "mqa-gqa-heads"
+  ],
+  "17": [
+   "positions",
+   "relative-offsets"
+  ],
+  "18": [
+   "positions",
+   "alibi-bias"
+  ],
+  "19": [
+   "t5bart",
+   "adapters-unfreezing"
+  ],
+  "20": [
+   "fastattn",
+   "sparse-patterns"
+  ],
+  "21": [
+   "fastattn",
+   "flash-linear-attention"
+  ]
+ },
+ "2026T1_ET_FN": {
+  "2": [
+   "transformer",
+   "parameter-count"
+  ],
+  "3": [
+   "transformer",
+   "parameter-count"
+  ],
+  "4": [
+   "attention",
+   "count-scores-links"
+  ],
+  "5": [
+   "kvcache",
+   "kv-cache-size"
+  ],
+  "6": [
+   "bertgpt",
+   "bert-inputs-nsp"
+  ],
+  "7": [
+   "data",
+   "scaling-and-repetition"
+  ],
+  "8": [
+   "kvcache",
+   "paged-attention"
+  ],
+  "9": [
+   "fastattn",
+   "flash-linear-attention"
+  ],
+  "10": [
+   "positions",
+   "rope-facts"
+  ],
+  "11": [
+   "positions",
+   "alibi-bias"
+  ],
+  "12": [
+   "bertgpt",
+   "bert-vs-gpt"
+  ],
+  "13": [
+   "t5bart",
+   "architecture-comparison"
+  ],
+  "14": [
+   "kvcache",
+   "kv-cache-tradeoff"
+  ],
+  "15": [
+   "decoding",
+   "strategy-choice"
+  ],
+  "16": [
+   "bertgpt",
+   "task-heads"
+  ],
+  "17": [
+   "attention",
+   "count-scores-links"
+  ],
+  "18": [
+   "t5bart",
+   "bart-design"
+  ],
+  "19": [
+   "fastattn",
+   "flash-linear-attention"
+  ],
+  "20": [
+   "positions",
+   "relative-offsets"
+  ],
+  "21": [
+   "positions",
+   "longer-sequences"
+  ]
+ },
+ "2025T3_ET_AN": {
+  "2": [
+   "decoding",
+   "top-k-by-hand"
+  ],
+  "3": [
+   "transformer",
+   "batch-vs-layer-norm"
+  ],
+  "4": [
+   "tokenizers",
+   "wordpiece-score"
+  ],
+  "5": [
+   "bertgpt",
+   "task-heads"
+  ],
+  "6": [
+   "bertgpt",
+   "task-heads"
+  ],
+  "7": [
+   "fastattn",
+   "block-attention"
+  ],
+  "8": [
+   "positions",
+   "method-matching"
+  ],
+  "9": [
+   "positions",
+   "rope-by-hand"
+  ],
+  "10": [
+   "positions",
+   "new-parameters"
+  ],
+  "11": [
+   "positions",
+   "relative-offsets"
+  ],
+  "12": [
+   "positions",
+   "vector-counts"
+  ],
+  "13": [
+   "positions",
+   "longer-sequences"
+  ],
+  "14": [
+   "positions",
+   "alibi-bias"
+  ],
+  "15": [
+   "decoding",
+   "same-text-every-run"
+  ],
+  "16": [
+   "positions",
+   "method-matching"
+  ],
+  "17": [
+   "fastattn",
+   "quadratic-cost"
+  ],
+  "18": [
+   "fastattn",
+   "block-attention"
+  ],
+  "19": [
+   "fastattn",
+   "sparse-patterns"
+  ],
+  "20": [
+   "transformer",
+   "parameter-count"
+  ],
+  "21": [
+   "attention",
+   "masks-prefix"
+  ],
+  "22": [
+   "kvcache",
+   "kv-cache-size"
+  ],
+  "23": [
+   "bertgpt",
+   "causal-lm-teacher-forcing"
+  ],
+  "24": [
+   "bertgpt",
+   "causal-lm-teacher-forcing"
+  ],
+  "25": [
+   "bertgpt",
+   "causal-lm-teacher-forcing"
+  ],
+  "26": [
+   "bertgpt",
+   "causal-lm-teacher-forcing"
+  ]
+ },
+ "2025T3_ET_FN": {
+  "2": [
+   "transformer",
+   "batch-vs-layer-norm"
+  ],
+  "3": [
+   "decoding",
+   "top-k-by-hand"
+  ],
+  "4": [
+   "decoding",
+   "top-p-by-hand"
+  ],
+  "5": [
+   "tokenizers",
+   "wordpiece-score"
+  ],
+  "6": [
+   "bertgpt",
+   "task-heads"
+  ],
+  "7": [
+   "t5bart",
+   "bart-design"
+  ],
+  "8": [
+   "fastattn",
+   "quadratic-cost"
+  ],
+  "9": [
+   "kvcache",
+   "kv-cache-tradeoff"
+  ],
+  "10": [
+   "fastattn",
+   "block-attention"
+  ],
+  "11": [
+   "positions",
+   "rope-by-hand"
+  ],
+  "12": [
+   "positions",
+   "new-parameters"
+  ],
+  "13": [
+   "positions",
+   "relative-offsets"
+  ],
+  "14": [
+   "positions",
+   "vector-counts"
+  ],
+  "15": [
+   "positions",
+   "alibi-bias"
+  ],
+  "16": [
+   "positions",
+   "longer-sequences"
+  ],
+  "17": [
+   "positions",
+   "new-parameters"
+  ],
+  "18": [
+   "attention",
+   "count-scores-links"
+  ],
+  "19": [
+   "attention",
+   "masks-prefix"
+  ],
+  "20": [
+   "fastattn",
+   "sparse-patterns"
+  ],
+  "21": [
+   "kvcache",
+   "kv-cache-size"
+  ],
+  "22": [
+   "fastattn",
+   "block-attention"
+  ],
+  "23": [
+   "bertgpt",
+   "causal-lm-teacher-forcing"
+  ],
+  "24": [
+   "decoding",
+   "same-text-every-run"
+  ],
+  "25": [
+   "fastattn",
+   "quadratic-cost"
+  ]
+ },
+ "2024T3_ET_AN": {
+  "176": [
+   "decoding",
+   "temperature-softmax"
+  ],
+  "177": [
+   "data",
+   "word-frequencies"
+  ],
+  "178": [
+   "decoding",
+   "same-text-every-run"
+  ],
+  "179": [
+   "bertgpt",
+   "fine-tuning-vs-prompting"
+  ],
+  "180": [
+   "transformer",
+   "modelling-pipeline"
+  ],
+  "181": [
+   "data",
+   "scaling-and-repetition"
+  ],
+  "182": [
+   "fastattn",
+   "strided-local-cost"
+  ],
+  "185": [
+   "tokenizers",
+   "bpe-by-hand"
+  ],
+  "186": [
+   "tokenizers",
+   "wordpiece-score"
+  ],
+  "187": [
+   "tokenizers",
+   "wordpiece-score"
+  ],
+  "188": [
+   "tokenizers",
+   "wordpiece-score"
+  ],
+  "189": [
+   "tokenizers",
+   "wordpiece-score"
+  ],
+  "190": [
+   "tokenizers",
+   "vocabulary-size"
+  ],
+  "191": [
+   "transformer",
+   "encoder-decoder-facts"
+  ],
+  "192": [
+   "data",
+   "c4-cleaning"
+  ],
+  "193": [
+   "bertgpt",
+   "gpt-facts"
+  ],
+  "194": [
+   "fastattn",
+   "strided-local-cost"
+  ],
+  "195": [
+   "fastattn",
+   "block-attention"
+  ],
+  "183": [
+   "positions",
+   "why-position-encoding"
+  ],
+  "184": [
+   "positions",
+   "relative-scores"
+  ]
+ },
+ "2024T3_ET_FN": {
+  "189": [
+   "decoding",
+   "temperature-softmax"
+  ],
+  "190": [
+   "transformer",
+   "encoder-decoder-facts"
+  ],
+  "191": [
+   "tokenizers",
+   "vocabulary-size"
+  ],
+  "192": [
+   "data",
+   "c4-cleaning"
+  ],
+  "193": [
+   "bertgpt",
+   "gpt-facts"
+  ],
+  "194": [
+   "bertgpt",
+   "gpt-facts"
+  ],
+  "195": [
+   "t5bart",
+   "text-to-text-labels"
+  ],
+  "196": [
+   "decoding",
+   "same-text-every-run"
+  ],
+  "197": [
+   "transformer",
+   "modelling-pipeline"
+  ],
+  "198": [
+   "data",
+   "scaling-and-repetition"
+  ],
+  "199": [
+   "fastattn",
+   "quadratic-cost"
+  ],
+  "202": [
+   "tokenizers",
+   "bpe-by-hand"
+  ],
+  "203": [
+   "tokenizers",
+   "wordpiece-score"
+  ],
+  "204": [
+   "tokenizers",
+   "wordpiece-score"
+  ],
+  "205": [
+   "tokenizers",
+   "wordpiece-score"
+  ],
+  "206": [
+   "tokenizers",
+   "wordpiece-score"
+  ],
+  "200": [
+   "positions",
+   "why-position-encoding"
+  ],
+  "201": [
+   "positions",
+   "relative-scores"
+  ],
+  "207": [
+   "fastattn",
+   "block-attention"
+  ],
+  "208": [
+   "fastattn",
+   "block-attention"
+  ],
+  "209": [
+   "fastattn",
+   "strided-local-cost"
+  ]
+ },
+ "2024T1_ET_AN": {
+  "144": [
+   "bertgpt",
+   "gpt-facts"
+  ],
+  "145": [
+   "fastattn",
+   "block-attention"
+  ],
+  "146": [
+   "t5bart",
+   "text-to-text-labels"
+  ],
+  "147": [
+   "tokenizers",
+   "bpe-by-hand"
+  ],
+  "148": [
+   "decoding",
+   "greedy-from-table"
+  ],
+  "149": [
+   "positions",
+   "longer-sequences"
+  ],
+  "150": [
+   "decoding",
+   "same-text-every-run"
+  ],
+  "151": [
+   "transformer",
+   "parameter-count"
+  ],
+  "152": [
+   "positions",
+   "new-parameters"
+  ],
+  "153": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "154": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "158": [
+   "kvcache",
+   "mqa-gqa-heads"
+  ],
+  "155": [
+   "attention",
+   "matrix-shapes"
+  ],
+  "156": [
+   "attention",
+   "matrix-shapes"
+  ],
+  "157": [
+   "attention",
+   "masks-causal"
+  ]
+ },
+ "2024T1_ET_FN": {
+  "198": [
+   "bertgpt",
+   "bert-vs-gpt"
+  ],
+  "199": [
+   "positions",
+   "why-position-encoding"
+  ],
+  "200": [
+   "fastattn",
+   "block-attention"
+  ],
+  "201": [
+   "decoding",
+   "greedy-from-table"
+  ],
+  "202": [
+   "positions",
+   "longer-sequences"
+  ],
+  "203": [
+   "decoding",
+   "same-text-every-run"
+  ],
+  "204": [
+   "tokenizers",
+   "bpe-by-hand"
+  ],
+  "205": [
+   "tokenizers",
+   "bpe-by-hand"
+  ],
+  "206": [
+   "transformer",
+   "parameter-count"
+  ],
+  "207": [
+   "positions",
+   "new-parameters"
+  ],
+  "208": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "209": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "210": [
+   "attention",
+   "matrix-shapes"
+  ],
+  "211": [
+   "attention",
+   "matrix-shapes"
+  ],
+  "212": [
+   "attention",
+   "masks-causal"
+  ]
+ },
+ "2025T2_ET_AN": {
+  "192": [
+   "tokenizers",
+   "unigram-best-split"
+  ],
+  "193": [
+   "attention",
+   "masks-causal"
+  ],
+  "194": [
+   "fastattn",
+   "sparse-patterns"
+  ],
+  "195": [
+   "bertgpt",
+   "bert-inputs-nsp"
+  ],
+  "196": [
+   "fastattn",
+   "sparse-patterns"
+  ],
+  "197": [
+   "positions",
+   "relative-clipping"
+  ],
+  "198": [
+   "decoding",
+   "top-p-by-hand"
+  ],
+  "199": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "200": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "201": [
+   "fastattn",
+   "block-attention"
+  ],
+  "202": [
+   "fastattn",
+   "block-attention"
+  ],
+  "203": [
+   "fastattn",
+   "block-attention"
+  ],
+  "204": [
+   "positions",
+   "relative-offsets"
+  ],
+  "205": [
+   "positions",
+   "relative-offsets"
+  ],
+  "206": [
+   "positions",
+   "relative-scores"
+  ],
+  "207": [
+   "positions",
+   "relative-scores"
+  ],
+  "208": [
+   "positions",
+   "alibi-bias"
+  ]
+ },
+ "2025T2_ET_FN": {
+  "138": [
+   "tokenizers",
+   "unigram-best-split"
+  ],
+  "139": [
+   "fastattn",
+   "sparse-patterns"
+  ],
+  "140": [
+   "tokenizers",
+   "vocabulary-size"
+  ],
+  "141": [
+   "decoding",
+   "same-text-every-run"
+  ],
+  "142": [
+   "transformer",
+   "modelling-pipeline"
+  ],
+  "143": [
+   "decoding",
+   "top-p-by-hand"
+  ],
+  "144": [
+   "bertgpt",
+   "bert-inputs-nsp"
+  ],
+  "145": [
+   "decoding",
+   "temperature-softmax"
+  ],
+  "146": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "147": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "148": [
+   "fastattn",
+   "block-attention"
+  ],
+  "149": [
+   "fastattn",
+   "block-attention"
+  ],
+  "150": [
+   "fastattn",
+   "block-attention"
+  ],
+  "151": [
+   "positions",
+   "relative-offsets"
+  ],
+  "152": [
+   "positions",
+   "relative-offsets"
+  ],
+  "153": [
+   "positions",
+   "relative-scores"
+  ],
+  "154": [
+   "positions",
+   "relative-scores"
+  ]
+ },
+ "2026T2_Q1_NA": {
+  "3": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "4": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "5": [
+   "attention",
+   "count-scores-links"
+  ],
+  "6": [
+   "attention",
+   "count-scores-links"
+  ],
+  "7": [
+   "attention",
+   "masks-causal"
+  ],
+  "8": [
+   "positions",
+   "sinusoidal-facts"
+  ],
+  "9": [
+   "bertgpt",
+   "causal-lm-teacher-forcing"
+  ],
+  "13": [
+   "bertgpt",
+   "gpt-facts"
+  ],
+  "14": [
+   "decoding",
+   "greedy-from-table"
+  ],
+  "15": [
+   "decoding",
+   "beam-and-exhaustive"
+  ],
+  "16": [
+   "decoding",
+   "top-k-by-hand"
+  ],
+  "17": [
+   "decoding",
+   "beam-and-exhaustive"
+  ]
+ },
+ "2026T2_Q2_NA": {
+  "2": [
+   "transformer",
+   "encoder-decoder-facts"
+  ],
+  "3": [
+   "transformer",
+   "encoder-decoder-facts"
+  ],
+  "4": [
+   "transformer",
+   "encoder-decoder-facts"
+  ],
+  "5": [
+   "attention",
+   "masks-causal"
+  ],
+  "6": [
+   "tokenizers",
+   "bpe-by-hand"
+  ],
+  "7": [
+   "t5bart",
+   "objective-inputs-targets"
+  ],
+  "8": [
+   "bertgpt",
+   "task-heads"
+  ],
+  "9": [
+   "bertgpt",
+   "task-heads"
+  ],
+  "10": [
+   "decoding",
+   "temperature-softmax"
+  ],
+  "11": [
+   "tokenizers",
+   "wordpiece-score"
+  ],
+  "12": [
+   "t5bart",
+   "text-to-text-labels"
+  ],
+  "13": [
+   "t5bart",
+   "bart-design"
+  ],
+  "14": [
+   "data",
+   "c4-cleaning"
+  ],
+  "15": [
+   "t5bart",
+   "adapters-unfreezing"
+  ],
+  "16": [
+   "data",
+   "scaling-and-repetition"
+  ],
+  "17": [
+   "data",
+   "scaling-and-repetition"
+  ],
+  "18": [
+   "tokenizers",
+   "unigram-best-split"
+  ],
+  "19": [
+   "tokenizers",
+   "unigram-best-split"
+  ]
+ },
+ "2026T1_Q1_NA": {
+  "2": [
+   "attention",
+   "matrix-shapes"
+  ],
+  "3": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "4": [
+   "attention",
+   "matrix-shapes"
+  ],
+  "5": [
+   "transformer",
+   "encoder-decoder-facts"
+  ],
+  "6": [
+   "bertgpt",
+   "bert-inputs-nsp"
+  ],
+  "7": [
+   "decoding",
+   "temperature-softmax"
+  ],
+  "8": [
+   "bertgpt",
+   "task-heads"
+  ],
+  "9": [
+   "transformer",
+   "encoder-decoder-facts"
+  ],
+  "10": [
+   "attention",
+   "matrix-shapes"
+  ],
+  "11": [
+   "transformer",
+   "encoder-decoder-facts"
+  ],
+  "12": [
+   "positions",
+   "sinusoidal-facts"
+  ],
+  "16": [
+   "transformer",
+   "parameter-count"
+  ],
+  "17": [
+   "transformer",
+   "parameter-count"
+  ],
+  "18": [
+   "transformer",
+   "parameter-count"
+  ],
+  "19": [
+   "transformer",
+   "parameter-count"
+  ],
+  "20": [
+   "transformer",
+   "parameter-count"
+  ]
+ },
+ "2026T1_Q2_NA": {
+  "2": [
+   "attention",
+   "matrix-shapes"
+  ],
+  "3": [
+   "bertgpt",
+   "bert-vs-gpt"
+  ],
+  "4": [
+   "bertgpt",
+   "bert-vs-gpt"
+  ],
+  "5": [
+   "t5bart",
+   "text-to-text-labels"
+  ],
+  "7": [
+   "data",
+   "c4-cleaning"
+  ],
+  "8": [
+   "transformer",
+   "encoder-decoder-facts"
+  ],
+  "10": [
+   "t5bart",
+   "architecture-comparison"
+  ],
+  "11": [
+   "bertgpt",
+   "zero-shot-prompting"
+  ],
+  "12": [
+   "transformer",
+   "batch-vs-layer-norm"
+  ],
+  "13": [
+   "attention",
+   "masks-causal"
+  ],
+  "14": [
+   "attention",
+   "masks-causal"
+  ],
+  "15": [
+   "tokenizers",
+   "bpe-by-hand"
+  ],
+  "16": [
+   "tokenizers",
+   "bpe-by-hand"
+  ],
+  "17": [
+   "decoding",
+   "top-k-by-hand"
+  ],
+  "18": [
+   "transformer",
+   "parameter-count"
+  ],
+  "19": [
+   "tokenizers",
+   "vocabulary-size"
+  ],
+  "20": [
+   "tokenizers",
+   "unigram-best-split"
+  ],
+  "21": [
+   "data",
+   "c4-cleaning"
+  ],
+  "22": [
+   "data",
+   "scaling-and-repetition"
+  ]
+ },
+ "2025T3_Q1_NA": {
+  "173": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "174": [
+   "positions",
+   "sinusoidal-facts"
+  ],
+  "176": [
+   "attention",
+   "masks-causal"
+  ],
+  "177": [
+   "bertgpt",
+   "causal-lm-teacher-forcing"
+  ],
+  "179": [
+   "transformer",
+   "batch-vs-layer-norm"
+  ],
+  "181": [
+   "decoding",
+   "beam-and-exhaustive"
+  ],
+  "182": [
+   "decoding",
+   "same-text-every-run"
+  ],
+  "184": [
+   "transformer",
+   "encoder-decoder-facts"
+  ],
+  "185": [
+   "decoding",
+   "beam-and-exhaustive"
+  ],
+  "186": [
+   "attention",
+   "count-scores-links"
+  ],
+  "187": [
+   "attention",
+   "count-scores-links"
+  ],
+  "188": [
+   "transformer",
+   "parameter-count"
+  ],
+  "189": [
+   "bertgpt",
+   "causal-lm-teacher-forcing"
+  ],
+  "190": [
+   "attention",
+   "count-scores-links"
+  ],
+  "191": [
+   "transformer",
+   "parameter-count"
+  ]
+ },
+ "2025T3_Q2_NA": {
+  "107": [
+   "tokenizers",
+   "wordpiece-score"
+  ],
+  "108": [
+   "tokenizers",
+   "wordpiece-score"
+  ],
+  "109": [
+   "tokenizers",
+   "wordpiece-score"
+  ],
+  "111": [
+   "tokenizers",
+   "bpe-by-hand"
+  ],
+  "112": [
+   "tokenizers",
+   "vocabulary-size"
+  ],
+  "113": [
+   "attention",
+   "masks-causal"
+  ],
+  "115": [
+   "decoding",
+   "same-text-every-run"
+  ],
+  "116": [
+   "data",
+   "c4-cleaning"
+  ],
+  "117": [
+   "data",
+   "c4-cleaning"
+  ],
+  "118": [
+   "t5bart",
+   "objective-inputs-targets"
+  ],
+  "119": [
+   "data",
+   "scaling-and-repetition"
+  ],
+  "121": [
+   "t5bart",
+   "objective-inputs-targets"
+  ],
+  "122": [
+   "t5bart",
+   "objective-inputs-targets"
+  ],
+  "123": [
+   "attention",
+   "masks-prefix"
+  ],
+  "124": [
+   "t5bart",
+   "bart-design"
+  ],
+  "125": [
+   "tokenizers",
+   "wordpiece-score"
+  ],
+  "127": [
+   "transformer",
+   "batch-vs-layer-norm"
+  ],
+  "128": [
+   "transformer",
+   "encoder-decoder-facts"
+  ]
+ },
+ "2025T2_Q1_NA": {
+  "137": [
+   "bertgpt",
+   "bert-vs-gpt"
+  ],
+  "138": [
+   "decoding",
+   "top-k-by-hand"
+  ],
+  "140": [
+   "bertgpt",
+   "causal-lm-teacher-forcing"
+  ],
+  "142": [
+   "bertgpt",
+   "bert-inputs-nsp"
+  ],
+  "143": [
+   "decoding",
+   "top-p-by-hand"
+  ],
+  "144": [
+   "positions",
+   "sinusoidal-facts"
+  ],
+  "145": [
+   "decoding",
+   "temperature-softmax"
+  ],
+  "146": [
+   "attention",
+   "attention-by-hand"
+  ],
+  "155": [
+   "decoding",
+   "top-k-by-hand"
+  ]
+ },
+ "2025T2_Q2_NA": {
+  "270": [
+   "data",
+   "scaling-and-repetition"
+  ],
+  "272": [
+   "t5bart",
+   "text-to-text-labels"
+  ],
+  "273": [
+   "t5bart",
+   "objective-inputs-targets"
+  ],
+  "274": [
+   "tokenizers",
+   "unigram-best-split"
+  ],
+  "275": [
+   "data",
+   "scaling-and-repetition"
+  ],
+  "276": [
+   "data",
+   "c4-cleaning"
+  ],
+  "277": [
+   "tokenizers",
+   "vocabulary-size"
+  ],
+  "278": [
+   "t5bart",
+   "objective-inputs-targets"
+  ],
+  "280": [
+   "data",
+   "scaling-and-repetition"
+  ],
+  "281": [
+   "tokenizers",
+   "bpe-by-hand"
+  ],
+  "282": [
+   "tokenizers",
+   "bpe-by-hand"
+  ],
+  "283": [
+   "tokenizers",
+   "bpe-by-hand"
+  ],
+  "284": [
+   "tokenizers",
+   "bpe-by-hand"
+  ]
+ },
+ "2025T1_Q2_NA": {
+  "125": [
+   "t5bart",
+   "objective-inputs-targets"
+  ],
+  "130": [
+   "tokenizers",
+   "bpe-by-hand"
+  ],
+  "132": [
+   "tokenizers",
+   "bpe-by-hand"
+  ],
+  "133": [
+   "tokenizers",
+   "bpe-by-hand"
+  ],
+  "134": [
+   "tokenizers",
+   "bpe-by-hand"
+  ]
+ },
+ "2024T3_Q2_NA": {
+  "151": [
+   "attention",
+   "masks-prefix"
+  ]
+ }
+}
