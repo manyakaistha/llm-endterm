@@ -17,6 +17,8 @@ Progress stays in your browser. There is no account or server.
 
 Some official keys look wrong or depend on something the question leaves out. `data/flags.json` lists each one. The site explains the problem next to the question. Where another answer can be defended, the site accepts both and keeps the question out of mocks and drills.
 
+Two source files had gaps. The May 2026 morning file was a copy of the January 2026 paper, so that paper is missing. The September 2024 afternoon file stops early, so it has 48 marks.
+
 The May 2026 afternoon paper is kept out of lessons, mocks and drills until you attempt it, so you can use it as a final test.
 
 ## Work on it

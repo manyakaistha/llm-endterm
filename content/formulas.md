@@ -32,7 +32,7 @@ Set your calculator to radians unless the question gives degrees.
 | Links with full (BERT) attention | $T^2$ per layer |
 | Links with causal (GPT) attention | $\dfrac{T(T+1)}{2}$ per layer |
 | Links with a prefix of length $p$ | $p^2+\dfrac{(T-p)(T+p+1)}{2}$ |
-| Zeros in the same prefix mask | $T^2$ minus the row above |
+| Blocked ($-\infty$) entries in the same prefix mask | $T^2$ minus the row above. The allowed entries are the $0$s |
 
 Some papers leave out $\sqrt{d_k}$. Use the formula the question prints.
 
@@ -42,7 +42,7 @@ Some papers leave out $\sqrt{d_k}$. Use the formula the question prints.
 |---|---|
 | Full | $T^2$ |
 | Window of $w$ tokens | About $Tw$, ignoring the edges |
-| Window of $c$ on each side, exact | $T(2c+1)-c(c+1)$ |
+| Window of $c=2k+1$ tokens in total, exact | $Tc-k(k+1)$, so $c=5$, $T=16$ gives $74$ |
 | Diagonal blocks of size $b$ | $\dfrac{T}{b}\cdot b^2=Tb$ |
 | $k$ equal diagonal blocks | $\dfrac{T^2}{k}$ |
 | Window $w$, $r$ random, $g$ global | $w+r+g$ per token, if none overlap |

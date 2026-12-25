@@ -61,7 +61,7 @@ Growing $|V|$ trades **sequence length** against **matrix size**:
 - Fewer tokens cover the same sentence.
 - The **embedding matrix** has shape $|V| \times d$; larger $|V|$ adds rows and memory while hidden width $d$ stays fixed.
 - Output projection and softmax cost $O(T d |V|)$.
-- Architectural **context length** $T$ stays fixed; larger $|V|$ packs more raw words into $T$ slots without raising $T$.
+- Architectural **context length** $T$ stays fixed; larger $|V|$ packs more raw words into $T$ slots without raising $T$. One older key (September 2024, afternoon) used $T$ for the number of tokens in a text, and so marked "a smaller vocabulary increases $T$" as true. Check which meaning the question uses.
 
 **Worked example.** Fix hidden width $d = 768$.
 - At $|V| = 32{,}000$, the embedding matrix holds $32{,}000 \times 768 = 24{,}576{,}000$ parameters ($24.58\text{M}$).

@@ -1,4 +1,4 @@
-// node tests/e2e.mjs [local|BASE_URL] [scenario]   scenarios: mock drill paper pages cards ask phone
+// node tests/e2e.mjs [local|BASE_URL] [scenario]   scenarios: widgets mock drill paper pages cards ask phone
 // Drives the installed Google Chrome. Any console error or failed request fails the run.
 import { chromium } from 'playwright-core'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import http from 'node:http'; import path from 'node:path';
@@ -22,6 +22,17 @@ async function answer(p, right, clean = true) {
   }
 }
 const S = {
+  async widgets() { /* calculators against answers worked out by hand */
+    const p = await fresh(); await go(p, 'playground.html'); const mask = p.locator('.widget', { hasText: 'Attention mask viewer' }), rel = p.locator('.widget', { hasText: 'Relative positions, clipping' });
+    for (const [kind, T, c, n] of [['full', 6, 1, 36], ['causal', 16, 1, 136], ['prefix', 8, 3, 39], ['local', 16, 5, 74], ['local', 32, 5, 154], ['block', 16, 4, 64], ['rand', 16, 4, 128]]) {
+      await mask.locator('select').selectOption(kind); await mask.locator('input').nth(0).fill(String(T)); await mask.locator('input').nth(1).fill(String(c));
+      const t = await mask.innerText(); assert.ok(t.includes(`Allowed entries: ${n} of ${T * T}`), `${kind} T=${T} c=${c}: ${t.slice(-160)}`); if (kind === 'block') assert.ok(t.includes('sparsity is 75%'), t);
+    }
+    for (const [k, x] of [[0, 6], [1, 3], [2, 2], [3, .5]]) await rel.locator('input').nth(k).fill(String(x));
+    const rows = await rel.locator('tr').evaluateAll(r => r.map(x => [...x.cells].map(c => c.innerText.replace('−', '-')).join(' ')));
+    assert.deepEqual(rows.slice(1), ['j - i -3 -2 -1 0 1 2', 'Clipped -2 -2 -1 0 1 2', 'ALiBi bias -1.5 -1 -0.5 0 -∞ -∞']); assert.ok((await rel.innerText()).includes('Relative vectors to learn: 5')); await rel.screenshot({ path: shots + 'relpos.png' });
+    return [p, '7 masks and the offset table'];
+  },
   async mock(size) {
     const p = await fresh(size); await go(p, 'practice.html?mode=sim'); await p.screenshot({ path: `${shots}builder-${size?.width || 1280}.png` }); await p.click('[data-act=start]'); assert.ok(await p.textContent('#clk')); let k = 0, want = 0, max = 0, types = new Set(), seen = [];
     for (;;) { await answer(p, q => { const ok = k++ % 3 !== 0; max += q.m; if (ok) want += q.m; types.add(q.t === 'txt' ? 'num' : q.t); seen.push(q.id); return ok; }); if (k < 6) await p.screenshot({ path: `${shots}quiz-${size?.width || 1280}-${k}.png` }); if (!await p.$('[data-act=next]')) break; await p.click('[data-act=next]'); }
