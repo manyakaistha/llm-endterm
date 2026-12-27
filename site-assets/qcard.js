@@ -5,7 +5,7 @@
   const KIND = { mcq: 'One answer', msq: 'One or more answers', num: 'Number', txt: 'Typed text' }, P = Object.fromEntries(B.papers.map(p => [p.id, p]));
   const fmt = n => String(Math.round(n * 100) / 100);
   const fig = (src, alt) => src ? `<figure><div class="paperfig"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"></div></figure>` : '';
-  const accepted = a => a.T ? a.T.join(' or ') : a.lo === a.hi ? fmt4(a.lo) : `${fmt4(a.lo)} to ${fmt4(a.hi)}`; const fmt4 = n => String(+n.toFixed(5));
+  const accepted = a => a.T ? a.T.join(' or ') : a.lo === a.hi ? fmt4(a.lo) : `${fmt4(a.lo)} to ${fmt4(a.hi)}`; const show = a => a.T ? a.T.map(t => /[_^]/.test(t) ? `<code>${esc(t)}</code>` : esc(t)).join(' or ') : esc(accepted(a)); /* typed answers are shown as you would type them */ const fmt4 = n => String(+n.toFixed(5));
   const raw = q => { const g = q.g && B.groups[q.g]; return (g ? g.s + '\n\n' : '') + q.s + (q.o ? '\n' + q.o.map(o => o[0] + '. ' + o[1]).join('\n') : ''); };
   window.QCard = {
     esc, fmt, T, P, accepted, KIND,
@@ -23,7 +23,7 @@
         return `<label class="opt${cls}"><input type="${q.t === 'mcq' ? 'radio' : 'checkbox'}" name="o-${q.id}" value="${l}" data-opt="${q.id}" ${on ? 'checked' : ''} ${o.reveal ? 'disabled' : ''}><span class="L">${l}</span><span class="T">${R.inline(t)}</span>${o.reveal ? `<span class="why">${tag ? `<span class="tag">${tag} </span>` : ''}${R.inline(why)}</span>` : ''}</label>`;
       }).join('') + '</div>';
       const v = g && o.answer !== undefined && o.answer !== null || (g && o.graded) ? { right: ['ok', 'Correct'], partial: ['ok', 'Partly correct'], wrong: ['no', 'Not correct'], skipped: ['no', 'Not answered'] }[g.st] : null;
-      const sol = o.reveal ? `<div class="sol">${v ? `<p class="verdict ${v[0]}">${v[1]}, ${fmt(g.s)} of ${fmt(q.m)}</p>` : ''}${Core.typed(q) ? `<p><b>Accepted answer:</b> <span class="num">${esc(accepted(q.a))}${q.alt && (q.alt.lo !== undefined || q.alt.T) ? ' (official), or ' + accepted(q.alt) : ''}</span></p>` : ''}${q.flag ? `<div class="note trap"><b>About this answer key</b><p>${R.inline(q.flag)}</p></div>` : ''}<div class="md">${R.block(q.sol)}</div><div class="row"><button type="button" class="ask-btn" data-ask="${q.id}">Ask AI</button><a href="learn-${q.top}.html">Read the ${esc(T[q.top].name)} lesson</a></div></div>` : '';
+      const sol = o.reveal ? `<div class="sol">${v ? `<p class="verdict ${v[0]}">${v[1]}, ${fmt(g.s)} of ${fmt(q.m)}</p>` : ''}${Core.typed(q) ? `<p><b>Accepted answer:</b> <span class="num">${show(q.a)}${q.alt && (q.alt.lo !== undefined || q.alt.T) ? ' (official), or ' + show(q.alt) : ''}</span></p>` : ''}${q.flag ? `<div class="note trap"><b>About this answer key</b><p>${R.inline(q.flag)}</p></div>` : ''}<div class="md">${R.block(q.sol)}</div><div class="row"><button type="button" class="ask-btn" data-ask="${q.id}">Ask AI</button><a href="learn-${q.top}.html">Read the ${esc(T[q.top].name)} lesson</a></div></div>` : '';
       return `<div class="q" id="q-${q.id}"><div class="q-head"><b>${esc(o.label)}</b><span>${fmt(q.m)} ${q.m === 1 ? 'mark' : 'marks'}</span><span>${KIND[q.t]}</span><span class="sp"></span><span>${esc(P[q.p].label)}, Q${q.n}</span></div><div class="stem md">${R.block(q.s)}</div>${fig(q.f, q.fa)}${body}${sol}${o.actions || ''}</div>`;
     },
     ask(id, mine) {

@@ -71,7 +71,7 @@ $$\mathbf{u} \cdot \mathbf{v} = \sum_{i=1}^{n} u_i v_i$$
 
 Here $u_i$ is the $i$-th entry of $\mathbf{u}$, $v_i$ is the $i$-th entry of $\mathbf{v}$, and $n$ is the vector length. When vectors point in the same direction, the dot product is large and positive. Attention uses dot products to measure how strongly a query matches a key.
 
-A **matrix** is a grid of numbers written with its shape as `(rows, columns)`. The **transpose** of a matrix $A$, written $A^\top$ or $A^T$, flips rows into columns. If $A$ has shape `(m, n)`, then $A^\top$ has shape `(n, m)`.
+A **matrix** is a grid of numbers written with its shape as `(rows, columns)`. The **transpose** of a matrix $A$, written $A^\top$ or $A^T$, flips rows into columns. If $A$ has shape $(m, n)$, then $A^\top$ has shape $(n, m)$.
 
 **Worked example.** Compute the dot product of $\mathbf{u} = [2, -1, 3]$ and $\mathbf{v} = [4, 2, -1]$:
 
@@ -83,7 +83,7 @@ $$A = \begin{bmatrix} 1 & 2 & 0 \\ 3 & -1 & 4 \end{bmatrix} \quad \Longrightarro
 
 Row 1 of $A$ (`[1, 2, 0]`) becomes column 1 of $A^\top$. Row 2 (`[3, -1, 4]`) becomes column 2. The shape changes from `(2, 3)` to `(3, 2)`.
 
-In self-attention, if input $X$ has shape `(T, d_model)` = `(5, 4)` and weight matrix $W_Q$ has shape `(4, 2)`, then $Q = X W_Q$ has shape `(5, 2)`. With $K$ also `(5, 2)`, transposing gives $K^\top$ of shape `(2, 5)`, so $Q K^\top$ has shape `(5, 5)`. Notice the inner `2` cancels out.
+In self-attention, if input $X$ has shape $(T, d_{\text{model}})$ = `(5, 4)` and weight matrix $W_Q$ has shape `(4, 2)`, then $Q = X W_Q$ has shape `(5, 2)`. With $K$ also `(5, 2)`, transposing gives $K^\top$ of shape `(2, 5)`, so $Q K^\top$ has shape `(5, 5)`. Notice the inner `2` cancels out.
 
 Used on [Attention by hand and masks](learn-attention.html) and [Position encodings](learn-positions.html).
 
@@ -95,7 +95,7 @@ $$(m, k) \times (k, n) = (m, n)$$
 
 Here $m$ is rows of $A$, $k$ is the shared inner size, and $n$ is columns of $B$. Order matters: $AB$ is usually not equal to $BA$.
 
-To fill entry $C_{r, c}$ (row $r$, column $c$ of the result), take the dot product of **row $r$ of $A$** with **column $c$ of $B$**.
+To fill entry $C_{r, c}$ (row $r$, column $c$ of the result), take the dot product of **row** $r$ **of** $A$ with **column** $c$ **of** $B$.
 
 **Worked example.** Multiply a `(2, 2)` matrix by a `(2, 3)` matrix:
 
@@ -231,7 +231,7 @@ A **layer** is one transformation block inside a neural network. A basic linear 
 
 $$\mathbf{y} = \mathbf{x} W + \mathbf{b}$$
 
-Here $W$ is the **weight** matrix of shape `(d_in, d_out)` and $\mathbf{b}$ is the **bias** vector of length $d_{\text{out}}$ (one number added per output slot). Every single number inside $W$ and $\mathbf{b}$ that training updates is one **parameter**.
+Here $W$ is the **weight** matrix of shape $(d_{\text{in}}, d_{\text{out}})$ and $\mathbf{b}$ is the **bias** vector of length $d_{\text{out}}$ (one number added per output slot). Every single number inside $W$ and $\mathbf{b}$ that training updates is one **parameter**.
 
 An attention **head** is one parallel attention unit. Its own weight matrices turn the full model vector into shorter vectors of width $d_h$. With $H$ heads and model width $d_{\text{model}}$, each head uses width $d_h = d_{\text{model}} / H$.
 
@@ -248,8 +248,8 @@ Used on [Transformer parts](learn-transformer.html), [Attention by hand and mask
 
 Normalization keeps numbers in a steady range as they pass through many layers. It needs two numbers for a list $\mathbf{x} = [x_1, x_2, \dots, x_n]$ of $n$ values:
 
-1. **Mean ($\mu$):** the average value, $\mu = \frac{1}{n} \sum_{i=1}^{n} x_i$.
-2. **Population variance ($\sigma^2$):** the average squared gap from the mean, dividing by $n$ (not $n - 1$):
+1. **Mean** ($\mu$): the average value, $\mu = \frac{1}{n} \sum_{i=1}^{n} x_i$.
+2. **Population variance** ($\sigma^2$): the average squared gap from the mean, dividing by $n$ (not $n - 1$):
 
 $$\sigma^2 = \frac{1}{n} \sum_{i=1}^{n} (x_i - \mu)^2, \qquad \sigma = \sqrt{\sigma^2}$$
 
@@ -267,12 +267,12 @@ Check: the new mean is `0.0` and the new variance is `(2 + 0 + 0 + 2) / 4 = 1.0`
 
 Used on [Transformer parts](learn-transformer.html).
 
-## 9. Growth: O(T), O(T^2) and doubling length
+## 9. Growth: $O(T)$, $O(T^2)$ and doubling length
 
 Big-O notation describes how fast work or memory grows as the input sequence length $T$ increases. It drops constant multipliers like `1/2` or `2` and keeps only the fastest-growing term.
 
-- **$O(T)$ (linear):** work grows in step with $T$. Doubling $T$ multiplies the work by `2`.
-- **$O(T^2)$ (quadratic):** work grows like $T \times T$. Doubling $T$ multiplies the work by $2^2 = 4$.
+- $O(T)$ **(linear):** work grows in step with $T$. Doubling $T$ multiplies the work by `2`.
+- $O(T^2)$ **(quadratic):** work grows like $T \times T$. Doubling $T$ multiplies the work by $2^2 = 4$.
 
 **Worked example.** Compare three operations as $T$ doubles from `1,000` to `2,000` to `4,000`:
 
@@ -304,7 +304,7 @@ A number's **precision** sets how many bits store each scalar:
 | FP16 / BF16 | 16 bits | 2 bytes | Standard inference and KV cache |
 | INT8 | 8 bits | 1 byte | Quantized storage |
 
-Total memory in bytes equals `number of elements * bytes per element`.
+Total memory in bytes equals $\text{number of elements} \times \text{bytes per element}$.
 
 **Worked example.** A tensor of shape `(2048, 1024)` holds $2048 \times 1024 = 2{,}097{,}152$ numbers.
 
@@ -312,7 +312,7 @@ Total memory in bytes equals `number of elements * bytes per element`.
 - **FP16 (2 B):** $2{,}097{,}152 \times 2 = 4{,}194{,}304\text{ B} = 4\text{ MB}$.
 - **INT8 (1 B):** $2{,}097{,}152 \times 1 = 2{,}097{,}152\text{ B} = 2\text{ MB}$.
 
-To convert between `GB` and `MB` in the binary convention, multiply or divide by `1024`: `1.5 GB` equals `1.5 * 1024 = 1536 MB`.
+To convert between `GB` and `MB` in the binary convention, multiply or divide by `1024`: `1.5 GB` equals $1.5 \times 1024 = 1536\text{ MB}$.
 
 Used on [KV cache, MQA and GQA](learn-kvcache.html).
 
@@ -320,8 +320,8 @@ Used on [KV cache, MQA and GQA](learn-kvcache.html).
 
 Most lost marks on numerical questions come from calculator settings and rounding, not from forgetting the formula. Follow this five-step routine on every calculation:
 
-1. **Check angle mode first.** Switch the calculator to **RAD** before touching `sin` or `cos`. On $\cos(2)$, radian mode gives `-0.4161`, while degree mode gives `+0.9994` (wrong sign and wrong size).
-2. **Write the formula before plugging in.** State shapes, signs (`i - j` vs `j - i`), and every factor of `2`.
+1. **Check angle mode first.** Switch the calculator to **RAD** before touching $\sin$ or $\cos$. On $\cos(2)$, radian mode gives `-0.4161`, while degree mode gives `+0.9994` (wrong sign and wrong size).
+2. **Write the formula before plugging in.** State shapes, signs ($i - j$ vs $j - i$), and every factor of `2`.
 3. **Keep full precision in intermediate steps.** Round only the final answer to the requested decimal places. Using logits `[2.0, 1.0, 0.0]`, exact intermediates give $P(1) = 7.389056 / 11.107338 = 0.6652$. Rounding each $e^z$ to one decimal place first (`7.4`, `2.7`, `1.0`) gives `7.4 / 11.1 = 0.6667`, shifting the answer.
 4. **Read the requested unit twice.** Check whether the answer box wants bits or bytes, bytes or MB, KB or GB, or decimal probability vs percentage.
 5. **Sanity-check the output.** Probabilities must lie in `[0, 1]` and sum to `1`. A rotated vector must keep the same length. Memory in FP16 must be half of FP32.
@@ -331,23 +331,23 @@ Used on [Position encodings](learn-positions.html), [Decoding](learn-decoding.ht
 ## Do not lose marks here
 
 - **Degrees instead of radians:** wrong $\cos(2) = 0.9994$; right $\cos(2) = -0.4161$.
-- **Multiplying by temperature $T$:** wrong $e^{z_i \cdot T}$; right $e^{z_i / T}$.
-- **Dividing variance by $n - 1$:** wrong for LayerNorm; right uses population variance divided by $n$.
-- **Confusing bits with bytes for FP16:** wrong `16 bytes` per number; right `16 bits = 2 bytes` per number.
-- **Assuming causal attention is $O(T)$:** wrong; $T(T+1)/2$ is still $O(T^2)$ and roughly quadruples when $T$ doubles.
+- **Multiplying by temperature** $T$: wrong $e^{z_i \cdot T}$; right $e^{z_i / T}$.
+- **Dividing variance by** $n - 1$: wrong for LayerNorm; right uses population variance divided by $n$.
+- **Confusing bits with bytes for FP16:** wrong `16 bytes` per number; right $16\text{ bits} = 2\text{ bytes}$ per number.
+- **Assuming causal attention is** $O(T)$: wrong; $T(T+1)/2$ is still $O(T^2)$ and roughly quadruples when $T$ doubles.
 - **Rounding too early in softmax:** wrong `7.4 / 11.1 = 0.6667`; right keeps full precision to get `0.6652`.
 
 ## Two-minute recap
 
 - Text flows through tokens, integer IDs, embeddings, layers, raw logits, softmax probabilities, and a decoding rule.
-- Dot product multiplies matching entries and adds them; matrix multiply pairs rows of the left matrix with columns of the right: `(m, k) x (k, n) = (m, n)`.
-- Transpose swaps rows and columns; `K` of shape `(T, d)` gives `K^T` of shape `(d, T)` and `Q K^T` of shape `(T, T)`.
+- Dot product multiplies matching entries and adds them; matrix multiply pairs rows of the left matrix with columns of the right: $(m, k) \times (k, n) = (m, n)$.
+- Transpose swaps rows and columns; $K$ of shape $(T, d)$ gives $K^\top$ of shape $(d, T)$ and $Q K^\top$ of shape $(T, T)$.
 - Logs turn products into sums so models add negative log-probabilities instead of multiplying tiny numbers.
-- Softmax turns logits into probabilities summing to `1`; temperature divides logits by `T` before softmax.
+- Softmax turns logits into probabilities summing to `1`; temperature divides logits by $T$ before softmax.
 - RoPE uses radians and 2D rotations that preserve vector length: $(x\cos\theta - y\sin\theta,\ x\sin\theta + y\cos\theta)$.
 - Parameters are all learnable weights and biases; LayerNorm divides variance by $n$.
 - Doubling $T$ multiplies $O(T)$ work by `2` and $O(T^2)$ work (even causal half-matrices) by roughly `4`.
-- GPU memory uses `1 byte = 8 bits`, `1 MB = 1024^2 bytes`, FP32 = `4 B`, FP16 = `2 B`, and INT8 = `1 B`.
+- GPU memory uses $1\text{ byte} = 8\text{ bits}$, $1\text{ MB} = 1024^2\text{ bytes}$, FP32 = `4 B`, FP16 = `2 B`, and INT8 = `1 B`.
 
 ## Key terms
 
@@ -364,5 +364,5 @@ Used on [Position encodings](learn-positions.html), [Decoding](learn-decoding.ht
 - **Radian**: The standard unit of angle measure in calculus and LLM formulas, where $2\pi$ radians equals 360 degrees.
 - **Softmax**: A function that exponentiates raw scores and divides by their sum so all outputs are positive and total 1.
 - **Token**: A small chunk of text (word, subword, or symbol) mapped to one integer ID from the model vocabulary.
-- **Transpose**: The matrix operation that turns rows into columns, swapping shape `(m, n)` to `(n, m)`.
+- **Transpose**: The matrix operation that turns rows into columns, swapping shape $(m, n)$ to $(n, m)$.
 - **Variance**: The average squared distance from the mean, computed by dividing by $n$ in Layer Normalization.

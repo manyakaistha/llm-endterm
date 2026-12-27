@@ -29,7 +29,7 @@ Imagine reading a book one word at a time and rewriting your notes for page 1 ev
 
 Decoder attention applies a **causal mask**: token $i$ attends only to positions $1, \dots, i$, never to future tokens $j > i$. Adding token $x_4$ leaves the hidden states at positions 1, 2, and 3 untouched. Multiplying those unchanged hidden states by $W_K$ and $W_V$ gives the exact same $k_1, k_2, k_3$ and $v_1, v_2, v_3$.
 
-**Worked check (step 4, one head, $d_h = 2$).** Steps 1 to 3 already saved $K_{1:3} = [[1, 0], [0, 1], [1, 1]]$ and $V_{1:3} = [[1, 2], [3, 1], [0, 4]]$. When token $x_4$ arrives, the model computes only $q_4 = [1, 1]$, $k_4 = [2, 0]$, and $v_4 = [2, 2]$, appends $k_4$ and $v_4$ to the cache, and runs attention for $q_4$ alone:
+**Worked check** (step 4, one head, $d_h = 2$). Steps 1 to 3 already saved $K_{1:3} = [[1, 0], [0, 1], [1, 1]]$ and $V_{1:3} = [[1, 2], [3, 1], [0, 4]]$. When token $x_4$ arrives, the model computes only $q_4 = [1, 1]$, $k_4 = [2, 0]$, and $v_4 = [2, 2]$, appends $k_4$ and $v_4$ to the cache, and runs attention for $q_4$ alone:
 
 1. Dot products $q_4 \cdot k_j$: $[1, 1, 2, 2]$.
 2. Divide by $\sqrt{2} \approx 1.4142$: $[0.7071, 0.7071, 1.4142, 1.4142]$.
@@ -75,14 +75,14 @@ Positions 1 to 3 are never projected again, and $q_1, q_2, q_3$ are never recomp
 <rect x="540" y="172" width="140" height="50" rx="6" fill="#1e2732" stroke="#86c5ff" stroke-width="1.5"/>
 <text x="610" y="194" text-anchor="middle" fill="#e9eef4" font-family="sans-serif" font-size="15">q4 attends to</text>
 <text x="610" y="213" text-anchor="middle" fill="#e9eef4" font-family="sans-serif" font-size="15">all 4 K, V rows</text>
-</svg><figcaption>At step 4, naive decoding recomputes past key and value pairs (amber). With a KV cache, past rows are read from memory and only K4, V4, and q4 are computed.</figcaption></figure>
+</svg><figcaption>At step 4, naive decoding recomputes past key and value pairs (amber). With a KV cache, past rows are read from memory and only $K_4$, $V_4$, and $q_4$ are computed.</figcaption></figure>
 
 Across generating $T = 1{,}024$ tokens (one layer, one head):
 
 - **Without cache:** $1 + 2 + \dots + 1{,}024 = \frac{1{,}024 \times 1{,}025}{2} = 524{,}800$ token projections.
 - **With cache:** $1{,}024$ token projections, which is **512.5 times fewer**.
 
-At step $T$ (fixed head size $d_h$), recomputing all $T$ queries against $T$ keys costs $O(T^2 d_h)$. With a KV cache, one query $q_T$ attends to $T$ cached keys and values, costing $O(T d_h)$, which is **linear in $T$**.
+At step $T$ (fixed head size $d_h$), recomputing all $T$ queries against $T$ keys costs $O(T^2 d_h)$. With a KV cache, one query $q_T$ attends to $T$ cached keys and values, costing $O(T d_h)$, which is **linear in** $T$.
 
 - **Queries are never cached:** past queries $q_1, \dots, q_{t-1}$ are never needed again.
 - **Training does not use a KV cache:** the full target sequence is already known, so training runs one parallel forward pass using **teacher forcing**.
@@ -125,17 +125,17 @@ Each layer stores $n_K$ key vectors and $n_V$ value vectors per token, each of l
 
 $$\text{Total bytes} = B \times S \times L \times (n_K + n_V) \times d_h \times b$$
 
-When $n_K = n_V = n_{kv}$ (almost every model), $(n_K + n_V) = 2 n_{kv}$:
+When $n_K = n_V = n_{\text{kv}}$ (almost every model), $(n_K + n_V) = 2 n_{\text{kv}}$:
 
-$$\text{Bytes per token (}B=1\text{)} = 2 \times L \times n_{kv} \times d_h \times b$$
+$$\text{Bytes per token (}B=1\text{)} = 2 \times L \times n_{\text{kv}} \times d_h \times b$$
 
-$$\text{Total bytes} = 2 \times B \times S \times L \times n_{kv} \times d_h \times b$$
+$$\text{Total bytes} = 2 \times B \times S \times L \times n_{\text{kv}} \times d_h \times b$$
 
-For standard **Multi-Head Attention (MHA)**, $n_{kv} = H$ and $H \times d_h = d_{\text{model}}$, giving:
+For standard **Multi-Head Attention (MHA)**, $n_{\text{kv}} = H$ and $H \times d_h = d_{\text{model}}$, giving:
 
 $$\text{Total bytes (MHA)} = 2 \times B \times S \times L \times d_{\text{model}} \times b$$
 
-Papers rename symbols slightly: layers $L$ ($n_{\text{layers}}$), query heads $H$ ($n_h, n_Q$), KV heads $n_K, n_V$ ($n_{kv}, G$), head size $d_h$ ($d_{\text{head}}, d_k$), sequence length $S$ ($n, T$), and precision bytes $b$ ($p$).
+Papers rename symbols slightly: layers $L$ ($n_{\text{layers}}$), query heads $H$ ($n_h, n_Q$), KV heads $n_K, n_V$ ($n_{\text{kv}}, G$), head size $d_h$ ($d_{\text{head}}, d_k$), sequence length $S$ ($n, T$), and precision bytes $b$ ($p$).
 
 ### Worked example 1: full size in FP32 (MHA)
 
@@ -178,7 +178,7 @@ During decoding, reading cached $K$ and $V$ vectors from GPU memory is the main 
 
 - **Multi-Head Attention (MHA):** $H$ query heads, $H$ key heads, and $H$ value heads.
 - **Multi-Query Attention (MQA):** $H$ query heads, **1** key head, and **1** value head. Every query head keeps its own projection and attention output, but all share one $K$ and $V$ pair. Cache shrinks by $H\times$.
-- **Grouped-Query Attention (GQA):** splits $H$ query heads into $G$ equal groups ($1 < G < H$). Each group of $H/G$ query heads shares 1 key/value head, so **$G$ key/value heads** are trained and cached. Cache shrinks by $(H/G)\times$.
+- **Grouped-Query Attention (GQA):** splits $H$ query heads into $G$ equal groups ($1 < G < H$). Each group of $H/G$ query heads shares 1 key/value head, so $G$ **key/value heads** are trained and cached. Cache shrinks by $(H/G)\times$.
 
 MHA ($G = H$) and MQA ($G = 1$) are the two endpoints of GQA. MQA can lose quality unless uptrained; GQA preserves nearly MHA quality while keeping the cache small.
 
@@ -244,7 +244,7 @@ MHA ($G = H$) and MQA ($G = 1$) are the two endpoints of GQA. MQA can lose quali
 <text x="585" y="169" text-anchor="middle" fill="#f2c57c" font-family="sans-serif" font-size="15">KV1</text>
 <text x="585" y="210" text-anchor="middle" fill="#b4c0cd" font-family="sans-serif" font-size="15">1 KV head cached</text>
 <text x="585" y="232" text-anchor="middle" fill="#86c5ff" font-family="sans-serif" font-size="15">4x smaller cache</text>
-</svg><figcaption>For 4 query heads, MHA keeps 4 KV heads, GQA (G=2) keeps 2 KV heads (2x smaller), and MQA keeps 1 shared KV head (4x smaller). All keep all 4 query heads.</figcaption></figure>
+</svg><figcaption>For 4 query heads, MHA keeps 4 KV heads, GQA ($G=2$) keeps 2 KV heads ($2\times$ smaller), and MQA keeps 1 shared KV head ($4\times$ smaller). All keep all 4 query heads.</figcaption></figure>
 
 ### Worked comparison: MHA vs GQA vs MQA
 
@@ -252,10 +252,10 @@ Fix $L = 40$, $H = 32$ query heads, $d_h = 128$, FP16 ($b = 2$), $B = 2$, $S = 4
 
 | Variant | KV heads ($G$) | Q per KV | Bytes/token ($B=1$) | Total MB | Total GB | vs MHA |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| MHA | 32 | 1 | 655,360 B (640 KB) | 5,120 | 5.00 | 1x |
-| GQA-8 | 8 | 4 | 163,840 B (160 KB) | 1,280 | 1.25 | 4x smaller |
-| GQA-4 | 4 | 8 | 81,920 B (80 KB) | 640 | 0.625 | 8x smaller |
-| MQA | 1 | 32 | 20,480 B (20 KB) | 160 | 0.15625 | 32x smaller |
+| MHA | 32 | 1 | 655,360 B (640 KB) | 5,120 | 5.00 | $1\times$ |
+| GQA-8 | 8 | 4 | 163,840 B (160 KB) | 1,280 | 1.25 | $4\times$ smaller |
+| GQA-4 | 4 | 8 | 81,920 B (80 KB) | 640 | 0.625 | $8\times$ smaller |
+| MQA | 1 | 32 | 20,480 B (20 KB) | 160 | 0.15625 | $32\times$ smaller |
 
 Moving from MHA to GQA-8 saves $3{,}840\text{ MB}$ ($3.75\text{ GB}$). Both MQA and GQA still run **full attention** over every past token, so decoding step $T$ stays $O(T)$.
 
@@ -294,14 +294,14 @@ FlashAttention tiles $Q, K, V$ between HBM and SRAM to speed up attention comput
 
 ## Do not lose marks here
 
-- **Dropping the factor of 2 for $K$ and $V$:** right is $2 \times L \times H \times d_h \times b$ (MHA per token); dropping 2 halves the answer.
-- **Dropping precision bytes $b$:** FP16 has two separate factors of 2 (one for $K + V$, one for 2 bytes). FP32 multiplies by $4$.
-- **Plugging query heads $n_Q$ into GQA size:** use $n_K + n_V$, never $n_Q$. In Example 2, $n_Q = 28$ gives $3{,}136\text{ MB}$ instead of $448\text{ MB}$.
-- **Dividing by $10^6$ instead of $1{,}048{,}576$:** exams use binary MB ($1024^2 = 1{,}048{,}576\text{ bytes}$).
+- **Dropping the factor of 2 for** $K$ **and** $V$: right is $2 \times L \times H \times d_h \times b$ (MHA per token); dropping 2 halves the answer.
+- **Dropping precision bytes** $b$: FP16 has two separate factors of 2 (one for $K + V$, one for 2 bytes). FP32 multiplies by $4$.
+- **Plugging query heads** $n_Q$ **into GQA size:** use $n_K + n_V$, never $n_Q$. In Example 2, $n_Q = 28$ gives $3{,}136\text{ MB}$ instead of $448\text{ MB}$.
+- **Dividing by** $10^6$ **instead of** $1{,}048{,}576$: exams use binary MB ($1024^2 = 1{,}048{,}576\text{ bytes}$).
 - **Saying KV caching runs in training:** wrong. Training uses parallel teacher forcing with no cache.
 - **Saying KV caching lowers accuracy:** wrong. It produces the exact same mathematical outputs.
 - **Saying MQA has 1 query head:** wrong. MQA keeps $H$ query heads and collapses only $K$ and $V$ to $1$ head.
-- **Multiplying $H \times G$ for GQA:** wrong. GQA trains $G$ KV heads ($1 < G < H$).
+- **Multiplying** $H \times G$ **for GQA:** wrong. GQA trains $G$ KV heads ($1 < G < H$).
 - **Confusing PagedAttention with FlashAttention:** PagedAttention removes KV-cache fragmentation; FlashAttention optimizes HBM-to-SRAM tiling.
 - **Claiming unbounded caches cause quadratic per-step latency:** wrong. They cause GPU memory exhaustion (OOM); per-step attention stays $O(T)$.
 
@@ -310,8 +310,8 @@ FlashAttention tiles $Q, K, V$ between HBM and SRAM to speed up attention comput
 - Causal masking freezes past hidden states, so past $K$ and $V$ vectors stay constant as new tokens arrive.
 - KV caching stores past $K$ and $V$ (never $Q$) during inference only, not training.
 - It trades extra GPU memory for lower per-token latency, keeps exact accuracy, and crashes with OOM if unbounded.
-- Per-token bytes: $2 \times L \times n_{kv} \times d_h \times b$. Total bytes: multiply by $B \times S$. Divide by $1{,}048{,}576$ for MB.
-- In MHA, $n_{kv} = H$ ($H \times d_h = d_{\text{model}}$). In GQA, $n_{kv} = G$. In MQA, $n_{kv} = 1$.
+- Per-token bytes: $2 \times L \times n_{\text{kv}} \times d_h \times b$. Total bytes: multiply by $B \times S$. Divide by $1{,}048{,}576$ for MB.
+- In MHA, $n_{\text{kv}} = H$ ($H \times d_h = d_{\text{model}}$). In GQA, $n_{\text{kv}} = G$. In MQA, $n_{\text{kv}} = 1$.
 - Cache shrinks by $H / G$ when sharing KV heads across $G$ groups. Never plug $n_Q$ into GQA cache size.
 - MQA, GQA, and PagedAttention all compute full attention in $O(T)$ per decoding step.
 - PagedAttention splits the KV cache into fixed-size non-contiguous pages via a block table, eliminating fragmentation.

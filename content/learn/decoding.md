@@ -1,7 +1,7 @@
 Decoding turns a language model's next-token probabilities into text, one token at a time. It decides whether you pick the highest score, track several partial sentences, or sample randomly from a filtered pool. Exams test hand calculations for temperature softmax, top-$k$, and top-$p$ sampling, plus spotting deterministic settings.
 
 :::pre You need
-- **Powers and $e^x$**: evaluating $e^z$ for positive, zero, and negative numbers; $e^x > 0$ grows fast.
+- **Powers and** $e^x$: evaluating $e^z$ for positive, zero, and negative numbers; $e^x > 0$ grows fast.
 - **Probabilities**: non-negative values summing to $1$; dividing each kept value by their sum rescales them to $1$.
 - **Softmax, logs, big-O**: see [the maths page](learn-foundations.html) for vectors, matrix multiplication, powers, logs, softmax, sine and cosine in radians, big-O growth, and bits and bytes.
 - **Autoregressive generation**: predicting one token at step $t$, appending it to the prompt, and feeding that prefix into step $t+1$.
@@ -45,9 +45,9 @@ For `rain: 3.0`, `wind: 2.0`, `snow: 1.0`, `fog: 0.0`:
 
 $$P(i \mid T) = \frac{e^{z_i / T}}{\sum_{j=1}^{V} e^{z_j / T}}$$
 
-- **$T = 1$**: standard softmax, unchanged.
-- **$T > 1$ (high)**: shrinks logit gaps and flattens the distribution. As $T \to \infty$, $P(i \mid T) \to 1/V$ (uniform).
-- **$0 < T < 1$ (low)**: widens logit gaps and sharpens the distribution. As $T \to 0^+$, $P(i \mid T)$ approaches a one-hot peak on the largest logit (greedy).
+- $T = 1$: standard softmax, unchanged.
+- $T > 1$ **(high)**: shrinks logit gaps and flattens the distribution. As $T \to \infty$, $P(i \mid T) \to 1/V$ (uniform).
+- $0 < T < 1$ **(low)**: widens logit gaps and sharpens the distribution. As $T \to 0^+$, $P(i \mid T)$ approaches a one-hot peak on the largest logit (greedy).
 
 :::key Key fact
 Dividing by $T > 0$ preserves token rank order. It reshapes probabilities, never which token is largest.
@@ -55,9 +55,9 @@ Dividing by $T > 0$ preserves token rank order. It reshapes probabilities, never
 
 On `[3.0, 2.0, 1.0, 0.0]`:
 
-- **$T = 2.0$**: scaled `[1.5, 1.0, 0.5, 0.0]`, exponentials `[4.4817, 2.7183, 1.6487, 1.0000]`, sum `9.8487`. $P(\text{rain}) = 4.4817 / 9.8487 \approx 0.4551$.
-- **$T = 0.5$**: scaled `[6.0, 4.0, 2.0, 0.0]`, exponentials `[403.4288, 54.5982, 7.3891, 1.0000]`, sum `466.4160`. $P(\text{rain}) = 403.4288 / 466.4160 \approx 0.8650$.
-- **$T = 0.1$**: scaled `[30, 20, 10, 0]`, giving $P(\text{rain}) \approx 0.999955$.
+- $T = 2.0$: scaled `[1.5, 1.0, 0.5, 0.0]`, exponentials `[4.4817, 2.7183, 1.6487, 1.0000]`, sum `9.8487`. $P(\text{rain}) = 4.4817 / 9.8487 \approx 0.4551$.
+- $T = 0.5$: scaled `[6.0, 4.0, 2.0, 0.0]`, exponentials `[403.4288, 54.5982, 7.3891, 1.0000]`, sum `466.4160`. $P(\text{rain}) = 403.4288 / 466.4160 \approx 0.8650$.
+- $T = 0.1$: scaled `[30, 20, 10, 0]`, giving $P(\text{rain}) \approx 0.999955$.
 
 Always divide by the printed value of $T$, before softmax, even if the stem labels it loosely.
 
@@ -73,7 +73,7 @@ $$P'(w) = \begin{cases} \dfrac{P(w)}{\sum_{u \in V_k} P(u)} & \text{if } w \in V
 
 Here $V_k$ is the set of the $k$ highest-scoring tokens, $P(w)$ is the original probability of token $w$, and $P'(w)$ is the rescaled sampling probability.
 
-**Worked example A (temperature plus top-$k$).** Given logits `red: 2.4, blue: 2.0, green: 1.5, yellow: 0.8, black: -0.3`, apply $T = 0.5$ and top-$k$ with $k = 3$:
+**Worked example A** (temperature plus top-$k$). Given logits `red: 2.4, blue: 2.0, green: 1.5, yellow: 0.8, black: -0.3`, apply $T = 0.5$ and top-$k$ with $k = 3$:
 
 1. Divide by $T = 0.5$: `red: 4.8, blue: 4.0, green: 3.0, yellow: 1.6, black: -0.6`.
 2. Rank descending: `red > blue > green > yellow > black` (the order did not change because $T > 0$).
@@ -113,7 +113,7 @@ Notice the two most frequent exam traps in one formula: you must include the tok
    - `south`: $0.2672$ (sum $0.7541 < 0.78$)
    - `east`: $0.1327$ (sum $0.8868 \ge 0.78$, stop)
    - `west`: $0.0805$, `up`: $0.0327$ (dropped)
-3. Pool size: **$3$ tokens**. Stopping at $2$ is wrong because $0.7541 < 0.78$.
+3. Pool size: $3$ **tokens**. Stopping at $2$ is wrong because $0.7541 < 0.78$.
 4. Kept sum: $S = 0.4869 + 0.2672 + 0.1327 = 0.8868$.
 5. Renormalize `north`:
 
@@ -171,7 +171,7 @@ Higher $T$ flattens probabilities and expands the nucleus. On these logits with 
 <text x="156" y="290" fill="#e9eef4" font-family="system-ui, sans-serif" font-size="15">Kept by top-p (p = 0.82)</text>
 <line x1="364" y1="285" x2="392" y2="285" stroke="#f2c57c" stroke-width="2.5" stroke-dasharray="5 4"/>
 <text x="402" y="290" fill="#f2c57c" font-family="system-ui, sans-serif" font-size="15">Top-k cutoff (k = 3 fixed)</text>
-</svg><figcaption>Top-p (p = 0.82) shrinks to 2 tokens when confident and expands to 4 when uncertain. Top-k (k = 3) keeps 3 tokens in both cases.</figcaption></figure>
+</svg><figcaption>Top-$p$ ($p = 0.82$) shrinks to 2 tokens when confident and expands to 4 when uncertain. Top-$k$ ($k = 3$) keeps 3 tokens in both cases.</figcaption></figure>
 
 Neither top-$k$ nor top-$p$ is always a subset of the other. If $k = 5$, $p = 0.8$, and the top token has probability $0.9$, then top-$p$ has $1$ token while top-$k$ has $5$. On a flat distribution, top-$p$ can exceed $k$.
 
@@ -188,10 +188,10 @@ Every decoding method falls into one of two groups:
 
 Four exam traps appear repeatedly in MSQ questions on this distinction:
 
-1. **Greedy decoding with $T = 2$ (or any $T > 0$)** is still deterministic. Dividing logits by positive $T$ never changes which token is largest, so $\arg\max_i P(i \mid T) = \arg\max_i z_i$.
-2. **Beam search with $k = 5$** is still deterministic. Tracking five candidate sentences does not introduce random sampling; it always returns the single highest-scoring sequence.
-3. **Top-$p$ or top-$k$ with $T = 1$** is still stochastic. Setting $T = 1$ leaves the softmax probabilities unchanged and does not turn off random sampling. Even a small $p$ like $0.2$ stays random whenever the top token has probability below $0.2$.
-4. **Top-$k$ with $k = 1$, or temperature $T = 0$**, collapses to greedy decoding and is deterministic.
+1. **Greedy decoding with** $T = 2$ (or any $T > 0$) is still deterministic. Dividing logits by positive $T$ never changes which token is largest, so $\arg\max_i P(i \mid T) = \arg\max_i z_i$.
+2. **Beam search with** $k = 5$ is still deterministic. Tracking five candidate sentences does not introduce random sampling; it always returns the single highest-scoring sequence.
+3. **Top-$p$ or top-$k$ with** $T = 1$ is still stochastic. Setting $T = 1$ leaves the softmax probabilities unchanged and does not turn off random sampling. Even a small $p$ like $0.2$ stays random whenever the top token has probability below $0.2$.
+4. **Top-$k$ with** $k = 1$, **or temperature** $T = 0$, collapses to greedy decoding and is deterministic.
 
 {{pyq:6406531863547}}
 
@@ -217,7 +217,7 @@ $$\text{Decoder runs} = \sum_{t=0}^{L-1} V^t = \frac{V^L - 1}{V - 1}$$
 
 Do not confuse decoder runs with the $V^L$ candidate sequences at the leaves. For $V = 3$ and $L = 3$, there are $3^3 = 27$ leaf sequences, while the total number of decoder runs is $1 + 3 + 9 = \frac{27 - 1}{3 - 1} = 13$.
 
-**Worked example (greedy vs beam $k = 2$).** Consider vocabulary `{go, turn, stop}` ($V = 3$). At $t = 1$, probabilities are `go: 0.50, turn: 0.40, stop: 0.10`. At $t = 2$, the conditional distributions are:
+**Worked example** (greedy vs beam $k = 2$). Consider vocabulary `{go, turn, stop}` ($V = 3$). At $t = 1$, probabilities are `go: 0.50, turn: 0.40, stop: 0.10`. At $t = 2$, the conditional distributions are:
 
 - After `go`: `go: 0.40, turn: 0.35, stop: 0.25`
 - After `turn`: `go: 0.70, turn: 0.20, stop: 0.10`
@@ -265,12 +265,12 @@ Greedy decoding picks `go` at $t = 1$ ($0.50$), then `go` at $t = 2$ ($0.40$), g
 <text x="308" y="305" fill="#f2c57c" font-family="system-ui, sans-serif" font-size="15">Greedy path (k = 1)</text>
 <rect x="478" y="294" width="16" height="12" rx="2" fill="none" stroke="#425164" stroke-width="1.5" stroke-dasharray="3 2"/>
 <text x="502" y="305" fill="#b4c0cd" font-family="system-ui, sans-serif" font-size="15">Pruned</text>
-</svg><figcaption>Beam search with k = 2 keeps turn alive after step 1 and finds turn go (0.280), beating greedy go go (0.200). Dashed boxes are pruned.</figcaption></figure>
+</svg><figcaption>Beam search with $k = 2$ keeps turn alive after step 1 and finds turn go (0.280), beating greedy go go (0.200). Dashed boxes are pruned.</figcaption></figure>
 
 When a quiz asks for the minimum beam width needed to keep a target sequence alive, rank **cumulative prefix products** at every step, not the single-column rank of each token.
 
-:::trap Beam search vs top-k sampling
-Both inspect the top $k$ highest-probability tokens. Beam search **keeps all $k$** as parallel hypotheses deterministically. Top-$k$ sampling **picks one** token randomly from those $k$ candidates.
+:::trap Beam search vs top-$k$ sampling
+Both inspect the top $k$ highest-probability tokens. Beam search **keeps all** $k$ as parallel hypotheses deterministically. Top-$k$ sampling **picks one** token randomly from those $k$ candidates.
 :::
 
 In January 2024 end terms (not repeated since), a 4-mark question printed a probability matrix $\hat{Y}$ and asked for the greedy sequence: take the argmax of each row and exclude the input `[start]` token.
@@ -299,12 +299,12 @@ Use this decision rule for scenario questions:
 ## Do not lose marks here
 
 - **Stopping early in top-$p$**: with cumulative sums `0.4869`, `0.7541`, `0.8868` and $p = 0.78$, the pool has **3** tokens, not **2**. Always include the token that crosses $p$.
-- **Dividing by $p$ when renormalizing**: divide by the actual kept sum $S = 0.8868$, giving `0.549`, not by $p = 0.78$, which wrongly gives `0.624`.
-- **Multiplying logits by $T$**: temperature always divides ($z_i / T$), never multiplies ($z_i \cdot T$), and always runs before softmax.
+- **Dividing by** $p$ **when renormalizing**: divide by the actual kept sum $S = 0.8868$, giving `0.549`, not by $p = 0.78$, which wrongly gives `0.624`.
+- **Multiplying logits by** $T$: temperature always divides ($z_i / T$), never multiplies ($z_i \cdot T$), and always runs before softmax.
 - **Forgetting to renormalize in top-$k$**: after keeping `{0.36, 0.28}`, divide by `0.64`, not `1.00`, giving `0.5625`, not `0.36`.
-- **Calling greedy with $T = 2$ stochastic**: $T > 0$ preserves rank order, so greedy still outputs the same argmax every run.
-- **Calling beam search with $k = 5$ stochastic**: beam search is always deterministic; top-$k$ sampling is the random one.
-- **Confusing $T \to 0^+$ with $T \to \infty$**: $T \to 0^+$ gives a one-hot greedy choice; $T \to \infty$ gives a uniform distribution.
+- **Calling greedy with** $T = 2$ **stochastic**: $T > 0$ preserves rank order, so greedy still outputs the same argmax every run.
+- **Calling beam search with** $k = 5$ **stochastic**: beam search is always deterministic; top-$k$ sampling is the random one.
+- **Confusing** $T \to 0^+$ **with** $T \to \infty$: $T \to 0^+$ gives a one-hot greedy choice; $T \to \infty$ gives a uniform distribution.
 - **Confusing exhaustive runs with leaves**: for $V = 3, L = 3$, leaves $= 3^3 = 27$, while decoder runs $= (27 - 1)/(3 - 1) = 13$.
 - **Assuming sampling guarantees grammar**: neither top-$k$ nor top-$p$ guarantees grammatical text.
 
@@ -328,8 +328,8 @@ Use this decision rule for scenario questions:
 - **Beam search**: Deterministic search keeping the top $k$ partial sequences alive at each step.
 - **Beam width**: Integer $k$ setting how many partial sequences beam search keeps.
 - **Exhaustive search**: Deterministic search expanding every length-$L$ sequence at exponential cost.
-- **Top-k sampling**: Stochastic strategy keeping the $k$ top tokens, renormalizing, and drawing one.
-- **Top-p sampling**: Stochastic (nucleus) strategy keeping the smallest prefix summing to at least $p$.
+- **Top-$k$ sampling**: Stochastic strategy keeping the $k$ top tokens, renormalizing, and drawing one.
+- **Top-$p$ sampling**: Stochastic (nucleus) strategy keeping the smallest prefix summing to at least $p$.
 - **Nucleus**: Dynamic set of highest-probability tokens selected by top-$p$ sampling at one step.
 - **Renormalization**: Dividing kept probabilities by their own sum so they total one again.
 - **Deterministic decoding**: Strategy with no random draw that repeats the same output every run.

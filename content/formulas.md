@@ -4,8 +4,8 @@ Symbols: $T$ is the number of tokens, $d$ is the model dimension, $h$ is the num
 
 | Method | Formula | Extra learned vectors |
 |---|---|---|
-| Sinusoidal | $PE_{(pos,2i)}=\sin\dfrac{pos}{10000^{2i/d}},\quad PE_{(pos,2i+1)}=\cos\dfrac{pos}{10000^{2i/d}}$ | $0$ |
-| Learned absolute (APE) | Add $p_{pos}$ to the token embedding | $T$ |
+| Sinusoidal | $PE_{(\text{pos},2i)}=\sin\dfrac{\text{pos}}{10000^{2i/d}}$<br>$PE_{(\text{pos},2i+1)}=\cos\dfrac{\text{pos}}{10000^{2i/d}}$ | $0$ |
+| Learned absolute (APE) | Add $p_{\text{pos}}$ to the token embedding | $T$ |
 | Relative (RPE) | One vector per offset $j-i$ | $2T-1$, or $2k+1$ with clipping at $k$ |
 | RoPE | Rotate $q$ and $k$, after $W_Q$ and $W_K$ | $0$ |
 | ALiBi | $\text{score}_{ij}-m\,\lvert i-j\rvert$, before softmax | $0$ |
@@ -25,7 +25,7 @@ Set your calculator to radians unless the question gives degrees.
 
 | What | Formula |
 |---|---|
-| Attention | $\text{softmax}\!\left(\dfrac{QK^\top}{\sqrt{d_k}}\right)V$ |
+| Attention | $\operatorname{softmax}\!\left(\dfrac{QK^\top}{\sqrt{d_k}}\right)V$ |
 | Shapes | $Q,K,V$ are $T\times d_k$. The score matrix is $T\times T$. |
 | Head size | $d_k=d/h$ |
 | Scores for a padded batch | $B\,h\,T^2$ per layer |
@@ -57,24 +57,24 @@ Some papers leave out $\sqrt{d_k}$. Use the formula the question prints.
 
 ## KV cache
 
-$$\text{bytes}=2\times L\times B\times T\times h_{kv}\times d_{head}\times \text{bytes per number}$$
+$$\text{bytes}=2\times L\times B\times T\times h_{\text{kv}}\times d_{\text{head}}\times \text{bytes per number}$$
 
 | What | Value |
 |---|---|
 | The leading $2$ | Keys and values |
-| $h_{kv}$ | $h$ for ordinary attention, $1$ for multi-query, $g$ for grouped-query with $g$ groups |
+| $h_{\text{kv}}$ | $h$ for ordinary attention, $1$ for multi-query, $g$ for grouped-query with $g$ groups |
 | Bytes per number | FP32 is $4$, FP16 is $2$, INT8 is $1$ |
-| Units | $1$ MB $=1024^2$ bytes in most of these papers. Check what the question states. |
+| Units | $1\text{ MB}=1024^2\text{ bytes}$ in most of these papers. Check what the question states. |
 
-With ordinary attention, $h_{kv}\times d_{head}=d$.
+With ordinary attention, $h_{\text{kv}}\times d_{\text{head}}=d$.
 
 ## Parameters
 
 | Part | Count |
 |---|---|
 | Multi-head attention, no bias | $4d^2$ when $h\,d_k=d$ ($W_Q,W_K,W_V,W_O$) |
-| Feed-forward, no bias | $2\,d\,d_{ff}$ |
-| Feed-forward, with bias | $2\,d\,d_{ff}+d_{ff}+d$ |
+| Feed-forward, no bias | $2\,d\,d_{\text{ff}}$ |
+| Feed-forward, with bias | $2\,d\,d_{\text{ff}}+d_{\text{ff}}+d$ |
 | Batch or layer normalisation | $2d$ (scale and shift) |
 | Token embedding | $\lvert V\rvert\,d$ |
 | Learned positions | $T\,d$ |
@@ -88,9 +88,9 @@ Batch normalisation averages each feature over the samples. Layer normalisation 
 | Temperature | $p_i=\dfrac{e^{z_i/\tau}}{\sum_j e^{z_j/\tau}}$. Large $\tau$ is flatter, small $\tau$ is sharper. |
 | Greedy | Take the largest probability each time |
 | Beam search | Keep the $B$ partial texts with the largest $\sum\log p$ |
-| Top-k | Keep the $k$ largest, then rescale to sum to $1$ |
-| Top-p | Keep the smallest set, largest first, whose sum reaches $p$, then rescale |
-| Same text every run | Greedy, beam search, and top-k with $k=1$ |
+| Top-$k$ | Keep the $k$ largest, then rescale to sum to $1$ |
+| Top-$p$ | Keep the smallest set, largest first, whose sum reaches $p$, then rescale |
+| Same text every run | Greedy, beam search, and top-$k$ with $k=1$ |
 
 ## Tokenizers
 

@@ -75,8 +75,8 @@ $$N \propto C^{0.5}, \qquad D \propto C^{0.5}$$
 
 That ratio is roughly $20$ tokens per parameter. Imbalanced scaling wastes compute:
 
-- **Huge $N$, small $D$:** the model is **under-trained** and loses to a smaller model trained on more tokens with the same $C$.
-- **Small $N$, huge $D$:** the model is **over-trained** and limited by capacity.
+- **Huge** $N$, **small** $D$: the model is **under-trained** and loses to a smaller model trained on more tokens with the same $C$.
+- **Small** $N$, **huge** $D$: the model is **over-trained** and limited by capacity.
 
 ### Power-law loss ratios
 

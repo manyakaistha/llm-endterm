@@ -390,12 +390,12 @@
    "fa": null
   },
   "640653821566": {
-   "s": "Consider the encoder layer of a **vanilla** transformer architecture with the following configurations:\n\n- Context length $T = 256$\n- Embedding dim $d_{embed} = d_{model} = 256$\n- Projected dimension $d_q = d_k = d_v = 32$\n- Number of heads $n_h = 8$\n- Feed-forward layer dimension $d_{ff} = 1024$\n\nThe parameters in the feed-forward neural network layer comprise both weights and biases. The input and output embeddings are shared. The model uses Absolute Position Embedding (APE) using a **fixed** sinusoidal encoding scheme.",
+   "s": "Consider the encoder layer of a **vanilla** transformer architecture with the following configurations:\n\n- Context length $T = 256$\n- Embedding dim $d_{\\text{embed}} = d_{\\text{model}} = 256$\n- Projected dimension $d_q = d_k = d_v = 32$\n- Number of heads $n_h = 8$\n- Feed-forward layer dimension $d_{\\text{ff}} = 1024$\n\nThe parameters in the feed-forward neural network layer comprise both weights and biases. The input and output embeddings are shared. The model uses Absolute Position Embedding (APE) using a **fixed** sinusoidal encoding scheme.",
    "f": null,
    "fa": null
   },
   "640653821562": {
-   "s": "A vocabulary contains four words $\\mathcal{V} = (\\text{coffee}, \\text{drink}, \\text{i}, \\text{often})$ and the corresponding embedding matrix\n\n$$E = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\\\ 1 & -1 \\\\ 1 & 1 \\end{bmatrix}$$\n\nAssume that no position information is added to the embeddings of input tokens. The parameters in the attention layer are\n\n$$W_Q = \\begin{bmatrix} 1 & 0.5 \\\\ 0.5 & -1 \\end{bmatrix}, \\quad W_K = \\begin{bmatrix} 1 & -0.5 \\\\ 1 & 0.25 \\end{bmatrix}, \\quad W_V = \\begin{bmatrix} 0.1 & 1 \\\\ 1 & 0.5 \\end{bmatrix}, \\quad W_O = \\begin{bmatrix} 1 & 1 \\\\ -1 & 1 \\end{bmatrix}$$\n\nSuppose the input sentence is “i drink coffee often”. The corresponding attention matrix $A = \\text{softmax}(QK^T)$ is given below:\n\n$$A = \\begin{bmatrix} 0.06 & 0.45 & 0.15 & 0.35 \\\\ 0.22 & 0.13 & 0.28 & 0.36 \\\\ 0.06 & 0.25 & 0.17 & 0.53 \\\\ 0.04 & 0.12 & 0.17 & 0.67 \\end{bmatrix}$$\n\nThen answer the following questions. If you think the given information is insufficient, then enter $-1$ as the answer.",
+   "s": "A vocabulary contains four words $\\mathcal{V} = (\\text{coffee}, \\text{drink}, \\text{i}, \\text{often})$ and the corresponding embedding matrix\n\n$$E = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\\\ 1 & -1 \\\\ 1 & 1 \\end{bmatrix}$$\n\nAssume that no position information is added to the embeddings of input tokens. The parameters in the attention layer are\n\n$$W_Q = \\begin{bmatrix} 1 & 0.5 \\\\ 0.5 & -1 \\end{bmatrix}, \\quad W_K = \\begin{bmatrix} 1 & -0.5 \\\\ 1 & 0.25 \\end{bmatrix}, \\quad W_V = \\begin{bmatrix} 0.1 & 1 \\\\ 1 & 0.5 \\end{bmatrix}, \\quad W_O = \\begin{bmatrix} 1 & 1 \\\\ -1 & 1 \\end{bmatrix}$$\n\nSuppose the input sentence is “i drink coffee often”. The corresponding attention matrix $A = \\operatorname{softmax}(QK^T)$ is given below:\n\n$$A = \\begin{bmatrix} 0.06 & 0.45 & 0.15 & 0.35 \\\\ 0.22 & 0.13 & 0.28 & 0.36 \\\\ 0.06 & 0.25 & 0.17 & 0.53 \\\\ 0.04 & 0.12 & 0.17 & 0.67 \\end{bmatrix}$$\n\nThen answer the following questions. If you think the given information is insufficient, then enter $-1$ as the answer.",
    "f": null,
    "fa": null
   },
@@ -410,17 +410,17 @@
    "fa": null
   },
   "640653820878": {
-   "s": "Consider the following vocabulary learnt using the Byte Pair Encoding (BPE) algorithm. The base vocabulary contains letters from $a - z$ and digits from $0 - 9$. The rest of the tokens are learned from the dataset\n\n$$\\mathcal{V} = (a, b, c, \\cdots, z, 0, 1, \\cdots, 9, in, th, lo, ing, et, ve, est, st, 10, \\text{[unk]})$$",
+   "s": "Consider the following vocabulary learnt using the Byte Pair Encoding (BPE) algorithm. The base vocabulary contains letters from $a - z$ and digits from $0 - 9$. The rest of the tokens are learned from the dataset\n\n$$\\mathcal{V} = (a, b, c, \\cdots, z, 0, 1, \\cdots, 9, \\text{in}, \\text{th}, \\text{lo}, \\text{ing}, \\text{et}, \\text{ve}, \\text{est}, \\text{st}, 10, \\text{[unk]})$$",
    "f": null,
    "fa": null
   },
   "640653820867": {
-   "s": "Consider the encoder layer of **vanilla** transformer architecture with the following configurations:\n\n- Context length $T = 256$\n- Embedding dim $d_{embed} = d_{model} = 256$\n- Projected dimension $d_q = d_k = d_v = 32$\n- Number of heads $n_h = 8$\n- feed-forward layer dimension $d_{ff} = 1024$\n\nThe parameters in the feed-forward neural network layer comprise both weights and biases. The input and output embeddings are shared. The model uses Absolute Position Embedding (APE) using **fixed** sinusoidal encoding scheme.",
+   "s": "Consider the encoder layer of **vanilla** transformer architecture with the following configurations:\n\n- Context length $T = 256$\n- Embedding dim $d_{\\text{embed}} = d_{\\text{model}} = 256$\n- Projected dimension $d_q = d_k = d_v = 32$\n- Number of heads $n_h = 8$\n- feed-forward layer dimension $d_{\\text{ff}} = 1024$\n\nThe parameters in the feed-forward neural network layer comprise both weights and biases. The input and output embeddings are shared. The model uses Absolute Position Embedding (APE) using **fixed** sinusoidal encoding scheme.",
    "f": null,
    "fa": null
   },
   "640653820863": {
-   "s": "A vocabulary contains four words $\\mathcal{V} = (\\text{coffee}, \\text{i}, \\text{like}, \\text{much})$ and the corresponding embedding matrix\n\n$$E = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\\\ 1 & -1 \\\\ 1 & 1 \\end{bmatrix}.$$\n\nAssume that no position information is added to the embeddings of input tokens. The parameters in the attention layer are\n\n$$W_Q = \\begin{bmatrix} 1 & 0.5 \\\\ 0.5 & -1 \\end{bmatrix}, \\quad W_K = \\begin{bmatrix} 1 & -0.5 \\\\ 1 & 0.25 \\end{bmatrix}, \\quad W_V = \\begin{bmatrix} 0.1 & 1 \\\\ 1 & 0.5 \\end{bmatrix}, \\quad W_O = \\begin{bmatrix} 1 & 1 \\\\ -1 & 1 \\end{bmatrix}$$\n\nSuppose the input sentence is “i like coffee much”. The corresponding attention matrix $A = \\text{softmax}(QK^T)$ is given below\n\n$$A = \\begin{bmatrix} 0.13 & 0.22 & 0.28 & 0.36 \\\\ 0.45 & 0.06 & 0.15 & 0.35 \\\\ 0.25 & 0.06 & 0.17 & 0.53 \\\\ 0.12 & 0.04 & 0.17 & 0.67 \\end{bmatrix}$$\n\nIf you think the given information is insufficient, then enter $-1$ as the answer.",
+   "s": "A vocabulary contains four words $\\mathcal{V} = (\\text{coffee}, \\text{i}, \\text{like}, \\text{much})$ and the corresponding embedding matrix\n\n$$E = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\\\ 1 & -1 \\\\ 1 & 1 \\end{bmatrix}.$$\n\nAssume that no position information is added to the embeddings of input tokens. The parameters in the attention layer are\n\n$$W_Q = \\begin{bmatrix} 1 & 0.5 \\\\ 0.5 & -1 \\end{bmatrix}, \\quad W_K = \\begin{bmatrix} 1 & -0.5 \\\\ 1 & 0.25 \\end{bmatrix}, \\quad W_V = \\begin{bmatrix} 0.1 & 1 \\\\ 1 & 0.5 \\end{bmatrix}, \\quad W_O = \\begin{bmatrix} 1 & 1 \\\\ -1 & 1 \\end{bmatrix}$$\n\nSuppose the input sentence is “i like coffee much”. The corresponding attention matrix $A = \\operatorname{softmax}(QK^T)$ is given below\n\n$$A = \\begin{bmatrix} 0.13 & 0.22 & 0.28 & 0.36 \\\\ 0.45 & 0.06 & 0.15 & 0.35 \\\\ 0.25 & 0.06 & 0.17 & 0.53 \\\\ 0.12 & 0.04 & 0.17 & 0.67 \\end{bmatrix}$$\n\nIf you think the given information is insufficient, then enter $-1$ as the answer.",
    "f": null,
    "fa": null
   },
@@ -430,7 +430,7 @@
    "fa": null
   },
   "6406531425141": {
-   "s": "A vocabulary $\\mathcal{V} = \\{\\text{tea}, \\text{you}, \\text{enjoy}, \\text{often}\\}$ is associated with the following embedding matrix:\n\n$$E = \\begin{bmatrix} 0 & 1 \\\\ 1 & 1 \\\\ 1 & 0 \\\\ -1 & 1 \\end{bmatrix}$$\n\nWords are indexed in the order shown above: \"tea\" (index $0$), \"you\" ($1$), \"enjoy\" ($2$), and \"often\" ($3$). No positional encodings are used.\n\nThe parameters of the attention layer are:\n\n$$W_Q = \\begin{bmatrix} 0.5 & 1 \\\\ 1 & 0.5 \\end{bmatrix}, \\quad W_K = \\begin{bmatrix} 1 & 0.5 \\\\ -0.5 & 1 \\end{bmatrix}, \\quad W_V = \\begin{bmatrix} 1 & 0.2 \\\\ 0.5 & 1 \\end{bmatrix}, \\quad W_O = \\begin{bmatrix} 0.5 & 0.5 \\\\ 1 & -1 \\end{bmatrix}$$\n\nFor the input sequence \"you enjoy tea often\", the computed attention matrix $A = \\text{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_k}}\\right)$ is given as:\n\n$$A = \\begin{bmatrix} 0.55 & 0.32 & 0.11 & 0.02 \\\\ 0.43 & 0.25 & 0.21 & 0.1 \\\\ 0.39 & 0.39 & 0.16 & 0.07 \\\\ 0.24 & 0.4 & 0.2 & 0.17 \\end{bmatrix}$$\n\nAnswer the given subquestions. If you believe the information is insufficient, enter $-1$ as your answer.",
+   "s": "A vocabulary $\\mathcal{V} = \\{\\text{tea}, \\text{you}, \\text{enjoy}, \\text{often}\\}$ is associated with the following embedding matrix:\n\n$$E = \\begin{bmatrix} 0 & 1 \\\\ 1 & 1 \\\\ 1 & 0 \\\\ -1 & 1 \\end{bmatrix}$$\n\nWords are indexed in the order shown above: \"tea\" (index $0$), \"you\" ($1$), \"enjoy\" ($2$), and \"often\" ($3$). No positional encodings are used.\n\nThe parameters of the attention layer are:\n\n$$W_Q = \\begin{bmatrix} 0.5 & 1 \\\\ 1 & 0.5 \\end{bmatrix}, \\quad W_K = \\begin{bmatrix} 1 & 0.5 \\\\ -0.5 & 1 \\end{bmatrix}, \\quad W_V = \\begin{bmatrix} 1 & 0.2 \\\\ 0.5 & 1 \\end{bmatrix}, \\quad W_O = \\begin{bmatrix} 0.5 & 0.5 \\\\ 1 & -1 \\end{bmatrix}$$\n\nFor the input sequence \"you enjoy tea often\", the computed attention matrix $A = \\operatorname{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_k}}\\right)$ is given as:\n\n$$A = \\begin{bmatrix} 0.55 & 0.32 & 0.11 & 0.02 \\\\ 0.43 & 0.25 & 0.21 & 0.1 \\\\ 0.39 & 0.39 & 0.16 & 0.07 \\\\ 0.24 & 0.4 & 0.2 & 0.17 \\end{bmatrix}$$\n\nAnswer the given subquestions. If you believe the information is insufficient, enter $-1$ as your answer.",
    "f": null,
    "fa": null
   },
@@ -460,7 +460,7 @@
    "fa": null
   },
   "6406532166234": {
-   "s": "Consider the text \"learn easy math\", consisting of three tokens: {learn, easy, math}.\n\nThe token embeddings are arranged in the input matrix $X$:\n\n$$X = \\begin{bmatrix} 1 & 0 & 1 \\\\ 0 & 1 & 1 \\end{bmatrix}$$\n\nThe query, key, and value projection matrices are given by:\n\n$$W_Q = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}, \\quad W_K = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}, \\quad W_V = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$$\n\n$$\\text{Scaled Dot-Product Attention}(Q, K, V) = \\mathrm{softmax}\\!\\left(\\frac{Q^T K}{\\sqrt{d_k}}\\right) V^T$$",
+   "s": "Consider the text \"learn easy math\", consisting of three tokens: {learn, easy, math}.\n\nThe token embeddings are arranged in the input matrix $X$:\n\n$$X = \\begin{bmatrix} 1 & 0 & 1 \\\\ 0 & 1 & 1 \\end{bmatrix}$$\n\nThe query, key, and value projection matrices are given by:\n\n$$W_Q = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}, \\quad W_K = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}, \\quad W_V = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$$\n\n$$\\text{Scaled Dot-Product Attention}(Q, K, V) = \\operatorname{softmax}\\!\\left(\\frac{Q^T K}{\\sqrt{d_k}}\\right) V^T$$",
    "f": null,
    "fa": null
   },
@@ -480,7 +480,7 @@
    "fa": null
   },
   "6406531961506": {
-   "s": "Consider the following Configuration for a GPT model:\n- Vocabulary size: 40,000 tokens\n- Embedding dimension ($d_{model}$): 768\n- Maximum sequence length: 512\n- Number of transformer blocks: 12\n- Number of attention heads per block: 12\n- Feed-forward network hidden dimension: 3,072\n- Activation function: GELU\n\n**Note:** In multi-head attention, the model dimension is split equally among all heads.",
+   "s": "Consider the following Configuration for a GPT model:\n- Vocabulary size: 40,000 tokens\n- Embedding dimension ($d_{\\text{model}}$): 768\n- Maximum sequence length: 512\n- Number of transformer blocks: 12\n- Number of attention heads per block: 12\n- Feed-forward network hidden dimension: 3,072\n- Activation function: GELU\n\n**Note:** In multi-head attention, the model dimension is split equally among all heads.",
    "f": null,
    "fa": null
   },
@@ -500,7 +500,7 @@
    "fa": null
   },
   "6406531815698": {
-   "s": "A corpus containing the following five words is tokenized using WordPiece algorithm.\n\n| Word | Frequency |\n| :--- | :---: |\n| play `<w>` | 3 |\n| played `<w>` | 2 |\n| pray `<w>` | 1 |\n| prey `<w>` | 5 |\n| reply `<w>` | 4 |\n| **Total** | **15** |\n\nTable 1: Word frequencies in the corpus before any merges\n\nThe initial character-level vocabulary is:\n\n$$V_0 = \\{\\text{`p'}, \\text{`r'}, \\text{`l'}, \\text{`a'}, \\text{`y'}, \\text{`e'}, \\text{`d'}, \\text{`i'}, \\text{`n'}, \\text{`g'}, \\langle w \\rangle\\}.$$",
+   "s": "A corpus containing the following five words is tokenized using WordPiece algorithm.\n\n| Word | Frequency |\n| :--- | :---: |\n| play `<w>` | 3 |\n| played `<w>` | 2 |\n| pray `<w>` | 1 |\n| prey `<w>` | 5 |\n| reply `<w>` | 4 |\n| **Total** | **15** |\n\nTable 1: Word frequencies in the corpus before any merges\n\nThe initial character-level vocabulary is:\n\n$$V_0 = \\{\\text{'p'}, \\text{'r'}, \\text{'l'}, \\text{'a'}, \\text{'y'}, \\text{'e'}, \\text{'d'}, \\text{'i'}, \\text{'n'}, \\text{'g'}, \\langle w \\rangle\\}.$$",
    "f": null,
    "fa": null
   },
@@ -1293,12 +1293,12 @@
    "top": "transformer",
    "fam": "parameter-count",
    "w": 0.7937,
-   "s": "Consider a Multi-Head Attention sub-layer with the following hyper-parameters:\n- Embedding dimension ($d_{model}$) = 256\n- Number of heads ($h$) = 4\n- key/value dimension per head ($d_k = d_v$) = $d_{model}/h = 64$.\n\nCalculate the total number of trainable parameters contained **only** in the projection matrices $W^Q, W^K, W^V$, and $W^O$. (Ignore biases). Enter the integer value.",
+   "s": "Consider a Multi-Head Attention sub-layer with the following hyper-parameters:\n- Embedding dimension ($d_{\\text{model}}$) = 256\n- Number of heads ($h$) = 4\n- key/value dimension per head ($d_k = d_v$) = $d_{\\text{model}}/h = 64$.\n\nCalculate the total number of trainable parameters contained **only** in the projection matrices $W^Q, W^K, W^V$, and $W^O$. (Ignore biases). Enter the integer value.",
    "a": {
     "lo": 262144.0,
     "hi": 262144.0
    },
-   "sol": "**Idea.** Multi-Head Attention (MHA) projects each input token vector into queries ($Q$), keys ($K$), and values ($V$) across $h$ parallel heads, then combines all head outputs with an output projection ($W^O$). Without biases, each projection is a weight matrix whose parameter count equals rows times columns.\n\n**Steps.**\n1. State the per-head projection size: each head maps $d_{model}$ to $d_k$ (or $d_v$), so one head matrix has $d_{model} \\times d_k = 256 \\times 64 = 16{,}384$ weights.\n2. Sum across all $h = 4$ heads for $W^Q$: $h \\times d_{model} \\times d_k = 4 \\times 16{,}384 = 65{,}536$ (equivalently $d_{model}^2 = 256^2$).\n3. By the same formula, $W^K$ has $65{,}536$ weights and $W^V$ has $65{,}536$ weights.\n4. The output matrix $W^O$ maps the concatenated head outputs ($h \\cdot d_v = 4 \\times 64 = 256$) back to $d_{model} = 256$, giving $256 \\times 256 = 65{,}536$ weights.\n5. Add all four matrices: $\\text{Total} = 4 \\times d_{model}^2 = 4 \\times 65{,}536 = 262{,}144$.\n\n**Watch out.** Do not forget the output projection matrix $W^O$, and do not multiply $256 \\times 256$ by $h = 4$ again, because $h \\cdot d_k$ already equals $d_{model}$.",
+   "sol": "**Idea.** Multi-Head Attention (MHA) projects each input token vector into queries ($Q$), keys ($K$), and values ($V$) across $h$ parallel heads, then combines all head outputs with an output projection ($W^O$). Without biases, each projection is a weight matrix whose parameter count equals rows times columns.\n\n**Steps.**\n1. State the per-head projection size: each head maps $d_{\\text{model}}$ to $d_k$ (or $d_v$), so one head matrix has $d_{\\text{model}} \\times d_k = 256 \\times 64 = 16{,}384$ weights.\n2. Sum across all $h = 4$ heads for $W^Q$: $h \\times d_{\\text{model}} \\times d_k = 4 \\times 16{,}384 = 65{,}536$ (equivalently $d_{\\text{model}}^2 = 256^2$).\n3. By the same formula, $W^K$ has $65{,}536$ weights and $W^V$ has $65{,}536$ weights.\n4. The output matrix $W^O$ maps the concatenated head outputs ($h \\cdot d_v = 4 \\times 64 = 256$) back to $d_{\\text{model}} = 256$, giving $256 \\times 256 = 65{,}536$ weights.\n5. Add all four matrices: $\\text{Total} = 4 \\times d_{\\text{model}}^2 = 4 \\times 65{,}536 = 262{,}144$.\n\n**Watch out.** Do not forget the output projection matrix $W^O$, and do not multiply $256 \\times 256$ by $h = 4$ again, because $h \\cdot d_k$ already equals $d_{\\text{model}}$.",
    "tags": [
     "multi-head attention",
     "parameter count",
@@ -1320,7 +1320,7 @@
     "lo": 4718592.0,
     "hi": 4718592.0
    },
-   "sol": "**Idea.** A position-wise Feed-Forward Network (FFN) in a standard Transformer layer (including original T5-Base) applies two linear transformations with a ReLU activation in between: first expanding each token vector from $d_{model}$ to $d_{ff}$, then projecting it back from $d_{ff}$ to $d_{model}$.\n\n**Steps.**\n1. State the parameter formula without bias: $\\text{Params}_{\\text{FFN}} = (d_{model} \\times d_{ff}) + (d_{ff} \\times d_{model}) = 2 \\times d_{model} \\times d_{ff}$.\n2. Compute the first (up-projection) weight matrix $W_1 \\in \\mathbb{R}^{768 \\times 3072}$: $768 \\times 3072 = 2{,}359{,}296$ parameters.\n3. Compute the second (down-projection) weight matrix $W_2 \\in \\mathbb{R}^{3072 \\times 768}$: $3072 \\times 768 = 2{,}359{,}296$ parameters.\n4. Sum both matrices: $2{,}359{,}296 + 2{,}359{,}296 = 4{,}718{,}592$ parameters.\n\n**Watch out.** Remember that an FFN has two weight matrices (expand and contract), not one. Also note that original T5-Base ($d_{ff} = 3072$) uses a two-matrix ReLU FFN rather than a three-matrix gated FFN (T5 v1.1 uses $d_{ff} = 2048$ with three matrices).",
+   "sol": "**Idea.** A position-wise Feed-Forward Network (FFN) in a standard Transformer layer (including original T5-Base) applies two linear transformations with a ReLU activation in between: first expanding each token vector from $d_{\\text{model}}$ to $d_{\\text{ff}}$, then projecting it back from $d_{\\text{ff}}$ to $d_{\\text{model}}$.\n\n**Steps.**\n1. State the parameter formula without bias: $\\text{Params}_{\\text{FFN}} = (d_{\\text{model}} \\times d_{\\text{ff}}) + (d_{\\text{ff}} \\times d_{\\text{model}}) = 2 \\times d_{\\text{model}} \\times d_{\\text{ff}}$.\n2. Compute the first (up-projection) weight matrix $W_1 \\in \\mathbb{R}^{768 \\times 3072}$: $768 \\times 3072 = 2{,}359{,}296$ parameters.\n3. Compute the second (down-projection) weight matrix $W_2 \\in \\mathbb{R}^{3072 \\times 768}$: $3072 \\times 768 = 2{,}359{,}296$ parameters.\n4. Sum both matrices: $2{,}359{,}296 + 2{,}359{,}296 = 4{,}718{,}592$ parameters.\n\n**Watch out.** Remember that an FFN has two weight matrices (expand and contract), not one. Also note that original T5-Base ($d_{\\text{ff}} = 3072$) uses a two-matrix ReLU FFN rather than a three-matrix gated FFN (T5 v1.1 uses $d_{\\text{ff}} = 2048$ with three matrices).",
    "tags": [
     "t5",
     "feed-forward network",
@@ -1337,12 +1337,12 @@
    "top": "attention",
    "fam": "count-scores-links",
    "w": 0.7937,
-   "s": "A batch of 5 sentences is passed through a Transformer Encoder. The sequences are padded to a maximum length of 20 tokens. The embedding dimension ($d_{model}$) is 64. What is the total number of elements (volume) in the output tensor produced by the final layer of the encoder for this batch?",
+   "s": "A batch of 5 sentences is passed through a Transformer Encoder. The sequences are padded to a maximum length of 20 tokens. The embedding dimension ($d_{\\text{model}}$) is 64. What is the total number of elements (volume) in the output tensor produced by the final layer of the encoder for this batch?",
    "a": {
     "lo": 6400.0,
     "hi": 6400.0
    },
-   "sol": "**Idea.** A Transformer Encoder takes a batch of token embedding sequences and outputs one contextualized vector of length $d_{model}$ for every token position in every sentence. Because each encoder layer preserves tensor shape, the final output tensor has shape $(B, T, d_{model})$, where $B$ is batch size, $T$ is sequence length, and $d_{model}$ is embedding dimension.\n\n**Steps.**\n1. Identify the three dimensions of the output tensor: batch size $B = 5$, padded sequence length $T = 20$, and embedding dimension $d_{model} = 64$.\n2. State the volume formula for a 3D tensor: $\\text{Volume} = B \\times T \\times d_{model}$.\n3. Multiply batch size by sequence length to get total token slots: $5 \\times 20 = 100$ tokens.\n4. Multiply by the embedding dimension: $100 \\times 64 = 6{,}400$ elements.\n\n**Watch out.** Padding tokens still occupy slots in the rectangular tensor so the GPU can process the batch in parallel. Do not omit padded positions or assume the encoder collapses each sentence into a single vector.",
+   "sol": "**Idea.** A Transformer Encoder takes a batch of token embedding sequences and outputs one contextualized vector of length $d_{\\text{model}}$ for every token position in every sentence. Because each encoder layer preserves tensor shape, the final output tensor has shape $(B, T, d_{\\text{model}})$, where $B$ is batch size, $T$ is sequence length, and $d_{\\text{model}}$ is embedding dimension.\n\n**Steps.**\n1. Identify the three dimensions of the output tensor: batch size $B = 5$, padded sequence length $T = 20$, and embedding dimension $d_{\\text{model}} = 64$.\n2. State the volume formula for a 3D tensor: $\\text{Volume} = B \\times T \\times d_{\\text{model}}$.\n3. Multiply batch size by sequence length to get total token slots: $5 \\times 20 = 100$ tokens.\n4. Multiply by the embedding dimension: $100 \\times 64 = 6{,}400$ elements.\n\n**Watch out.** Padding tokens still occupy slots in the rectangular tensor so the GPU can process the batch in parallel. Do not omit padded positions or assume the encoder collapses each sentence into a single vector.",
    "tags": [
     "transformer architecture",
     "tensor shapes",
@@ -2490,12 +2490,12 @@
    "top": "fastattn",
    "fam": "quadratic-cost",
    "w": 0.7937,
-   "s": "The computational complexity and memory requirement of the Self-Attention mechanism is quadratic with respect to the sequence length $T$.\nSpecifically, the Attention Score matrix has a size of $T \\times T$.\nIf you **double** the input sequence length $T$ (e.g., from 512 to 1024) while keeping the embedding dimension ($d_{model}$) constant, by what **factor** does the memory required to store the Attention Score matrix increase?\nEnter the integer value.",
+   "s": "The computational complexity and memory requirement of the Self-Attention mechanism is quadratic with respect to the sequence length $T$.\nSpecifically, the Attention Score matrix has a size of $T \\times T$.\nIf you **double** the input sequence length $T$ (e.g., from 512 to 1024) while keeping the embedding dimension ($d_{\\text{model}}$) constant, by what **factor** does the memory required to store the Attention Score matrix increase?\nEnter the integer value.",
    "a": {
     "lo": 4.0,
     "hi": 4.0
    },
-   "sol": "**Idea.** The attention score matrix holds one similarity score for every query-key pair in the sequence. Because it has $T$ rows and $T$ columns, its element count grows with the square of the sequence length $T$.\n\n**Steps.**\n1. State the formula for the number of entries in the attention score matrix: $M(T) = T \\times T = T^2$.\n2. Substitute the doubled length $2T$: $M(2T) = (2T)^2 = 4T^2$.\n3. Take the ratio of new memory to old memory: $\\frac{M(2T)}{M(T)} = \\frac{4T^2}{T^2} = 4$.\n4. Check with the given example: $\\frac{1024^2}{512^2} = \\frac{1{,}048{,}576}{262{,}144} = 4$.\n\n**Watch out.** Do not answer $2$ by thinking linearly. Doubling both the rows and the columns of a $T \\times T$ matrix multiplies its size by $2 \\times 2 = 4$, and $d_{model}$ cancels out because the score matrix only depends on $T$.",
+   "sol": "**Idea.** The attention score matrix holds one similarity score for every query-key pair in the sequence. Because it has $T$ rows and $T$ columns, its element count grows with the square of the sequence length $T$.\n\n**Steps.**\n1. State the formula for the number of entries in the attention score matrix: $M(T) = T \\times T = T^2$.\n2. Substitute the doubled length $2T$: $M(2T) = (2T)^2 = 4T^2$.\n3. Take the ratio of new memory to old memory: $\\frac{M(2T)}{M(T)} = \\frac{4T^2}{T^2} = 4$.\n4. Check with the given example: $\\frac{1024^2}{512^2} = \\frac{1{,}048{,}576}{262{,}144} = 4$.\n\n**Watch out.** Do not answer $2$ by thinking linearly. Doubling both the rows and the columns of a $T \\times T$ matrix multiplies its size by $2 \\times 2 = 4$, and $d_{\\text{model}}$ cancels out because the score matrix only depends on $T$.",
    "tags": [
     "self-attention",
     "quadratic complexity",
@@ -3019,7 +3019,7 @@
     ],
     [
      "B",
-     "The statistics become meaningless (mean=0, std=0)"
+     "The statistics become meaningless ($\\text{mean}=0$, $\\text{std}=0$)"
     ],
     [
      "C",
@@ -3046,13 +3046,13 @@
    "top": "decoding",
    "fam": "top-k-by-hand",
    "w": 0.63,
-   "s": "A language model outputs the following logits for the next token:\n`{cat: 3.2, dog: 2.9, bird: 1.1, fish: 0.5, snake: -0.4}`\nBefore sampling, the decoding pipeline performs:\n- Temperature scaling with $T = 2.0$\n- Top-K filtering with $K = 3$\nAfter applying both steps, which tokens remain eligible for sampling?",
+   "s": "A language model outputs the following logits for the next token:\n`{cat: 3.2, dog: 2.9, bird: 1.1, fish: 0.5, snake: -0.4}`\nBefore sampling, the decoding pipeline performs:\n- Temperature scaling with $T = 2.0$\n- Top-$K$ filtering with $K = 3$\nAfter applying both steps, which tokens remain eligible for sampling?",
    "a": {
     "L": [
      "C"
     ]
    },
-   "sol": "**Idea.** Logits are raw unnormalized scores assigned to each candidate token before softmax. Temperature scaling divides every logit by a positive constant $T > 0$, which flattens or sharpens probabilities without changing their rank order. Top-K filtering keeps only the $K$ highest-scoring tokens.\n\n**Steps.**\n1. Apply temperature scaling $z'_i = z_i / T$ with $T = 2.0$ to each logit:\n   - `cat`: $3.2 / 2.0 = 1.60$\n   - `dog`: $2.9 / 2.0 = 1.45$\n   - `bird`: $1.1 / 2.0 = 0.55$\n   - `fish`: $0.5 / 2.0 = 0.25$\n   - `snake`: $-0.4 / 2.0 = -0.20$\n2. Sort the scaled logits from largest to smallest: `cat` ($1.60$), `dog` ($1.45$), `bird` ($0.55$), `fish` ($0.25$), `snake` ($-0.20$).\n3. Apply Top-K filtering with $K = 3$: keep the top $3$ tokens, which are `cat`, `dog`, and `bird`.\n4. Match with the choices: Option C.\n\n**Watch out.** Positive temperature scaling ($T > 0$) never reorders tokens and never removes tokens on its own. Only the $K$ value in Top-K determines how many tokens survive.",
+   "sol": "**Idea.** Logits are raw unnormalized scores assigned to each candidate token before softmax. Temperature scaling divides every logit by a positive constant $T > 0$, which flattens or sharpens probabilities without changing their rank order. Top-$K$ filtering keeps only the $K$ highest-scoring tokens.\n\n**Steps.**\n1. Apply temperature scaling $z'_i = z_i / T$ with $T = 2.0$ to each logit:\n   - `cat`: $3.2 / 2.0 = 1.60$\n   - `dog`: $2.9 / 2.0 = 1.45$\n   - `bird`: $1.1 / 2.0 = 0.55$\n   - `fish`: $0.5 / 2.0 = 0.25$\n   - `snake`: $-0.4 / 2.0 = -0.20$\n2. Sort the scaled logits from largest to smallest: `cat` ($1.60$), `dog` ($1.45$), `bird` ($0.55$), `fish` ($0.25$), `snake` ($-0.20$).\n3. Apply Top-$K$ filtering with $K = 3$: keep the top $3$ tokens, which are `cat`, `dog`, and `bird`.\n4. Match with the choices: Option C.\n\n**Watch out.** Positive temperature scaling ($T > 0$) never reorders tokens and never removes tokens on its own. Only the $K$ value in Top-$K$ determines how many tokens survive.",
    "tags": [
     "decoding",
     "temperature scaling",
@@ -3093,13 +3093,13 @@
    "top": "decoding",
    "fam": "top-p-by-hand",
    "w": 0.63,
-   "s": "If a model's next-token probabilities are $P(\\text{A}) = 0.5$, $P(\\text{B}) = 0.2$, $P(\\text{C}) = 0.15$, $P(\\text{D}) = 0.1$, and $P(\\text{E}) = 0.05$, and Top-P is set to $p = 0.8$. Which set of tokens will be included in the nucleus for sampling?",
+   "s": "If a model's next-token probabilities are $P(\\text{A}) = 0.5$, $P(\\text{B}) = 0.2$, $P(\\text{C}) = 0.15$, $P(\\text{D}) = 0.1$, and $P(\\text{E}) = 0.05$, and Top-$P$ is set to $p = 0.8$. Which set of tokens will be included in the nucleus for sampling?",
    "a": {
     "L": [
      "C"
     ]
    },
-   "sol": "**Idea.** Top-P sampling (also called nucleus sampling) picks the smallest set of highest-probability tokens whose cumulative probability reaches or exceeds the threshold $p$.\n\n**Steps.**\n1. Sort tokens from highest to lowest probability: A ($0.5$), B ($0.2$), C ($0.15$), D ($0.1$), E ($0.05$).\n2. Add probabilities one by one until the running sum is at least $p = 0.8$:\n   - After A: $0.5 < 0.8$ (continue).\n   - After B: $0.5 + 0.2 = 0.7 < 0.8$ (continue).\n   - After C: $0.7 + 0.15 = 0.85 \\ge 0.8$ (stop).\n3. The smallest set whose total probability is at least $0.8$ is $\\{\\text{A}, \\text{B}, \\text{C}\\}$, which is Option C.\n\n**Watch out.** Do not stop before crossing $p = 0.8$. Stopping at A and B gives only $0.7$, which is below the threshold, so you must include the token that pushes the sum to or past $0.8$.",
+   "sol": "**Idea.** Top-$P$ sampling (also called nucleus sampling) picks the smallest set of highest-probability tokens whose cumulative probability reaches or exceeds the threshold $p$.\n\n**Steps.**\n1. Sort tokens from highest to lowest probability: A ($0.5$), B ($0.2$), C ($0.15$), D ($0.1$), E ($0.05$).\n2. Add probabilities one by one until the running sum is at least $p = 0.8$:\n   - After A: $0.5 < 0.8$ (continue).\n   - After B: $0.5 + 0.2 = 0.7 < 0.8$ (continue).\n   - After C: $0.7 + 0.15 = 0.85 \\ge 0.8$ (stop).\n3. The smallest set whose total probability is at least $0.8$ is $\\{\\text{A}, \\text{B}, \\text{C}\\}$, which is Option C.\n\n**Watch out.** Do not stop before crossing $p = 0.8$. Stopping at A and B gives only $0.7$, which is below the threshold, so you must include the token that pushes the sum to or past $0.8$.",
    "tags": [
     "decoding",
     "top-p sampling",
@@ -3177,7 +3177,7 @@
     "B": "Wrong. Its score is not higher. On these two words it ties with merge A at $1/128$.",
     "C": "Correct. The two scores tie on the words given, and the counts of the pieces elsewhere are not given."
    },
-   "flag": "The option to learn here is C. The usual WordPiece score gives 120/(128 × 120) for the first merge and 8/(128 × 8) for the second. Both equal 1/128, so the score alone cannot choose."
+   "flag": "The option to learn here is C. The usual WordPiece score gives $120/(128 \\times 120)$ for the first merge and $8/(128 \\times 8)$ for the second. Both equal $1/128$, so the score alone cannot choose."
   },
   {
    "id": "6406531863529",
@@ -3595,7 +3595,7 @@
     ],
     [
      "D",
-     "APE = 10, RPE = $2T$ = 20, ALiBi = 10, NoPE = 0"
+     "APE = 10, RPE = $2T = 20$, ALiBi = 10, NoPE = 0"
     ]
    ],
    "w8": {
@@ -3620,7 +3620,7 @@
      "C"
     ]
    },
-   "sol": "**Idea.** ALiBi (Attention with Linear Biases) injects position information by directly penalizing attention scores in proportion to the distance between two tokens. Larger distances receive a larger negative penalty before softmax.\n\n**Steps.**\n1. State the ALiBi attention score formula between query token $i$ and key token $j$ in head $h$:\n$$\\text{score}_{h}(i, j) = \\frac{q_i^\\top k_j}{\\sqrt{d}} - m_h \\cdot |i - j|$$where $m_h > 0$ is a fixed positive head-specific slope.\n2. Examine what happens as distance $|i - j|$ grows: $-m_h |i - j|$ becomes more negative, which shrinks the post-softmax attention weight $\\propto \\exp(-m_h |i - j|)$.\n3. Compare with the other options: APE, RPE, and RoPE do not explicitly subtract a monotonic distance penalty from every attention score.\n4. Therefore, ALiBi (Option C) directly implements this principle.\n\n**Watch out.** Do not pick RoPE here. RoPE rotates query and key vectors by position-dependent angles; unlike ALiBi, it does not add a strictly monotonic linear distance penalty to attention logits.",
+   "sol": "**Idea.** ALiBi (Attention with Linear Biases) injects position information by directly penalizing attention scores in proportion to the distance between two tokens. Larger distances receive a larger negative penalty before softmax.\n\n**Steps.**\n1. State the ALiBi attention score formula between query token $i$ and key token $j$ in head $h$:\n$$\\text{score}_{h}(i, j) = \\frac{q_i^\\top k_j}{\\sqrt{d}} - m_h \\cdot |i - j|$$\nwhere $m_h > 0$ is a fixed positive head-specific slope.\n2. Examine what happens as distance $|i - j|$ grows: $-m_h |i - j|$ becomes more negative, which shrinks the post-softmax attention weight $\\propto \\exp(-m_h |i - j|)$.\n3. Compare with the other options: APE, RPE, and RoPE do not explicitly subtract a monotonic distance penalty from every attention score.\n4. Therefore, ALiBi (Option C) directly implements this principle.\n\n**Watch out.** Do not pick RoPE here. RoPE rotates query and key vectors by position-dependent angles; unlike ALiBi, it does not add a strictly monotonic linear distance penalty to attention logits.",
    "tags": [
     "positional encodings",
     "alibi",
@@ -3804,7 +3804,7 @@
     "lo": 30.0,
     "hi": 30.0
    },
-   "sol": "**Idea.** Sparse hybrid attention (such as BigBird) avoids $O(T^2)$ full attention by restricting each token to a fixed budget of neighbors made from three parts: a local sliding window, random tokens, and global tokens.\n\n**Steps.**\n1. State the per-token attention count formula (treating the three attention sets as disjoint, as no overlap is specified):\n$$\\text{Computations per token} = w + r + g$$where $w$ is the local window size, $r$ is the number of random tokens, and $g$ is the number of global tokens.\n2. Plug in the given values $w = 10$, $r = 5$, and $g = 15$:\n$$10 + 5 + 15 = 30$$\n3. Each token therefore performs $30$ attention score computations.\n\n**Watch out.** Do not multiply the three numbers together ($10 \\times 5 \\times 15 = 750$) and do not double the window size. A window of size $10$ means $10$ local tokens total, and the three neighbor sets are added.",
+   "sol": "**Idea.** Sparse hybrid attention (such as BigBird) avoids $O(T^2)$ full attention by restricting each token to a fixed budget of neighbors made from three parts: a local sliding window, random tokens, and global tokens.\n\n**Steps.**\n1. State the per-token attention count formula (treating the three attention sets as disjoint, as no overlap is specified):\n$$\\text{Computations per token} = w + r + g$$\nwhere $w$ is the local window size, $r$ is the number of random tokens, and $g$ is the number of global tokens.\n2. Plug in the given values $w = 10$, $r = 5$, and $g = 15$:\n$$10 + 5 + 15 = 30$$\n3. Each token therefore performs $30$ attention score computations.\n\n**Watch out.** Do not multiply the three numbers together ($10 \\times 5 \\times 15 = 750$) and do not double the window size. A window of size $10$ means $10$ local tokens total, and the three neighbor sets are added.",
    "tags": [
     "efficient attention",
     "sparse attention",
@@ -3826,7 +3826,7 @@
     "lo": 110592.0,
     "hi": 110592.0
    },
-   "sol": "**Idea.** The KV cache stores both a Key vector and a Value vector for every token, in every attention head, and in every Transformer layer (block). Multiplying the total number of stored numbers per token by the byte size of each number gives the memory per token in Bytes.\n\n**Steps.**\n1. State the KV-cache memory formula per token (for standard multi-head attention):\n$$\\text{Memory per token} = 2 \\times L \\times H \\times d_{\\text{head}} \\times b$$where the leading $2$ accounts for storing both $K$ and $V$, and $b$ is bytes per element.\n2. Substitute $L = 24$, $H = 12$, $d_{\\text{head}} = 96$, and $b = 2$:\n   - Heads across all layers: $24 \\times 12 = 288$.\n   - Elements per token for $K$ alone: $288 \\times 96 = 27{,}648$.\n   - Elements for both $K$ and $V$: $2 \\times 27{,}648 = 55{,}296$.\n   - Memory in Bytes (FP16, $2$ Bytes each): $55{,}296 \\times 2 = 110{,}592$ Bytes.\n\n**Watch out.** Do not forget the factor of $2$ for storing both Keys and Values. Omitting it gives $55{,}296$ Bytes, which is half the true memory.",
+   "sol": "**Idea.** The KV cache stores both a Key vector and a Value vector for every token, in every attention head, and in every Transformer layer (block). Multiplying the total number of stored numbers per token by the byte size of each number gives the memory per token in Bytes.\n\n**Steps.**\n1. State the KV-cache memory formula per token (for standard multi-head attention):\n$$\\text{Memory per token} = 2 \\times L \\times H \\times d_{\\text{head}} \\times b$$\nwhere the leading $2$ accounts for storing both $K$ and $V$, and $b$ is bytes per element.\n2. Substitute $L = 24$, $H = 12$, $d_{\\text{head}} = 96$, and $b = 2$:\n   - Heads across all layers: $24 \\times 12 = 288$.\n   - Elements per token for $K$ alone: $288 \\times 96 = 27{,}648$.\n   - Elements for both $K$ and $V$: $2 \\times 27{,}648 = 55{,}296$.\n   - Memory in Bytes (FP16, $2$ Bytes each): $55{,}296 \\times 2 = 110{,}592$ Bytes.\n\n**Watch out.** Do not forget the factor of $2$ for storing both Keys and Values. Omitting it gives $55{,}296$ Bytes, which is half the true memory.",
    "tags": [
     "kv cache",
     "memory",
@@ -3941,15 +3941,15 @@
    "o": [
     [
      "A",
-     "Top-K sampling with $K = 1$ and temperature $T = 0$"
+     "Top-$K$ sampling with $K = 1$ and temperature $T = 0$"
     ],
     [
      "B",
-     "Top-K sampling with $K = 50$ and temperature $T = 1$"
+     "Top-$K$ sampling with $K = 50$ and temperature $T = 1$"
     ],
     [
      "C",
-     "Nucleus (Top-p) sampling with $p = 0.9$ and temperature $T = 0.7$"
+     "Nucleus (Top-$p$) sampling with $p = 0.9$ and temperature $T = 0.7$"
     ],
     [
      "D",
@@ -3963,7 +3963,7 @@
    "w8": {
     "A": "Incorrect. With $K = 1$ and $T = 0$, only the single top token can ever be chosen, making decoding deterministic.",
     "B": "Correct. Top-50 sampling with $T = 1$ draws randomly from $50$ candidate tokens, so repeated runs can diverge.",
-    "C": "Correct. Top-p sampling with $p = 0.9$ and $T = 0.7 > 0$ draws randomly from the nucleus of tokens, so repeated runs can produce different outputs.",
+    "C": "Correct. Top-$p$ sampling with $p = 0.9$ and $T = 0.7 > 0$ draws randomly from the nucleus of tokens, so repeated runs can produce different outputs.",
     "D": "Incorrect. Positive temperature scaling preserves the maximum token, and greedy decoding deterministically selects that argmax token.",
     "E": "Incorrect. Standard beam search deterministically ranks and expands the top $5$ beams without random sampling."
    }
@@ -3984,7 +3984,7 @@
      "C"
     ]
    },
-   "sol": "**Idea.** A Transformer encoder layer (such as in BART) has two main sublayers: self-attention, whose core pairwise operations scale quadratically with sequence length $L$, and the position-wise feed-forward network (FFN), which runs independently on each token and scales linearly with $L$.\n\n**Steps.**\n1. State the scaling formulas with fixed $d_{\\text{model}}$ and FFN width $d_{\\text{ff}}$:\n   - Core self-attention FLOPs ($QK^\\top$ and $AV$): proportional to $L^2 \\cdot d_{\\text{model}}$.\n   - FFN FLOPs: proportional to $L \\cdot d_{\\text{model}} \\cdot d_{\\text{ff}}$.\n2. Replace $L$ with $2L$ in the self-attention formula:\n$$\\frac{(2L)^2 d_{\\text{model}}}{L^2 d_{\\text{model}}} = \\frac{4L^2}{L^2} = 4$$So Option B is true and Option A is false.\n3. Replace $L$ with $2L$ in the FFN formula:\n$$\\frac{(2L) d_{\\text{model}} d_{\\text{ff}}}{L d_{\\text{model}} d_{\\text{ff}}} = 2$$So Option C is true and Option D is false.\n\n**Watch out.** Do not assume both sublayers scale quadratically. The FFN processes each token vector separately, so doubling the number of tokens only doubles FFN work.",
+   "sol": "**Idea.** A Transformer encoder layer (such as in BART) has two main sublayers: self-attention, whose core pairwise operations scale quadratically with sequence length $L$, and the position-wise feed-forward network (FFN), which runs independently on each token and scales linearly with $L$.\n\n**Steps.**\n1. State the scaling formulas with fixed $d_{\\text{model}}$ and FFN width $d_{\\text{ff}}$:\n   - Core self-attention FLOPs ($QK^\\top$ and $AV$): proportional to $L^2 \\cdot d_{\\text{model}}$.\n   - FFN FLOPs: proportional to $L \\cdot d_{\\text{model}} \\cdot d_{\\text{ff}}$.\n2. Replace $L$ with $2L$ in the self-attention formula:\n$$\\frac{(2L)^2 d_{\\text{model}}}{L^2 d_{\\text{model}}} = \\frac{4L^2}{L^2} = 4$$\nSo Option B is true and Option A is false.\n3. Replace $L$ with $2L$ in the FFN formula:\n$$\\frac{(2L) d_{\\text{model}} d_{\\text{ff}}}{L d_{\\text{model}} d_{\\text{ff}}} = 2$$\nSo Option C is true and Option D is false.\n\n**Watch out.** Do not assume both sublayers scale quadratically. The FFN processes each token vector separately, so doubling the number of tokens only doubles FFN work.",
    "tags": [
     "bart",
     "transformers",
@@ -4027,7 +4027,7 @@
    "top": "decoding",
    "fam": "top-k-by-hand",
    "w": 0.63,
-   "s": "A language model produces the following *logits* for the next token:\n\n$$\\{\\text{apple}: 2.1,\\ \\text{banana}: 1.8,\\ \\text{grape}: 0.4,\\ \\text{orange}: 0.3,\\ \\text{melon}: -1.0\\}$$\n\nBefore sampling, the model applies:\n- Temperature scaling with $T = 0.5$\n- Top-K sampling with $K = 2$\n\nWhich tokens are eligible to be sampled?",
+   "s": "A language model produces the following *logits* for the next token:\n\n$$\\{\\text{apple}: 2.1,\\ \\text{banana}: 1.8,\\ \\text{grape}: 0.4,\\ \\text{orange}: 0.3,\\ \\text{melon}: -1.0\\}$$\n\nBefore sampling, the model applies:\n- Temperature scaling with $T = 0.5$\n- Top-$K$ sampling with $K = 2$\n\nWhich tokens are eligible to be sampled?",
    "a": {
     "L": [
      "B"
@@ -4669,11 +4669,11 @@
     ],
     [
      "C",
-     "Top-p sampling with temperature $T = 1$"
+     "Top-$p$ sampling with temperature $T = 1$"
     ],
     [
      "D",
-     "Top-p sampling with temperature $T > 1$"
+     "Top-$p$ sampling with temperature $T > 1$"
     ],
     [
      "E",
@@ -4877,7 +4877,7 @@
     "parameter count"
    ],
    "pg": 10,
-   "flag": "The wording says sets, but the official answer counts every matrix: 6 layers × 8 heads × 3 matrices = 144. Counting each query, key and value trio as one set would give 48."
+   "flag": "The wording says sets, but the official answer counts every matrix: 6 layers $\\times$ 8 heads $\\times$ 3 matrices $= 144$. Counting each query, key and value trio as one set would give 48."
   },
   {
    "id": "6406531859517",
@@ -4910,7 +4910,7 @@
    "top": "kvcache",
    "fam": "kv-cache-size",
    "w": 0.63,
-   "s": "You are configuring a Large Language Model (LLM) for inference and need to estimate the memory footprint of the KV Cache. Calculate the KV cache memory required per token (in Bytes) given the following model architecture:\n- Number of Layers ($L$): 32\n- Number of Heads ($H$): 16\n- Head Dimension ($d_{head}$): 128\n- Precision: 2 Bytes (FP16)",
+   "s": "You are configuring a Large Language Model (LLM) for inference and need to estimate the memory footprint of the KV Cache. Calculate the KV cache memory required per token (in Bytes) given the following model architecture:\n- Number of Layers ($L$): 32\n- Number of Heads ($H$): 16\n- Head Dimension ($d_{\\text{head}}$): 128\n- Precision: 2 Bytes (FP16)",
    "a": {
     "lo": 262144.0,
     "hi": 262144.0
@@ -5274,7 +5274,7 @@
      "D"
     ]
    },
-   "sol": "**Idea.** Decoding strategies choose the next token from the model's probability distribution. Deterministic methods always return the same output for a fixed prompt, while stochastic sampling introduces randomness whose strength increases with temperature $T$.\n\n**Steps.**\n1. Match Method A (identical output every run): greedy decoding always picks $\\arg\\max_w P(w \\mid \\text{context})$, so it is deterministic. Top-K sampling with $K = 50$ draws randomly from $50$ tokens and varies across runs. Thus A is right and B is wrong.\n2. Match Method B (slight variation, coherent plot): Top-P (nucleus) sampling with $p = 0.9$ at standard temperature samples only from the smallest set of high-probability tokens summing to $0.9$, producing natural diversity while keeping structure intact. Thus C is right.\n3. Match Method C (wildly different outputs, changing genre): scaling logits by $z_i / T$ with high temperature $T = 1.5 > 1$ flattens the distribution and boosts low-probability tokens, so sampling becomes erratic. Beam search with $K = 5$ is deterministic and would repeat the exact same story. Thus D is right and E is wrong.\n\n**Watch out.** Many students think beam search with $K = 5$ produces random stories because it tracks $5$ candidates. Beam search is still deterministic and always returns the top-scoring sequence.",
+   "sol": "**Idea.** Decoding strategies choose the next token from the model's probability distribution. Deterministic methods always return the same output for a fixed prompt, while stochastic sampling introduces randomness whose strength increases with temperature $T$.\n\n**Steps.**\n1. Match Method A (identical output every run): greedy decoding always picks $\\arg\\max_w P(w \\mid \\text{context})$, so it is deterministic. Top-$K$ sampling with $K = 50$ draws randomly from $50$ tokens and varies across runs. Thus A is right and B is wrong.\n2. Match Method B (slight variation, coherent plot): Top-$P$ (nucleus) sampling with $p = 0.9$ at standard temperature samples only from the smallest set of high-probability tokens summing to $0.9$, producing natural diversity while keeping structure intact. Thus C is right.\n3. Match Method C (wildly different outputs, changing genre): scaling logits by $z_i / T$ with high temperature $T = 1.5 > 1$ flattens the distribution and boosts low-probability tokens, so sampling becomes erratic. Beam search with $K = 5$ is deterministic and would repeat the exact same story. Thus D is right and E is wrong.\n\n**Watch out.** Many students think beam search with $K = 5$ produces random stories because it tracks $5$ candidates. Beam search is still deterministic and always returns the top-scoring sequence.",
    "tags": [
     "decoding",
     "greedy decoding",
@@ -5290,15 +5290,15 @@
     ],
     [
      "B",
-     "Method A: Top-K sampling with $K = 50$"
+     "Method A: Top-$K$ sampling with $K = 50$"
     ],
     [
      "C",
-     "Method B: Top-P sampling with $p = 0.9$"
+     "Method B: Top-$P$ sampling with $p = 0.9$"
     ],
     [
      "D",
-     "Method C: Top-P sampling with $p = 0.5$ and high temperature $T = 1.5$"
+     "Method C: Top-$P$ sampling with $p = 0.5$ and high temperature $T = 1.5$"
     ],
     [
      "E",
@@ -5307,8 +5307,8 @@
    ],
    "w8": {
     "A": "Right because greedy decoding deterministically picks the highest-probability token at each step, giving the exact same story every run.",
-    "B": "Wrong because Top-K sampling with $K = 50$ samples randomly at each step and will not repeat the exact same story.",
-    "C": "Right because Top-P sampling with $p = 0.9$ restricts sampling to high-probability tokens, allowing mild wording variation while keeping plot coherence.",
+    "B": "Wrong because Top-$K$ sampling with $K = 50$ samples randomly at each step and will not repeat the exact same story.",
+    "C": "Right because Top-$P$ sampling with $p = 0.9$ restricts sampling to high-probability tokens, allowing mild wording variation while keeping plot coherence.",
     "D": "Right because high temperature $T = 1.5$ flattens the probability distribution and increases randomness, causing erratic, divergent stories.",
     "E": "Wrong because beam search is deterministic and produces the same top sequence on every run rather than wildly different stories."
    }
@@ -5832,7 +5832,7 @@
      "A"
     ]
    },
-   "sol": "**Idea.** Causal language modeling predicts the next token using only the current and previous tokens, never future ones. An additive attention mask matrix $M$ is added to the raw attention logits (pre-softmax scores) $S = \\frac{QK^\\top}{\\sqrt{d_k}}$ before softmax so that future positions get zero probability.\n\n**Steps.**\n1. Write the masked attention formula: $A = \\text{softmax}(S + M)$, where row $i$ is the query position and column $j$ is the key position ($0 \\le i, j \\le 3$).\n2. For allowed positions ($j \\le i$, on or below the main diagonal), set $M_{ij} = 0$ so $S_{ij} + 0 = S_{ij}$ stays unchanged.\n3. For forbidden future positions ($j > i$, strictly above the main diagonal), set $M_{ij} = -\\infty$ so $\\exp(S_{ij} - \\infty) = 0$ after softmax.\n4. For $T = 4$, this produces $0$ on the lower triangle (including diagonal) and $-\\infty$ strictly above the diagonal, which is option A.\n\n**Watch out.** Do not confuse the additive logit mask ($0$ and $-\\infty$) with a binary indicator mask ($1$ and $0$); adding or multiplying logits by $0$ still leaves $\\exp(0) = 1 > 0$ after softmax.",
+   "sol": "**Idea.** Causal language modeling predicts the next token using only the current and previous tokens, never future ones. An additive attention mask matrix $M$ is added to the raw attention logits (pre-softmax scores) $S = \\frac{QK^\\top}{\\sqrt{d_k}}$ before softmax so that future positions get zero probability.\n\n**Steps.**\n1. Write the masked attention formula: $A = \\operatorname{softmax}(S + M)$, where row $i$ is the query position and column $j$ is the key position ($0 \\le i, j \\le 3$).\n2. For allowed positions ($j \\le i$, on or below the main diagonal), set $M_{ij} = 0$ so $S_{ij} + 0 = S_{ij}$ stays unchanged.\n3. For forbidden future positions ($j > i$, strictly above the main diagonal), set $M_{ij} = -\\infty$ so $\\exp(S_{ij} - \\infty) = 0$ after softmax.\n4. For $T = 4$, this produces $0$ on the lower triangle (including diagonal) and $-\\infty$ strictly above the diagonal, which is option A.\n\n**Watch out.** Do not confuse the additive logit mask ($0$ and $-\\infty$) with a binary indicator mask ($1$ and $0$); adding or multiplying logits by $0$ still leaves $\\exp(0) = 1 > 0$ after softmax.",
    "tags": [
     "causal attention",
     "gpt",
@@ -6502,7 +6502,7 @@
     ],
     [
      "C",
-     "It increases the context length T"
+     "It increases the context length $T$"
     ],
     [
      "D",
@@ -6512,7 +6512,7 @@
    "w8": {
     "A": "True: larger vocabularies include longer subwords or full words, so sentences split into fewer tokens.",
     "B": "True: the embedding matrix and output softmax layer both grow linearly with vocabulary size, increasing parameters and compute.",
-    "C": "False: context length T is an independent architectural hyperparameter and does not increase when vocabulary size grows.",
+    "C": "False: context length $T$ is an independent architectural hyperparameter and does not increase when vocabulary size grows.",
     "D": "False: statements A and B are both correct."
    }
   },
@@ -6680,7 +6680,7 @@
    ],
    "w8": {
     "A": "True: pre-training from scratch initializes all model parameters randomly before learning from unlabeled text.",
-    "B": "True: GPT-1 keeps the CLM objective as an auxiliary loss weighted by lambda during supervised fine-tuning to improve generalization.",
+    "B": "True: GPT-1 keeps the CLM objective as an auxiliary loss weighted by $\\lambda$ during supervised fine-tuning to improve generalization.",
     "C": "False: fine-tuning reuses the pre-trained transformer weights rather than re-initializing all parameters randomly.",
     "D": "True: standard supervised fine-tuning for downstream tasks requires labeled examples.",
     "E": "False: statements A, B, and D are correct."
@@ -6783,7 +6783,7 @@
     ],
     [
      "C",
-     "Top-K with $k = 2$"
+     "Top-$K$ with $k = 2$"
     ],
     [
      "D",
@@ -6793,7 +6793,7 @@
    "w8": {
     "A": "False: beam search with beam size 1 is identical to greedy decoding and is completely deterministic.",
     "B": "False: greedy decoding always picks the argmax token, so the same prompt always yields the same output.",
-    "C": "True: top-K sampling with k = 2 randomly draws from the top two tokens at each step, enabling varied completions across runs.",
+    "C": "True: top-$K$ sampling with $k = 2$ randomly draws from the top two tokens at each step, enabling varied completions across runs.",
     "D": "False: option C is a valid stochastic decoding strategy."
    }
   },
@@ -6897,7 +6897,7 @@
      "A"
     ]
    },
-   "sol": "**Idea.** The attention score matrix compares every query token against every key token via matrix multiplication. Here $T$ is the sequence length and $d$ is the embedding (or head) dimension.\n\n**Steps.**\n1. With batch size $1$, query matrix $Q$ has shape $T \\times d$ and key matrix $K$ has shape $T \\times d$.\n2. Transpose $K$ to get $K^T$ with shape $d \\times T$.\n3. Multiply $(T \\times d)(d \\times T)$ to obtain the $T \\times T$ unnormalized score matrix $Q K^T$.\n4. Multiplying an $(m \\times k)$ matrix by a $(k \\times n)$ matrix takes $O(m k n)$ operations, so computing $Q K^T$ takes $O(T \\cdot d \\cdot T) = O(T^2 d)$.\n5. Applying row-wise softmax over the $T \\times T$ matrix adds $O(T^2)$, which is dominated by $O(T^2 d)$.\n\n**Watch out.** Do not mix up projection cost with attention-score cost. Computing $Q = X W_Q$ and $K = X W_K$ costs $O(T d^2)$, whereas computing the score matrix $A = \\text{softmax}(Q K^T / \\sqrt{d_k})$ costs $O(T^2 d)$.",
+   "sol": "**Idea.** The attention score matrix compares every query token against every key token via matrix multiplication. Here $T$ is the sequence length and $d$ is the embedding (or head) dimension.\n\n**Steps.**\n1. With batch size $1$, query matrix $Q$ has shape $T \\times d$ and key matrix $K$ has shape $T \\times d$.\n2. Transpose $K$ to get $K^T$ with shape $d \\times T$.\n3. Multiply $(T \\times d)(d \\times T)$ to obtain the $T \\times T$ unnormalized score matrix $Q K^T$.\n4. Multiplying an $(m \\times k)$ matrix by a $(k \\times n)$ matrix takes $O(m k n)$ operations, so computing $Q K^T$ takes $O(T \\cdot d \\cdot T) = O(T^2 d)$.\n5. Applying row-wise softmax over the $T \\times T$ matrix adds $O(T^2)$, which is dominated by $O(T^2 d)$.\n\n**Watch out.** Do not mix up projection cost with attention-score cost. Computing $Q = X W_Q$ and $K = X W_K$ costs $O(T d^2)$, whereas computing the score matrix $A = \\operatorname{softmax}(Q K^T / \\sqrt{d_k})$ costs $O(T^2 d)$.",
    "tags": [
     "attention complexity",
     "time complexity",
@@ -6978,7 +6978,7 @@
    "w8": {
     "A": "False: learned absolute positional embeddings differ at every index, so shifting by 400 changes the model's hidden states and perplexity.",
     "B": "False: sentence beginnings at index 0 match GPT-2's pre-training distribution far better than starting at index 400.",
-    "C": "True: GPT-2 expects sentence starts near position 0, so k = 0 performs better than an out-of-distribution shift of k = 400.",
+    "C": "True: GPT-2 expects sentence starts near position 0, so $k = 0$ performs better than an out-of-distribution shift of $k = 400$.",
     "D": "False: GPT-2's learned absolute embeddings are not translation-invariant, so shifting indices does not preserve relative differences."
    }
   },
@@ -7395,7 +7395,7 @@
     ],
     [
      "C",
-     "Top-K with $k = 2$"
+     "Top-$K$ with $k = 2$"
     ],
     [
      "D",
@@ -7820,7 +7820,7 @@
     "pair scoring"
    ],
    "pg": 7,
-   "flag": "The official answer key gives 1.0. The word blast appears twice, so l, a and the pair la each have a count of 2, and the score is 2/(2 × 2) = 0.5. The key matches only if you ignore how often each word occurs. Both answers are accepted here. It appears only in its original paper, not in mocks or drills.",
+   "flag": "The official answer key gives 1.0. The word blast appears twice, so l, a and the pair la each have a count of 2, and the score is $2/(2 \\times 2) = 0.5$. The key matches only if you ignore how often each word occurs. Both answers are accepted here. It appears only in its original paper, not in mocks or drills.",
    "alt": {
     "lo": 0.5,
     "hi": 0.5
@@ -8121,7 +8121,7 @@
     "sparse transformer"
    ],
    "pg": 10,
-   "flag": "The official answer key gives 164. The morning paper of the same term asks this with 16 tokens and its key is 74, which is 16 × 5 minus 6 missing neighbours at the edges. The same method with 32 tokens gives 154. Both answers are accepted here. It appears only in its original paper, not in mocks or drills.",
+   "flag": "The official answer key gives 164. The morning paper of the same term asks this with 16 tokens and its key is 74, which is $16 \\times 5$ minus $6$ missing neighbours at the edges. The same method with 32 tokens gives 154. Both answers are accepted here. It appears only in its original paper, not in mocks or drills.",
    "alt": {
     "lo": 154,
     "hi": 154
@@ -8212,7 +8212,7 @@
      "A"
     ]
    },
-   "sol": "**Idea.** Self-attention compares tokens with dot products and ignores word order unless we add position information. While the original Transformer adds position vectors to input token embeddings, that is not the only place position information can enter.\n\n**Steps.**\n1. Recall what self-attention computes: scores $\\text{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)$ between queries $Q$ and keys $K$.\n2. Check modern positional encoding methods that act directly inside the attention layer rather than at the input embedding.\n3. Relative positional encodings (such as T5 bias) add a distance-dependent bias matrix $B$ directly to $QK^T$. Rotary Position Embedding (RoPE) rotates the query and key vectors $Q$ and $K$ inside each attention layer. ALiBi subtracts a linear distance penalty from attention logits.\n4. Because these methods successfully encode token order inside attention layers without modifying input embeddings, the statement is TRUE.\n\n**Watch out.** Do not confuse the original 2017 Transformer design (input-level sinusoidal embeddings) with what Transformers can do in general. Many modern LLMs (Llama, T5, PaLM) inject position inside attention.",
+   "sol": "**Idea.** Self-attention compares tokens with dot products and ignores word order unless we add position information. While the original Transformer adds position vectors to input token embeddings, that is not the only place position information can enter.\n\n**Steps.**\n1. Recall what self-attention computes: scores $\\operatorname{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)$ between queries $Q$ and keys $K$.\n2. Check modern positional encoding methods that act directly inside the attention layer rather than at the input embedding.\n3. Relative positional encodings (such as T5 bias) add a distance-dependent bias matrix $B$ directly to $QK^T$. Rotary Position Embedding (RoPE) rotates the query and key vectors $Q$ and $K$ inside each attention layer. ALiBi subtracts a linear distance penalty from attention logits.\n4. Because these methods successfully encode token order inside attention layers without modifying input embeddings, the statement is TRUE.\n\n**Watch out.** Do not confuse the original 2017 Transformer design (input-level sinusoidal embeddings) with what Transformers can do in general. Many modern LLMs (Llama, T5, PaLM) inject position inside attention.",
    "tags": [
     "positional encoding",
     "rope",
@@ -8244,7 +8244,7 @@
    "top": "fastattn",
    "fam": "block-attention",
    "w": 0.1984,
-   "s": "Consider an attention matrix $A = \\text{softmax}(QK^T)$. Suppose we implement the block-wise sparse attention mechanism by multiplying attention matrix $A$ by a masking matrix $M$ of the same size. Suppose further the matrix $M$ contains four identity blocks. Using this approach, what is the computational complexity of the self-attention module?",
+   "s": "Consider an attention matrix $A = \\operatorname{softmax}(QK^T)$. Suppose we implement the block-wise sparse attention mechanism by multiplying attention matrix $A$ by a masking matrix $M$ of the same size. Suppose further the matrix $M$ contains four identity blocks. Using this approach, what is the computational complexity of the self-attention module?",
    "a": {
     "L": [
      "D"
@@ -8393,11 +8393,11 @@
     ],
     [
      "C",
-     "Top-k sampling with $K > 3$"
+     "Top-$k$ sampling with $K > 3$"
     ],
     [
      "D",
-     "Top-P sampling with $p = 0.25$"
+     "Top-$P$ sampling with $p = 0.25$"
     ],
     [
      "E",
@@ -8510,7 +8510,7 @@
     "lo": 0.0,
     "hi": 0.0
    },
-   "sol": "**Idea.** Only components whose matrix shape depends on the context length $T$ can add learnable parameters when $T$ grows. Weight matrices inside attention ($W_Q, W_K, W_V, W_O$), FFN ($W_1, b_1, W_2, b_2$), and LayerNorm ($\\gamma, \\beta$) depend only on $d_{\\text{model}}$, $d_k$, $n_h$, and $d_{ff}$, never on $T$.\n\n**Steps.**\n1. Check the attention projections: shapes are $(d_{\\text{model}}, d_k)$ and $(n_h d_v, d_{\\text{model}})$, independent of $T$. Change = $0$.\n2. Check the FFN layers: shapes depend only on $d_{\\text{model}}$ and $d_{ff}$, independent of $T$. Change = $0$.\n3. Check the LayerNorm parameters: shape is $(d_{\\text{model}},)$, independent of $T$. Change = $0$.\n4. Check the positional encoding: the problem specifies **fixed sinusoidal** Absolute Position Embeddings. These are computed from $\\sin$ and $\\cos$ formulas and are not trained, so $\\Delta P = 0$.\n5. Sum all changes: $0 + 0 + 0 + 0 = 0$ additional learnable parameters.\n\n**Watch out.** If the model used **learnable** APE instead of fixed sinusoidal APE, doubling $T$ from $256$ to $512$ would add $(512 - 256) \\times 256 = 65{,}536$ parameters. Always check whether positional embeddings are fixed or learned.",
+   "sol": "**Idea.** Only components whose matrix shape depends on the context length $T$ can add learnable parameters when $T$ grows. Weight matrices inside attention ($W_Q, W_K, W_V, W_O$), FFN ($W_1, b_1, W_2, b_2$), and LayerNorm ($\\gamma, \\beta$) depend only on $d_{\\text{model}}$, $d_k$, $n_h$, and $d_{\\text{ff}}$, never on $T$.\n\n**Steps.**\n1. Check the attention projections: shapes are $(d_{\\text{model}}, d_k)$ and $(n_h d_v, d_{\\text{model}})$, independent of $T$. Change = $0$.\n2. Check the FFN layers: shapes depend only on $d_{\\text{model}}$ and $d_{\\text{ff}}$, independent of $T$. Change = $0$.\n3. Check the LayerNorm parameters: shape is $(d_{\\text{model}},)$, independent of $T$. Change = $0$.\n4. Check the positional encoding: the problem specifies **fixed sinusoidal** Absolute Position Embeddings. These are computed from $\\sin$ and $\\cos$ formulas and are not trained, so $\\Delta P = 0$.\n5. Sum all changes: $0 + 0 + 0 + 0 = 0$ additional learnable parameters.\n\n**Watch out.** If the model used **learnable** APE instead of fixed sinusoidal APE, doubling $T$ from $256$ to $512$ would add $(512 - 256) \\times 256 = 65{,}536$ parameters. Always check whether positional embeddings are fixed or learned.",
    "tags": [
     "parameter count",
     "context length",
@@ -8736,13 +8736,13 @@
    "top": "fastattn",
    "fam": "block-attention",
    "w": 0.1984,
-   "s": "Consider an attention matrix $A = \\text{softmax}(QK^T)$. Suppose we implement the block-wise sparse attention mechanism by multiplying attention matrix $A$ by a masking matrix $M$ of the same size. Suppose further the matrix $M$ contains four identity blocks. Using this approach, what is the computational complexity of the self-attention module?",
+   "s": "Consider an attention matrix $A = \\operatorname{softmax}(QK^T)$. Suppose we implement the block-wise sparse attention mechanism by multiplying attention matrix $A$ by a masking matrix $M$ of the same size. Suppose further the matrix $M$ contains four identity blocks. Using this approach, what is the computational complexity of the self-attention module?",
    "a": {
     "L": [
      "D"
     ]
    },
-   "sol": "**Idea.** Big-O complexity measures how the total work grows with sequence length $T$, ignoring constant divisors. Multiplying a full attention matrix $A$ by a mask $M$ still computes every entry first.\n\n**Steps.**\n1. For sequence length $T$, the matrices $Q$ and $K$ each have $T$ rows.\n2. Forming the full attention matrix $A = \\text{softmax}(QK^T)$ of shape $T \\times T$ requires computing all $T^2$ pairwise token scores, which costs $O(T^2)$ work (treating head dimension $d_k$ as fixed).\n3. Multiplying $A$ by a $T \\times T$ masking matrix $M$ touches all $T^2$ entries again, adding another $O(T^2)$ operations.\n4. Even if only four diagonal blocks of size $(T/4) \\times (T/4)$ were kept, Big-O drops the constant factor $1/4$. Either way, the complexity is $O(T^2)$.\n\n**Watch out.** Zeroing out entries with a mask saves no compute if you compute the full $T \\times T$ matrix first. Real sparse attention must skip the masked blocks before computing $QK^T$.",
+   "sol": "**Idea.** Big-O complexity measures how the total work grows with sequence length $T$, ignoring constant divisors. Multiplying a full attention matrix $A$ by a mask $M$ still computes every entry first.\n\n**Steps.**\n1. For sequence length $T$, the matrices $Q$ and $K$ each have $T$ rows.\n2. Forming the full attention matrix $A = \\operatorname{softmax}(QK^T)$ of shape $T \\times T$ requires computing all $T^2$ pairwise token scores, which costs $O(T^2)$ work (treating head dimension $d_k$ as fixed).\n3. Multiplying $A$ by a $T \\times T$ masking matrix $M$ touches all $T^2$ entries again, adding another $O(T^2)$ operations.\n4. Even if only four diagonal blocks of size $(T/4) \\times (T/4)$ were kept, Big-O drops the constant factor $1/4$. Either way, the complexity is $O(T^2)$.\n\n**Watch out.** Zeroing out entries with a mask saves no compute if you compute the full $T \\times T$ matrix first. Real sparse attention must skip the masked blocks before computing $QK^T$.",
    "tags": [
     "sparse attention",
     "complexity",
@@ -8771,7 +8771,7 @@
     "A": "Incorrect. Big-O notation drops constant factors like $1/2$, and dense masking still processes all $T^2$ entries.",
     "B": "Incorrect. Four blocks of size $T/4$ have $T^2/4$ entries, but naive multiplication by $M$ computes the full $T^2$ matrix first, and Big-O drops $1/4$.",
     "C": "Incorrect. A single block has $(T/4)^2 = T^2/16$ entries, not four blocks; moreover, full masking still costs $O(T^2)$.",
-    "D": "Correct. Materializing $A = \\text{softmax}(QK^T)$ and masking it with $M$ both take $O(T^2)$ work, and Big-O ignores constant factors."
+    "D": "Correct. Materializing $A = \\operatorname{softmax}(QK^T)$ and masking it with $M$ both take $O(T^2)$ work, and Big-O ignores constant factors."
    }
   },
   {
@@ -8831,7 +8831,7 @@
    "top": "tokenizers",
    "fam": "bpe-by-hand",
    "w": 0.1984,
-   "s": "Consider the following vocabulary learnt using the Byte Pair Encoding (BPE) algorithm. The base vocabulary contains letters from $a - z$ and digits from $0 - 9$. The rest of the tokens are learned from the dataset:\n\n$$\\mathcal{V} = (a, b, c, \\dots, z, 0, 1, \\dots, 9, in, th, lo, ing, et, ve, est, st, 10, [\\text{unk}])$$\n\nSuppose the input word to the tokenizer is “SomeThing”. Assume that input text is normalized before applying pre-tokenization. Enter the number of tokens returned by the tokenizer. Ignore the special token used to represent the boundary of the word/token.",
+   "s": "Consider the following vocabulary learnt using the Byte Pair Encoding (BPE) algorithm. The base vocabulary contains letters from $a - z$ and digits from $0 - 9$. The rest of the tokens are learned from the dataset:\n\n$$\\mathcal{V} = (a, b, c, \\dots, z, 0, 1, \\dots, 9, \\text{in}, \\text{th}, \\text{lo}, \\text{ing}, \\text{et}, \\text{ve}, \\text{est}, \\text{st}, 10, [\\text{unk}])$$\n\nSuppose the input word to the tokenizer is “SomeThing”. Assume that input text is normalized before applying pre-tokenization. Enter the number of tokens returned by the tokenizer. Ignore the special token used to represent the boundary of the word/token.",
    "a": {
     "lo": 6.0,
     "hi": 6.0
@@ -8947,7 +8947,7 @@
      "B"
     ]
    },
-   "sol": "**Idea.** Deterministic decoding strategies always produce the exact same output for the same input across repeated runs. Stochastic sampling strategies draw tokens at random, so repeated runs vary.\n\n**Steps.**\n1. **Greedy decoding (A):** picks $\\arg\\max_i P(y_i \\mid y_{<t})$ at each step. No randomness, so every run gives the identical summary.\n2. **Beam search with $K > 2$ (B):** tracks the top $K$ highest-scoring partial sequences and returns the best one. Keeping multiple beams is still deterministic.\n3. **Top-$k$ sampling ($k > 3$) (C):** randomly samples from the top $k$ tokens, producing different outputs across runs.\n4. **Top-$p$ (nucleus) sampling ($p = 0.25$) (D):** randomly samples from the smallest set of tokens whose cumulative probability reaches $0.25$. It is stochastic.\n5. **Greedy with varying temperature $T > 0$ (E):** dividing logits $z_i$ by any positive $T$ applies a strictly increasing transform, so $\\arg\\max_i \\text{softmax}(z_i/T) = \\arg\\max_i z_i$. The output stays identical.\n\n**Watch out.** Students often assume temperature always changes the output. Temperature reshapes probabilities for sampling, but it never changes which token is the largest under greedy decoding.",
+   "sol": "**Idea.** Deterministic decoding strategies always produce the exact same output for the same input across repeated runs. Stochastic sampling strategies draw tokens at random, so repeated runs vary.\n\n**Steps.**\n1. **Greedy decoding (A):** picks $\\arg\\max_i P(y_i \\mid y_{<t})$ at each step. No randomness, so every run gives the identical summary.\n2. **Beam search with $K > 2$ (B):** tracks the top $K$ highest-scoring partial sequences and returns the best one. Keeping multiple beams is still deterministic.\n3. **Top-$k$ sampling ($k > 3$) (C):** randomly samples from the top $k$ tokens, producing different outputs across runs.\n4. **Top-$p$ (nucleus) sampling ($p = 0.25$) (D):** randomly samples from the smallest set of tokens whose cumulative probability reaches $0.25$. It is stochastic.\n5. **Greedy with varying temperature $T > 0$ (E):** dividing logits $z_i$ by any positive $T$ applies a strictly increasing transform, so $\\arg\\max_i \\operatorname{softmax}(z_i/T) = \\arg\\max_i z_i$. The output stays identical.\n\n**Watch out.** Students often assume temperature always changes the output. Temperature reshapes probabilities for sampling, but it never changes which token is the largest under greedy decoding.",
    "tags": [
     "decoding",
     "greedy decoding",
@@ -8967,11 +8967,11 @@
     ],
     [
      "C",
-     "Top-k sampling with $k > 3$"
+     "Top-$k$ sampling with $k > 3$"
     ],
     [
      "D",
-     "Top-p sampling with $p = 0.25$"
+     "Top-$p$ sampling with $p = 0.25$"
     ],
     [
      "E",
@@ -8983,7 +8983,7 @@
     "B": "Correct. Beam search with any beam size $K > 2$ is deterministic and always returns the same top sequence.",
     "C": "Incorrect. Top-$k$ sampling with $k > 3$ randomly chooses among at least four candidate tokens.",
     "D": "Incorrect. Top-$p$ sampling is a stochastic sampling strategy rather than a deterministic search.",
-    "E": "Correct. For any positive temperature $T$, $\\text{softmax}(z/T)$ preserves logit ordering, so greedy $\\arg\\max$ selects the same token every time."
+    "E": "Correct. For any positive temperature $T$, $\\operatorname{softmax}(z/T)$ preserves logit ordering, so greedy $\\arg\\max$ selects the same token every time."
    },
    "flag": "The official answer key says A and B. Option E is also deterministic: a positive temperature changes the probabilities but never which token is largest. Both answers are accepted here. It appears only in its original paper, not in mocks or drills.",
    "alt": {
@@ -9009,7 +9009,7 @@
     "lo": 2566.0,
     "hi": 2566.0
    },
-   "sol": "**Idea.** Total learnable parameters equal the sum across all $N = 3$ encoder layers plus embeddings. Fixed sinusoidal positional encodings are computed by a formula, so they add $0$ learnable parameters.\n\n**Steps.**\n1. **Multi-head attention (MHA) per layer** (weights only, since biases are stated only for the FFN): $n_h(d_{model}d_q + d_{model}d_k + d_{model}d_v) + (n_hd_v)d_{model} = 8(3 \\times 256 \\times 32) + 256^2 = 196{,}608 + 65{,}536 = 262{,}144$.\n2. **Feed-forward network (FFN) per layer** (weights and biases): $(256 \\times 1024 + 1024) + (1024 \\times 256 + 256) = 263{,}168 + 262{,}400 = 525{,}568$.\n3. **Two LayerNorm layers per block** (each has scale $\\gamma$ and shift $\\beta$ of size $d_{model}$): $2 \\times (2 \\times 256) = 1{,}024$.\n4. **Total for $N = 3$ layers:** $3 \\times (262{,}144 + 525{,}568 + 1{,}024) = 3 \\times 788{,}736 = 2{,}366{,}208$.\n5. **Positional embeddings:** $0$ (fixed sinusoidal). **Input embeddings:** require vocabulary size $|\\mathcal{V}|$ ($|\\mathcal{V}| \\times 256$), which is omitted in the question.\n6. Excluding the missing input embedding count and rounding to thousands gives $2366$.\n\n**Watch out.** The question does not state the vocabulary size $|\\mathcal{V}|$, so the true total is $2366.208 + 0.256|\\mathcal{V}|$ thousand. Always verify whether $|\\mathcal{V}|$ is given before summing.",
+   "sol": "**Idea.** Total learnable parameters equal the sum across all $N = 3$ encoder layers plus embeddings. Fixed sinusoidal positional encodings are computed by a formula, so they add $0$ learnable parameters.\n\n**Steps.**\n1. **Multi-head attention (MHA) per layer** (weights only, since biases are stated only for the FFN): $n_h(d_{\\text{model}}d_q + d_{\\text{model}}d_k + d_{\\text{model}}d_v) + (n_hd_v)d_{\\text{model}} = 8(3 \\times 256 \\times 32) + 256^2 = 196{,}608 + 65{,}536 = 262{,}144$.\n2. **Feed-forward network (FFN) per layer** (weights and biases): $(256 \\times 1024 + 1024) + (1024 \\times 256 + 256) = 263{,}168 + 262{,}400 = 525{,}568$.\n3. **Two LayerNorm layers per block** (each has scale $\\gamma$ and shift $\\beta$ of size $d_{\\text{model}}$): $2 \\times (2 \\times 256) = 1{,}024$.\n4. **Total for $N = 3$ layers:** $3 \\times (262{,}144 + 525{,}568 + 1{,}024) = 3 \\times 788{,}736 = 2{,}366{,}208$.\n5. **Positional embeddings:** $0$ (fixed sinusoidal). **Input embeddings:** require vocabulary size $|\\mathcal{V}|$ ($|\\mathcal{V}| \\times 256$), which is omitted in the question.\n6. Excluding the missing input embedding count and rounding to thousands gives $2366$.\n\n**Watch out.** The question does not state the vocabulary size $|\\mathcal{V}|$, so the true total is $2366.208 + 0.256|\\mathcal{V}|$ thousand. Always verify whether $|\\mathcal{V}|$ is given before summing.",
    "tags": [
     "transformer",
     "parameter count",
@@ -9037,7 +9037,7 @@
     "lo": 0.0,
     "hi": 0.0
    },
-   "sol": "**Idea.** In a Transformer encoder, weight matrices ($W_Q, W_K, W_V, W_O$, FFN weights and biases, and LayerNorm parameters) depend only on feature dimensions like $d_{model}$ and $d_{ff}$, never on the sequence length $T$.\n\n**Steps.**\n1. Check attention layers: $W_Q, W_K, W_V, W_O$ have shapes set by $d_{model}, d_q, d_k, d_v, n_h$. Change when $T$ doubles: $0$.\n2. Check FFN layers: $W_1, b_1, W_2, b_2$ depend only on $d_{model}$ and $d_{ff}$. Change: $0$.\n3. Check LayerNorm layers: depend only on $d_{model}$. Change: $0$.\n4. Check positional encoding: the model uses **fixed sinusoidal** APE, which has $0$ learnable parameters at both $T = 256$ and $T = 512$. Change: $0$.\n5. Total additional learnable parameters: $0 + 0 + 0 + 0 = 0$.\n\n**Watch out.** Do not compute $(512 - 256) \\times 256 = 65{,}536$. That formula only applies to **learnable** absolute position embeddings, not fixed sinusoidal ones.",
+   "sol": "**Idea.** In a Transformer encoder, weight matrices ($W_Q, W_K, W_V, W_O$, FFN weights and biases, and LayerNorm parameters) depend only on feature dimensions like $d_{\\text{model}}$ and $d_{\\text{ff}}$, never on the sequence length $T$.\n\n**Steps.**\n1. Check attention layers: $W_Q, W_K, W_V, W_O$ have shapes set by $d_{\\text{model}}, d_q, d_k, d_v, n_h$. Change when $T$ doubles: $0$.\n2. Check FFN layers: $W_1, b_1, W_2, b_2$ depend only on $d_{\\text{model}}$ and $d_{\\text{ff}}$. Change: $0$.\n3. Check LayerNorm layers: depend only on $d_{\\text{model}}$. Change: $0$.\n4. Check positional encoding: the model uses **fixed sinusoidal** APE, which has $0$ learnable parameters at both $T = 256$ and $T = 512$. Change: $0$.\n5. Total additional learnable parameters: $0 + 0 + 0 + 0 = 0$.\n\n**Watch out.** Do not compute $(512 - 256) \\times 256 = 65{,}536$. That formula only applies to **learnable** absolute position embeddings, not fixed sinusoidal ones.",
    "tags": [
     "transformer",
     "parameter count",
@@ -9090,7 +9090,7 @@
     "hi": 0.535,
     "v": 0.53
    },
-   "sol": "**Idea.** Without positional encodings, self-attention is permutation equivariant. Reordering the input words moves their rows and columns inside $A$, but never changes the attention weight between any specific pair of words.\n\n**Steps.**\n1. The attention score of query word $w_1$ attending to key word $w_2$ depends only on $q_{w_1} \\cdot k_{w_2}$ and the set of all words in the sentence, because softmax sums over all keys regardless of order.\n2. The new sentence `\"coffee i drink often\"` contains the exact same four words as `\"i drink coffee often\"`.\n3. In the original sentence order `[\"i\", \"drink\", \"coffee\", \"often\"]`, `\"coffee\"` is at row $2$ and `\"often\"` is at column $3$ (zero-based).\n4. Read entry $A_{2,3}$ from the given matrix: $A_{2,3} = 0.53$.\n5. (Exact check from $Q = XW_Q$, $K = XW_K$: $\\text{softmax}(QK^T)$ gives $0.5256$, which rounds to $0.53$.)\n\n**Watch out.** Do not enter $-1$ thinking the score cannot be found. Because no position information was added, word order does not affect pairwise attention scores. Also keep direction straight: row `coffee`, column `often` is $0.53$, not $0.17$.",
+   "sol": "**Idea.** Without positional encodings, self-attention is permutation equivariant. Reordering the input words moves their rows and columns inside $A$, but never changes the attention weight between any specific pair of words.\n\n**Steps.**\n1. The attention score of query word $w_1$ attending to key word $w_2$ depends only on $q_{w_1} \\cdot k_{w_2}$ and the set of all words in the sentence, because softmax sums over all keys regardless of order.\n2. The new sentence `\"coffee i drink often\"` contains the exact same four words as `\"i drink coffee often\"`.\n3. In the original sentence order `[\"i\", \"drink\", \"coffee\", \"often\"]`, `\"coffee\"` is at row $2$ and `\"often\"` is at column $3$ (zero-based).\n4. Read entry $A_{2,3}$ from the given matrix: $A_{2,3} = 0.53$.\n5. (Exact check from $Q = XW_Q$, $K = XW_K$: $\\operatorname{softmax}(QK^T)$ gives $0.5256$, which rounds to $0.53$.)\n\n**Watch out.** Do not enter $-1$ thinking the score cannot be found. Because no position information was added, word order does not affect pairwise attention scores. Also keep direction straight: row `coffee`, column `often` is $0.53$, not $0.17$.",
    "tags": [
     "self-attention",
     "permutation equivariance",
@@ -9139,7 +9139,7 @@
      "D"
     ]
    },
-   "sol": "**Idea.** For self-attention to compute dot products between queries and keys ($QK^T$), the query dimension $d_q$ and key dimension $d_k$ must match. The value dimension $d_v$ does not need to match them.\n\n**Steps.**\n1. Matrix $Q$ has shape $(T, d_q)$ and $K^T$ has shape $(d_k, T)$.\n2. For $QK^T$ to be defined, the inner dimensions must be equal: $d_q = d_k$.\n3. The resulting attention matrix $A = \\text{softmax}(QK^T/\\sqrt{d_k})$ has shape $(T, T)$, which multiplies $V$ of shape $(T, d_v)$ to give $(T, d_v)$. So $d_v = 32$ puts no constraint on $d_k$ or $d_q$.\n4. Check each $(d_k, d_q)$ pair for $d_k = d_q$: A $(8, 8)$ valid; B $(32, 8)$ invalid; C $(32, 32)$ valid; D $(64, 64)$ valid; E $(8, 32)$ invalid.\n\n**Watch out.** Many implementations set $d_k = d_q = d_v$ for convenience, which leads people to pick only $(32, 32)$. Mathematically, $d_k$ and $d_q$ only need to equal each other, not $d_v$.",
+   "sol": "**Idea.** For self-attention to compute dot products between queries and keys ($QK^T$), the query dimension $d_q$ and key dimension $d_k$ must match. The value dimension $d_v$ does not need to match them.\n\n**Steps.**\n1. Matrix $Q$ has shape $(T, d_q)$ and $K^T$ has shape $(d_k, T)$.\n2. For $QK^T$ to be defined, the inner dimensions must be equal: $d_q = d_k$.\n3. The resulting attention matrix $A = \\operatorname{softmax}(QK^T/\\sqrt{d_k})$ has shape $(T, T)$, which multiplies $V$ of shape $(T, d_v)$ to give $(T, d_v)$. So $d_v = 32$ puts no constraint on $d_k$ or $d_q$.\n4. Check each $(d_k, d_q)$ pair for $d_k = d_q$: A $(8, 8)$ valid; B $(32, 8)$ invalid; C $(32, 32)$ valid; D $(64, 64)$ valid; E $(8, 32)$ invalid.\n\n**Watch out.** Many implementations set $d_k = d_q = d_v$ for convenience, which leads people to pick only $(32, 32)$. Mathematically, $d_k$ and $d_q$ only need to equal each other, not $d_v$.",
    "tags": [
     "self-attention",
     "matrix shapes",
@@ -9209,7 +9209,7 @@
    "top": "kvcache",
    "fam": "mqa-gqa-heads",
    "w": 0.1984,
-   "s": "Which of the following approaches uses a full-attention mechanism during inference with attention complexity $O(T)$ at time step $t = T$? Assume $T \\gg n_h$ and $T > d_{model}$, if required.",
+   "s": "Which of the following approaches uses a full-attention mechanism during inference with attention complexity $O(T)$ at time step $t = T$? Assume $T \\gg n_h$ and $T > d_{\\text{model}}$, if required.",
    "a": {
     "L": [
      "A",
@@ -9217,7 +9217,7 @@
      "C"
     ]
    },
-   "sol": "**Idea.** During autoregressive decoding with a key-value (KV) cache, step $t = T$ computes attention only for the single new query token $q_T$ against all $T$ cached keys and values. Full attention attends to every prior token (not a sparse subset).\n\n**Steps.**\n1. Without a cache, recomputing all $T$ queries against $T$ keys costs $O(T^2)$. With a KV cache, one query $q_T$ attends to $T$ cached keys, which scales linearly as $O(T)$ in sequence length $T$ (for fixed model dimensions $n_h$ and $d_{model}$).\n2. **Multi-Query Attention (MQA):** all $n_h$ query heads share one key/value head, but every query still attends to all $T$ prior tokens. Step $T$ complexity is $O(T)$ in $T$.\n3. **Grouped-Query Attention (GQA):** groups of query heads share key/value heads while keeping full causal attention. Step $T$ complexity is $O(T)$ in $T$.\n4. **PagedAttention:** stores the KV cache in non-contiguous memory pages while computing exact full attention over all $T$ tokens in $O(T)$ time.\n5. Therefore A, B, and C all satisfy both properties.\n\n**Watch out.** MQA, GQA, and PagedAttention optimize KV-cache memory and bandwidth, not sparsity. They are all exact full-attention variants over all $T$ cached tokens.",
+   "sol": "**Idea.** During autoregressive decoding with a key-value (KV) cache, step $t = T$ computes attention only for the single new query token $q_T$ against all $T$ cached keys and values. Full attention attends to every prior token (not a sparse subset).\n\n**Steps.**\n1. Without a cache, recomputing all $T$ queries against $T$ keys costs $O(T^2)$. With a KV cache, one query $q_T$ attends to $T$ cached keys, which scales linearly as $O(T)$ in sequence length $T$ (for fixed model dimensions $n_h$ and $d_{\\text{model}}$).\n2. **Multi-Query Attention (MQA):** all $n_h$ query heads share one key/value head, but every query still attends to all $T$ prior tokens. Step $T$ complexity is $O(T)$ in $T$.\n3. **Grouped-Query Attention (GQA):** groups of query heads share key/value heads while keeping full causal attention. Step $T$ complexity is $O(T)$ in $T$.\n4. **PagedAttention:** stores the KV cache in non-contiguous memory pages while computing exact full attention over all $T$ tokens in $O(T)$ time.\n5. Therefore A, B, and C all satisfy both properties.\n\n**Watch out.** MQA, GQA, and PagedAttention optimize KV-cache memory and bandwidth, not sparsity. They are all exact full-attention variants over all $T$ cached tokens.",
    "tags": [
     "mqa",
     "gqa",
@@ -9291,7 +9291,7 @@
      "A"
     ]
    },
-   "sol": "**Idea.**\nThe attention score between two tokens is the corresponding entry of the similarity matrix $Q^T K$ (and dividing by $\\sqrt{d_k}$ scales all entries by the same positive factor, preserving order). Orthogonal token vectors have a dot product of zero, giving the smallest score among nonnegative entries.\n\n**Steps.**\n1. Label rows and columns of $Q^T K$ in order: index $1$ = `learn`, index $2$ = `easy`, index $3$ = `math`.\n2. Recall $Q^T K$:\n$$Q^T K = \\begin{bmatrix} 1 & 0 & 1 \\\\ 0 & 1 & 1 \\\\ 1 & 1 & 2 \\end{bmatrix}$$\n3. Check every option's score (and scaled score with $\\sqrt{d_k} = \\sqrt{2}$):\n   - A: `learn`, `easy` $\\rightarrow 0$ (scaled $0.000$)\n   - B: `learn`, `math` $\\rightarrow 1$ (scaled $0.707$)\n   - C: `easy`, `math` $\\rightarrow 1$ (scaled $0.707$)\n   - D: `learn`, `learn` $\\rightarrow 1$ (scaled $0.707$)\n   - E: `easy`, `easy` $\\rightarrow 1$ (scaled $0.707$)\n4. Option A has the lowest score ($0$), matching `[1, 0]` being orthogonal to `[0, 1]`.\n\n**Watch out.**\nDo not confuse `W_V` with attention scores. Values ($V$) only enter after softmax computes the attention weights, so `W_V` does not affect pairwise attention scores.",
+   "sol": "**Idea.**\nThe attention score between two tokens is the corresponding entry of the similarity matrix $Q^T K$ (and dividing by $\\sqrt{d_k}$ scales all entries by the same positive factor, preserving order). Orthogonal token vectors have a dot product of zero, giving the smallest score among nonnegative entries.\n\n**Steps.**\n1. Label rows and columns of $Q^T K$ in order: index $1$ = `learn`, index $2$ = `easy`, index $3$ = `math`.\n2. Recall $Q^T K$:\n$$Q^T K = \\begin{bmatrix} 1 & 0 & 1 \\\\ 0 & 1 & 1 \\\\ 1 & 1 & 2 \\end{bmatrix}$$\n3. Check every option's score (and scaled score with $\\sqrt{d_k} = \\sqrt{2}$):\n   - A: `learn`, `easy` $\\rightarrow 0$ (scaled $0.000$)\n   - B: `learn`, `math` $\\rightarrow 1$ (scaled $0.707$)\n   - C: `easy`, `math` $\\rightarrow 1$ (scaled $0.707$)\n   - D: `learn`, `learn` $\\rightarrow 1$ (scaled $0.707$)\n   - E: `easy`, `easy` $\\rightarrow 1$ (scaled $0.707$)\n4. Option A has the lowest score ($0$), matching `[1, 0]` being orthogonal to `[0, 1]`.\n\n**Watch out.**\nDo not confuse $W_V$ with attention scores. Values ($V$) only enter after softmax computes the attention weights, so $W_V$ does not affect pairwise attention scores.",
    "tags": [
     "self-attention",
     "attention score",
@@ -9361,7 +9361,7 @@
    "top": "attention",
    "fam": "count-scores-links",
    "w": 1.0,
-   "s": "A batch of 8 sentences is passed through a Transformer Encoder consisting of 6 encoder layers and 8 attention heads. After padding, each sentence has a maximum length of 32 tokens. The model uses an embedding dimension of $d_{model} = 128$. What is the total number of elements (volume) in the output tensor produced by the final encoder layer for the entire batch?",
+   "s": "A batch of 8 sentences is passed through a Transformer Encoder consisting of 6 encoder layers and 8 attention heads. After padding, each sentence has a maximum length of 32 tokens. The model uses an embedding dimension of $d_{\\text{model}} = 128$. What is the total number of elements (volume) in the output tensor produced by the final encoder layer for the entire batch?",
    "a": {
     "lo": 32768.0,
     "hi": 32768.0
@@ -9384,7 +9384,7 @@
    "top": "attention",
    "fam": "masks-causal",
    "w": 1.0,
-   "s": "Consider a masked multi-head attention layer in a transformer decoder. The source vocabulary is of size $V_s = 1000$, $d_{model} = 64$ and context length $T = 128$. To enforce autoregressive generation, a causal mask is applied to the raw attention score before applying softmax. How many entries in the causal mask are set to $-\\infty$?",
+   "s": "Consider a masked multi-head attention layer in a transformer decoder. The source vocabulary is of size $V_s = 1000$, $d_{\\text{model}} = 64$ and context length $T = 128$. To enforce autoregressive generation, a causal mask is applied to the raw attention score before applying softmax. How many entries in the causal mask are set to $-\\infty$?",
    "a": {
     "lo": 8128.0,
     "hi": 8128.0
@@ -9407,12 +9407,12 @@
    "top": "positions",
    "fam": "sinusoidal-facts",
    "w": 1.0,
-   "s": "Consider a Transformer model with a hidden state dimension $d_{model} = 512$. The positional encoding for a given position, $pos$ and dimension $i$ is defined by:\n\n$$PE_{(pos, 2i)} = \\sin\\left(\\frac{pos}{10000^{2i/d_{model}}}\\right)$$\n$$PE_{(pos, 2i+1)} = \\cos\\left(\\frac{pos}{10000^{2i/d_{model}}}\\right)$$\n\nCompute the squared euclidean norm for the vector corresponding to $pos = 3$ and enter the value.",
+   "s": "Consider a Transformer model with a hidden state dimension $d_{\\text{model}} = 512$. The positional encoding for a given position, $\\text{pos}$ and dimension $i$ is defined by:\n\n$$PE_{(\\text{pos}, 2i)} = \\sin\\left(\\frac{\\text{pos}}{10000^{2i/d_{\\text{model}}}}\\right)$$\n$$PE_{(\\text{pos}, 2i+1)} = \\cos\\left(\\frac{\\text{pos}}{10000^{2i/d_{\\text{model}}}}\\right)$$\n\nCompute the squared euclidean norm for the vector corresponding to $\\text{pos} = 3$ and enter the value.",
    "a": {
     "lo": 256.0,
     "hi": 256.0
    },
-   "sol": "**Idea.**\nThe sinusoidal positional encoding fills each position's vector with alternating sine and cosine values that share the same angle inside each pair. By the Pythagorean identity $\\sin^2(\\theta) + \\cos^2(\\theta) = 1$, every pair contributes exactly $1$ to the squared Euclidean norm, regardless of position.\n\n**Steps.**\n1. Define the squared Euclidean norm of vector $v = PE_{pos}$ of length $d_{\\text{model}}$:\n$$\\|PE_{pos}\\|_2^2 = \\sum_{i=0}^{d_{\\text{model}}/2 - 1} \\left[ PE_{(pos, 2i)}^2 + PE_{(pos, 2i+1)}^2 \\right]$$\n2. Substitute the sine and cosine definitions with $\\theta_i = \\frac{pos}{10000^{2i/d_{\\text{model}}}}$:\n$$\\|PE_{pos}\\|_2^2 = \\sum_{i=0}^{255} \\left(\\sin^2\\theta_i + \\cos^2\\theta_i\\right) = \\sum_{i=0}^{255} 1$$\n3. Count the pairs for $d_{\\text{model}} = 512$: $512 / 2 = 256$.\n4. Sum gives $256$ (for $pos = 3$, and indeed for every integer $pos$).\n\n**Watch out.**\nDo not take the square root ($\\sqrt{256} = 16$). The question specifically asks for the **squared** Euclidean norm, which is $256$.",
+   "sol": "**Idea.**\nThe sinusoidal positional encoding fills each position's vector with alternating sine and cosine values that share the same angle inside each pair. By the Pythagorean identity $\\sin^2(\\theta) + \\cos^2(\\theta) = 1$, every pair contributes exactly $1$ to the squared Euclidean norm, regardless of position.\n\n**Steps.**\n1. Define the squared Euclidean norm of vector $v = PE_{\\text{\\text{pos}}}$ of length $d_{\\text{model}}$:\n$$\\|PE_{\\text{\\text{pos}}}\\|_2^2 = \\sum_{i=0}^{d_{\\text{model}}/2 - 1} \\left[ PE_{(\\text{pos}, 2i)}^2 + PE_{(\\text{pos}, 2i+1)}^2 \\right]$$\n2. Substitute the sine and cosine definitions with $\\theta_i = \\frac{\\text{pos}}{10000^{2i/d_{\\text{model}}}}$:\n$$\\|PE_{\\text{\\text{pos}}}\\|_2^2 = \\sum_{i=0}^{255} \\left(\\sin^2\\theta_i + \\cos^2\\theta_i\\right) = \\sum_{i=0}^{255} 1$$\n3. Count the pairs for $d_{\\text{model}} = 512$: $512 / 2 = 256$.\n4. Sum gives $256$ (for $\\text{pos} = 3$, and indeed for every integer $\\text{pos}$).\n\n**Watch out.**\nDo not take the square root ($\\sqrt{256} = 16$). The question specifically asks for the **squared** Euclidean norm, which is $256$.",
    "tags": [
     "positional encoding",
     "sinusoidal",
@@ -9582,7 +9582,7 @@
    "top": "decoding",
    "fam": "top-k-by-hand",
    "w": 1.0,
-   "s": "Use Top-k sampling at timestep $t = 4$ and $k = 3$. Compute the renormalized probability of the most probable token from the candidate tokens and enter the value rounded off to three decimal places",
+   "s": "Use Top-$k$ sampling at timestep $t = 4$ and $k = 3$. Compute the renormalized probability of the most probable token from the candidate tokens and enter the value rounded off to three decimal places",
    "a": {
     "lo": 0.41,
     "hi": 0.414
@@ -9768,7 +9768,7 @@
    "top": "attention",
    "fam": "masks-causal",
    "w": 1.0,
-   "s": "A researcher is exploring an alternate approach to implement masked attention in the transformer decoder. The causal mask considered is a binary lower-triangular matrix $M$ (where $M_{ij} = 1$ for $j \\le i$ and $0$ otherwise). This mask ($M$) is applied as an element-wise multiplication ($\\odot$) **after the softmax** operation on Attention Matrix ($A$).\n\n$$\\mathrm{softmax}(A) \\odot M$$\n\nIdentify the correct statements from the following:",
+   "s": "A researcher is exploring an alternate approach to implement masked attention in the transformer decoder. The causal mask considered is a binary lower-triangular matrix $M$ (where $M_{ij} = 1$ for $j \\le i$ and $0$ otherwise). This mask ($M$) is applied as an element-wise multiplication ($\\odot$) **after the softmax** operation on Attention Matrix ($A$).\n\n$$\\operatorname{softmax}(A) \\odot M$$\n\nIdentify the correct statements from the following:",
    "a": {
     "L": [
      "A",
@@ -10286,7 +10286,7 @@
     ],
     [
      "D",
-     "Increasing the dimension $d_{model}$ of the existing Feed-Forward networks."
+     "Increasing the dimension $d_{\\text{model}}$ of the existing Feed-Forward networks."
     ]
    ],
    "w8": {
@@ -10507,13 +10507,13 @@
    "top": "attention",
    "fam": "matrix-shapes",
    "w": 0.7937,
-   "s": "In a self-attention mechanism, let the input be a matrix $X \\in \\mathbb{R}^{T \\times d_{model}}$, where $T$ is the sequence length. If the dimension of the query projection matrix is $W_Q \\in \\mathbb{R}^{d_{model} \\times d_k}$, what is the dimension of the Query matrix $Q$?",
+   "s": "In a self-attention mechanism, let the input be a matrix $X \\in \\mathbb{R}^{T \\times d_{\\text{model}}}$, where $T$ is the sequence length. If the dimension of the query projection matrix is $W_Q \\in \\mathbb{R}^{d_{\\text{model}} \\times d_k}$, what is the dimension of the Query matrix $Q$?",
    "a": {
     "L": [
      "C"
     ]
    },
-   "sol": "**Idea.** In self-attention, each token embedding (a row of $X$) is linearly transformed into a Query vector of width $d_k$ by multiplying $X$ on the right by the learned weight matrix $W_Q$.\n\n**Steps.**\n1. State the formula for the Query matrix: $Q = X W_Q$.\n2. Write the dimensions: $X$ has shape $(T \\times d_{model})$ and $W_Q$ has shape $(d_{model} \\times d_k)$.\n3. Match the inner dimensions: both are $d_{model}$, so the matrix multiplication is valid.\n4. Keep the outer dimensions: the product $Q$ has shape $(T \\times d_k)$.\n5. Interpret the result: there are $T$ rows (one Query vector per token), each of length $d_k$.\n\n**Watch out.** Matrix multiplication $(m \\times n)(n \\times p)$ gives $(m \\times p)$, never $(p \\times m)$. Putting $d_k$ first ($d_k \\times T$) transposes the matrix and breaks row-per-token convention.",
+   "sol": "**Idea.** In self-attention, each token embedding (a row of $X$) is linearly transformed into a Query vector of width $d_k$ by multiplying $X$ on the right by the learned weight matrix $W_Q$.\n\n**Steps.**\n1. State the formula for the Query matrix: $Q = X W_Q$.\n2. Write the dimensions: $X$ has shape $(T \\times d_{\\text{model}})$ and $W_Q$ has shape $(d_{\\text{model}} \\times d_k)$.\n3. Match the inner dimensions: both are $d_{\\text{model}}$, so the matrix multiplication is valid.\n4. Keep the outer dimensions: the product $Q$ has shape $(T \\times d_k)$.\n5. Interpret the result: there are $T$ rows (one Query vector per token), each of length $d_k$.\n\n**Watch out.** Matrix multiplication $(m \\times n)(n \\times p)$ gives $(m \\times p)$, never $(p \\times m)$. Putting $d_k$ first ($d_k \\times T$) transposes the matrix and breaks row-per-token convention.",
    "tags": [
     "self-attention",
     "query matrix",
@@ -10523,7 +10523,7 @@
    "o": [
     [
      "A",
-     "$d_{model} \\times T$"
+     "$d_{\\text{model}} \\times T$"
     ],
     [
      "B",
@@ -10535,14 +10535,14 @@
     ],
     [
      "D",
-     "$T \\times d_{model}$"
+     "$T \\times d_{\\text{model}}$"
     ]
    ],
    "w8": {
-    "A": "$d_{model} \\times T$ is the shape of $X^{\\top}$, not the projected Query matrix $Q = X W_Q$.",
+    "A": "$d_{\\text{model}} \\times T$ is the shape of $X^{\\top}$, not the projected Query matrix $Q = X W_Q$.",
     "B": "$d_k \\times T$ is the shape of $Q^{\\top}$, which reverses the rows and columns.",
-    "C": "Correct. Multiplying $(T \\times d_{model})$ by $(d_{model} \\times d_k)$ cancels the inner $d_{model}$ and gives $T \\times d_k$.",
-    "D": "$T \\times d_{model}$ is the shape of the input $X$ before projection to dimension $d_k$."
+    "C": "Correct. Multiplying $(T \\times d_{\\text{model}})$ by $(d_{\\text{model}} \\times d_k)$ cancels the inner $d_{\\text{model}}$ and gives $T \\times d_k$.",
+    "D": "$T \\times d_{\\text{model}}$ is the shape of the input $X$ before projection to dimension $d_k$."
    },
    "x": 1
   },
@@ -10555,7 +10555,7 @@
    "top": "attention",
    "fam": "attention-by-hand",
    "w": 0.7937,
-   "s": "In the scaled dot-product attention equation $\\text{Attention}(Q, K, V) = \\text{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$, what is the primary reason for dividing the dot product by $\\sqrt{d_k}$?",
+   "s": "In the scaled dot-product attention equation $\\text{Attention}(Q, K, V) = \\operatorname{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$, what is the primary reason for dividing the dot product by $\\sqrt{d_k}$?",
    "a": {
     "L": [
      "C"
@@ -10603,13 +10603,13 @@
    "top": "attention",
    "fam": "matrix-shapes",
    "w": 0.7937,
-   "s": "Consider a Transformer Encoder stack consisting of $N = 6$ identical layers. If the input to the first layer is a sequence of word embeddings of shape $T \\times d_{model}$ (where $T = 50$ and $d_{model} = 512$), what is the shape of the output of the final (6th) layer?",
+   "s": "Consider a Transformer Encoder stack consisting of $N = 6$ identical layers. If the input to the first layer is a sequence of word embeddings of shape $T \\times d_{\\text{model}}$ (where $T = 50$ and $d_{\\text{model}} = 512$), what is the shape of the output of the final (6th) layer?",
    "a": {
     "L": [
      "C"
     ]
    },
-   "sol": "**Idea.** A Transformer encoder layer is shape-preserving. Because layers are stacked with residual connections ($\\text{LayerNorm}(x + \\text{Sublayer}(x))$), the input and output of every encoder layer must share the exact same shape.\n\n**Steps.**\n1. The input to layer 1 has shape $T \\times d_{model} = 50 \\times 512$ ($50$ tokens, each represented by a $512$-dimensional vector).\n2. Multi-head self-attention maps $50 \\times 512 \\to 50 \\times 512$.\n3. The position-wise feed-forward network acts on each token independently and maps $50 \\times 512 \\to 50 \\times 512$.\n4. Repeating this across all $N = 6$ stacked layers keeps the shape identical after every layer: layer 6 outputs $50 \\times 512$.\n\n**Watch out.** Do not multiply the sequence length $50$ by the number of layers $6$ to get $300$, and do not assume the encoder pools the sequence into a single $1 \\times 512$ vector like a basic seq2seq RNN.",
+   "sol": "**Idea.** A Transformer encoder layer is shape-preserving. Because layers are stacked with residual connections ($\\text{LayerNorm}(x + \\text{Sublayer}(x))$), the input and output of every encoder layer must share the exact same shape.\n\n**Steps.**\n1. The input to layer 1 has shape $T \\times d_{\\text{model}} = 50 \\times 512$ ($50$ tokens, each represented by a $512$-dimensional vector).\n2. Multi-head self-attention maps $50 \\times 512 \\to 50 \\times 512$.\n3. The position-wise feed-forward network acts on each token independently and maps $50 \\times 512 \\to 50 \\times 512$.\n4. Repeating this across all $N = 6$ stacked layers keeps the shape identical after every layer: layer 6 outputs $50 \\times 512$.\n\n**Watch out.** Do not multiply the sequence length $50$ by the number of layers $6$ to get $300$, and do not assume the encoder pools the sequence into a single $1 \\times 512$ vector like a basic seq2seq RNN.",
    "tags": [
     "transformer",
     "encoder",
@@ -10637,7 +10637,7 @@
    "w8": {
     "A": "$1 \\times 512$ would require pooling across all 50 tokens, which a standard Transformer encoder stack does not do.",
     "B": "$6 \\times 512$ confuses the number of layers ($N = 6$) with the sequence length ($T = 50$).",
-    "C": "Correct. Every encoder layer preserves both sequence length $T = 50$ and width $d_{model} = 512$, so layer 6 outputs $50 \\times 512$.",
+    "C": "Correct. Every encoder layer preserves both sequence length $T = 50$ and width $d_{\\text{model}} = 512$, so layer 6 outputs $50 \\times 512$.",
     "D": "$300 \\times 512$ incorrectly stacks outputs from all 6 layers ($6 \\times 50 = 300$) instead of feeding each layer into the next."
    },
    "x": 1
@@ -10803,7 +10803,7 @@
      "C"
     ]
    },
-   "sol": "**Idea.** BERT prepends a special classification token `[CLS]` to every input sequence. Because BERT uses bidirectional self-attention across all layers, the final hidden state of `[CLS]` aggregates information from the entire sentence and serves as the standard sequence-level summary.\n\n**Steps.**\n1. Format the input sequence as `[CLS] Win a free iPhone now [SEP]` ($7$ tokens).\n2. Pass all $7$ tokens through BERT's stacked encoder layers to obtain final hidden states $h_{CLS}, h_{\\text{Win}}, \\dots, h_{SEP}$, each of shape $\\mathbb{R}^{d_{model}}$.\n3. Extract $h_{CLS}$ (the first token's final output vector), which was already used during BERT's pre-training sentence-level objective (Next Sentence Prediction).\n4. Pass $h_{CLS}$ into the linear classification head $y = \\text{softmax}(W_y h_{CLS} + b_y)$ to predict spam vs. not spam.\n\n**Watch out.** `[SEP]` marks sequence boundaries rather than acting as the summary token, and concatenating all token vectors would fix the input size of $W_y$ to a single sequence length.",
+   "sol": "**Idea.** BERT prepends a special classification token `[CLS]` to every input sequence. Because BERT uses bidirectional self-attention across all layers, the final hidden state of `[CLS]` aggregates information from the entire sentence and serves as the standard sequence-level summary.\n\n**Steps.**\n1. Format the input sequence as `[CLS] Win a free iPhone now [SEP]` ($7$ tokens).\n2. Pass all $7$ tokens through BERT's stacked encoder layers to obtain final hidden states $h_{\\text{CLS}}, h_{\\text{Win}}, \\dots, h_{\\text{SEP}}$, each of shape $\\mathbb{R}^{d_{\\text{model}}}$.\n3. Extract $h_{\\text{CLS}}$ (the first token's final output vector), which was already used during BERT's pre-training sentence-level objective (Next Sentence Prediction).\n4. Pass $h_{\\text{CLS}}$ into the linear classification head $y = \\operatorname{softmax}(W_y h_{\\text{CLS}} + b_y)$ to predict spam vs. not spam.\n\n**Watch out.** `[SEP]` marks sequence boundaries rather than acting as the summary token, and concatenating all token vectors would fix the input size of $W_y$ to a single sequence length.",
    "tags": [
     "bert",
     "classification",
@@ -10818,11 +10818,11 @@
     ],
     [
      "B",
-     "The final hidden state vector corresponding to the `[SEP]` token ($h_{SEP}$)."
+     "The final hidden state vector corresponding to the `[SEP]` token ($h_{\\text{SEP}}$)."
     ],
     [
      "C",
-     "The final hidden state vector corresponding to the `[CLS]` token ($h_{CLS}$)."
+     "The final hidden state vector corresponding to the `[CLS]` token ($h_{\\text{CLS}}$)."
     ],
     [
      "D",
@@ -10832,8 +10832,8 @@
    "w8": {
     "A": "Mean pooling is sometimes used in sentence-embedding models (like SBERT), but standard BERT classification uses the `[CLS]` output vector.",
     "B": "`[SEP]` marks the end or separation of sentences; the aggregate sequence representation in standard BERT is `[CLS]`, not `[SEP]`.",
-    "C": "Correct. Standard BERT fine-tuning feeds the final hidden state of `[CLS]` ($h_{CLS}$) into the classification layer $W_y$.",
-    "D": "Concatenating all token vectors produces a vector of length $T \\cdot d_{model}$, which depends on sequence length $T$ and is not standard."
+    "C": "Correct. Standard BERT fine-tuning feeds the final hidden state of `[CLS]` ($h_{\\text{CLS}}$) into the classification layer $W_y$.",
+    "D": "Concatenating all token vectors produces a vector of length $T \\cdot d_{\\text{model}}$, which depends on sequence length $T$ and is not standard."
    },
    "x": 1
   },
@@ -10854,7 +10854,7 @@
      "D"
     ]
    },
-   "sol": "**Idea.** A single attention head averages all information into one set of attention weights per token. Multi-Head Attention splits the model dimension into $h$ smaller subspaces so the model can track multiple relationships in parallel.\n\n**Steps.**\n1. **Check A:** Directly from the Transformer paper (Vaswani et al., 2017): multiple heads let the model jointly attend to information from different representation subspaces at different positions. True.\n2. **Check B:** Just as multiple CNN filters scan the same input to extract distinct features (edges, textures, shapes), multiple attention heads apply distinct learned projections to extract distinct contextual features. True.\n3. **Check C:** Compare parameter counts for total dimension $d_{model}$ with $h$ heads of width $d_k = d_{model}/h$:\n   - Multi-head $Q,K,V$: $h \\times 3 d_{model} (d_{model}/h) = 3 d_{model}^2$.\n   - Single-head $Q,K,V$: $3 d_{model}^2$.\n   The total count is identical (plus $W^O$), so C is false.\n4. **Check D:** Separate heads can specialize in different linguistic links such as coreference (`it` $\\to$ `animal`) and modifier relation (`it` $\\to$ `tired`). True.\n\n**Watch out.** Splitting into $h$ heads does not reduce total parameters when $d_k = d_{model}/h$; the $h$ factor cancels out.",
+   "sol": "**Idea.** A single attention head averages all information into one set of attention weights per token. Multi-Head Attention splits the model dimension into $h$ smaller subspaces so the model can track multiple relationships in parallel.\n\n**Steps.**\n1. **Check A:** Directly from the Transformer paper (Vaswani et al., 2017): multiple heads let the model jointly attend to information from different representation subspaces at different positions. True.\n2. **Check B:** Just as multiple CNN filters scan the same input to extract distinct features (edges, textures, shapes), multiple attention heads apply distinct learned projections to extract distinct contextual features. True.\n3. **Check C:** Compare parameter counts for total dimension $d_{\\text{model}}$ with $h$ heads of width $d_k = d_{\\text{model}}/h$:\n   - Multi-head $Q,K,V$: $h \\times 3 d_{\\text{model}} (d_{\\text{model}}/h) = 3 d_{\\text{model}}^2$.\n   - Single-head $Q,K,V$: $3 d_{\\text{model}}^2$.\n   The total count is identical (plus $W^O$), so C is false.\n4. **Check D:** Separate heads can specialize in different linguistic links such as coreference (`it` $\\to$ `animal`) and modifier relation (`it` $\\to$ `tired`). True.\n\n**Watch out.** Splitting into $h$ heads does not reduce total parameters when $d_k = d_{\\text{model}}/h$; the $h$ factor cancels out.",
    "tags": [
     "multi-head attention",
     "transformer",
@@ -10882,7 +10882,7 @@
    "w8": {
     "A": "Correct. This is the core motivation stated in Vaswani et al. (2017): multiple projections let the model attend to distinct subspaces simultaneously.",
     "B": "Correct as a standard course analogy. Multiple heads extract distinct relational features in parallel, much like multiple filters in a CNN.",
-    "C": "False. With $d_k = d_{model}/h$, $Q, K, V$ projections total $3 d_{model}^2$ parameters either way, so parameter count is not reduced.",
+    "C": "False. With $d_k = d_{\\text{model}}/h$, $Q, K, V$ projections total $3 d_{\\text{model}}^2$ parameters either way, so parameter count is not reduced.",
     "D": "Correct. Different attention heads can specialize in capturing different syntactic and semantic links within the same sentence."
    },
    "x": 1
@@ -10896,7 +10896,7 @@
    "top": "attention",
    "fam": "matrix-shapes",
    "w": 0.7937,
-   "s": "Given the vectorized self-attention calculation $Z = \\text{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$, select all true statements regarding the matrix dimensions and operations. Assume $Q, K, V \\in \\mathbb{R}^{T \\times d_k}$.",
+   "s": "Given the vectorized self-attention calculation $Z = \\operatorname{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$, select all true statements regarding the matrix dimensions and operations. Assume $Q, K, V \\in \\mathbb{R}^{T \\times d_k}$.",
    "a": {
     "L": [
      "A",
@@ -10995,12 +10995,12 @@
    "top": "positions",
    "fam": "sinusoidal-facts",
    "w": 0.7937,
-   "s": "Consider the positional encoding for a given position $pos$ and dimension $i$ is defined by:\n\n$$PE_{(pos, 2i)} = \\sin\\left(\\frac{pos}{10000^{2i/d_{model}}}\\right)$$\n$$PE_{(pos, 2i+1)} = \\cos\\left(\\frac{pos}{10000^{2i/d_{model}}}\\right)$$\n\nConsider a Transformer model with a hidden state dimension $d_{model} = 128$. You are calculating the positional embedding for the 4th word in a sequence (index $pos = 3$, using 0-based indexing).\nCalculate the value of the 6th element (index $= 5$) of the positional embedding vector for this word. (use radians for angle)",
+   "s": "Consider the positional encoding for a given position $\\text{pos}$ and dimension $i$ is defined by:\n\n$$PE_{(\\text{pos}, 2i)} = \\sin\\left(\\frac{\\text{pos}}{10000^{2i/d_{\\text{model}}}}\\right)$$\n$$PE_{(\\text{pos}, 2i+1)} = \\cos\\left(\\frac{\\text{pos}}{10000^{2i/d_{\\text{model}}}}\\right)$$\n\nConsider a Transformer model with a hidden state dimension $d_{\\text{model}} = 128$. You are calculating the positional embedding for the 4th word in a sequence (index $\\text{pos} = 3$, using 0-based indexing).\nCalculate the value of the 6th element (index $= 5$) of the positional embedding vector for this word. (use radians for angle)",
    "a": {
     "lo": -0.65,
     "hi": -0.59
    },
-   "sol": "**Idea.** Sinusoidal positional encoding stamps every token position with a unique wave pattern across the $d_{model}$ dimensions. Even indices use sine and odd indices use cosine, sharing the same frequency index $i$ within each pair $(2i, 2i+1)$.\n\n**Steps.**\n1. Identify the given values: $d_{model} = 128$, $pos = 3$ (4th word, 0-based), and dimension index $5$ (6th element, 0-based).\n2. Because $5$ is **odd**, match it to $2i + 1 = 5$, which gives $i = 2$ and $2i = 4$.\n3. Select the cosine formula $PE_{(pos, 2i+1)} = \\cos\\left(\\frac{pos}{10000^{2i/d_{model}}}\\right)$.\n4. Compute the exponent and denominator:\n$$\\frac{2i}{d_{model}} = \\frac{4}{128} = 0.03125, \\qquad 10000^{0.03125} = 10^{0.125} \\approx 1.333521$$\n5. Compute the angle in radians and take cosine:\n$$\\text{angle} = \\frac{3}{1.333521} \\approx 2.249683\\text{ rad}, \\qquad \\cos(2.249683) \\approx -0.6279$$\n\n**Watch out.** Do not plug $5$ into the exponent $2i$; since $2i + 1 = 5$, the exponent uses $2i = 4$, not $5$ and not $2 \\times 5 = 10$. Also keep your calculator in radians.",
+   "sol": "**Idea.** Sinusoidal positional encoding stamps every token position with a unique wave pattern across the $d_{\\text{model}}$ dimensions. Even indices use sine and odd indices use cosine, sharing the same frequency index $i$ within each pair $(2i, 2i+1)$.\n\n**Steps.**\n1. Identify the given values: $d_{\\text{model}} = 128$, $\\text{pos} = 3$ (4th word, 0-based), and dimension index $5$ (6th element, 0-based).\n2. Because $5$ is **odd**, match it to $2i + 1 = 5$, which gives $i = 2$ and $2i = 4$.\n3. Select the cosine formula $PE_{(\\text{pos}, 2i+1)} = \\cos\\left(\\frac{\\text{pos}}{10000^{2i/d_{\\text{model}}}}\\right)$.\n4. Compute the exponent and denominator:\n$$\\frac{2i}{d_{\\text{model}}} = \\frac{4}{128} = 0.03125, \\qquad 10000^{0.03125} = 10^{0.125} \\approx 1.333521$$\n5. Compute the angle in radians and take cosine:\n$$\\text{angle} = \\frac{3}{1.333521} \\approx 2.249683\\text{ rad}, \\qquad \\cos(2.249683) \\approx -0.6279$$\n\n**Watch out.** Do not plug $5$ into the exponent $2i$; since $2i + 1 = 5$, the exponent uses $2i = 4$, not $5$ and not $2 \\times 5 = 10$. Also keep your calculator in radians.",
    "tags": [
     "positional encoding",
     "sinusoidal",
@@ -11025,7 +11025,7 @@
      "A"
     ]
    },
-   "sol": "**Idea.** The token embedding matrix is a lookup table that stores one learned vector of length $d_{model}$ for every token in the vocabulary.\n\n**Steps.**\n1. Read the configuration values: vocabulary size $|\\mathcal{V}| = 40{,}000$ and embedding dimension $d_{model} = 768$.\n2. State the parameter formula: $\\text{Params} = |\\mathcal{V}| \\times d_{model}$.\n3. Multiply: $40{,}000 \\times 768 = 4 \\times 768 \\times 10{,}000 = 3{,}072 \\times 10{,}000 = 30{,}720{,}000$.\n4. This matches option A.\n\n**Watch out.** Multiply vocabulary size by $d_{model}$, do not add them ($40{,}768$), and do not multiply by maximum sequence length ($512$). The token embedding table depends only on vocabulary size and embedding width.",
+   "sol": "**Idea.** The token embedding matrix is a lookup table that stores one learned vector of length $d_{\\text{model}}$ for every token in the vocabulary.\n\n**Steps.**\n1. Read the configuration values: vocabulary size $|\\mathcal{V}| = 40{,}000$ and embedding dimension $d_{\\text{model}} = 768$.\n2. State the parameter formula: $\\text{Params} = |\\mathcal{V}| \\times d_{\\text{model}}$.\n3. Multiply: $40{,}000 \\times 768 = 4 \\times 768 \\times 10{,}000 = 3{,}072 \\times 10{,}000 = 30{,}720{,}000$.\n4. This matches option A.\n\n**Watch out.** Multiply vocabulary size by $d_{\\text{model}}$, do not add them ($40{,}768$), and do not multiply by maximum sequence length ($512$). The token embedding table depends only on vocabulary size and embedding width.",
    "tags": [
     "gpt",
     "parameter counting",
@@ -11074,7 +11074,7 @@
      "B"
     ]
    },
-   "sol": "**Idea.** GPT uses **learned** absolute positional embeddings: a lookup table with one vector of width $d_{model}$ for every position from $0$ up to $T - 1$.\n\n**Steps.**\n1. Read the configuration values: maximum sequence length $T = 512$ and embedding dimension $d_{model} = 768$.\n2. State the formula: $\\text{Params} = T \\times d_{model}$.\n3. Multiply: $512 \\times 768 = 512 \\times (512 + 256) = 262{,}144 + 131{,}072 = 393{,}216$.\n4. This matches option B.\n\n**Watch out.** Do not confuse learned positional embeddings with the fixed sinusoidal formula (which has $0$ parameters), and do not multiply by the number of Transformer blocks ($12$). There is only one shared positional embedding table at the input.",
+   "sol": "**Idea.** GPT uses **learned** absolute positional embeddings: a lookup table with one vector of width $d_{\\text{model}}$ for every position from $0$ up to $T - 1$.\n\n**Steps.**\n1. Read the configuration values: maximum sequence length $T = 512$ and embedding dimension $d_{\\text{model}} = 768$.\n2. State the formula: $\\text{Params} = T \\times d_{\\text{model}}$.\n3. Multiply: $512 \\times 768 = 512 \\times (512 + 256) = 262{,}144 + 131{,}072 = 393{,}216$.\n4. This matches option B.\n\n**Watch out.** Do not confuse learned positional embeddings with the fixed sinusoidal formula (which has $0$ parameters), and do not multiply by the number of Transformer blocks ($12$). There is only one shared positional embedding table at the input.",
    "tags": [
     "gpt",
     "parameter counting",
@@ -11101,7 +11101,7 @@
    ],
    "w8": {
     "A": "$512{,}768$ concatenates the digits $512$ and $768$ instead of multiplying them.",
-    "B": "Correct. Learned positional embeddings store $T = 512$ vectors of length $d_{model} = 768$, giving $512 \\times 768 = 393{,}216$ parameters.",
+    "B": "Correct. Learned positional embeddings store $T = 512$ vectors of length $d_{\\text{model}} = 768$, giving $512 \\times 768 = 393{,}216$ parameters.",
     "C": "$3{,}932{,}160$ is off by a factor of $10$ ($393{,}216 \\times 10$).",
     "D": "$39{,}321$ is roughly $393{,}216 / 10$, missing the last digit."
    },
@@ -11123,7 +11123,7 @@
      "D"
     ]
    },
-   "sol": "**Idea.** In Multi-Head Attention, each head owns three projection matrices ($W_i^Q, W_i^K, W_i^V$) that map from the full model width $d_{model}$ down to the per-head width $d_k = d_{model} / h$.\n\n**Steps.**\n1. Compute per-head dimension: $d_k = d_{model} / h = 768 / 12 = 64$.\n2. Count parameters in one projection matrix (excluding bias, standard convention here): $d_{model} \\times d_k = 768 \\times 64 = 49{,}152$.\n3. Each head has 3 projection matrices ($Q$, $K$, and $V$).\n4. Total for one head: $3 \\times 49{,}152 = 147{,}456$.\n5. This matches option D.\n\n**Watch out.** Do not include $W^O$ (the output projection happens after all 12 heads are concatenated) and do not multiply by 12 heads when the question asks for **one** head.",
+   "sol": "**Idea.** In Multi-Head Attention, each head owns three projection matrices ($W_i^Q, W_i^K, W_i^V$) that map from the full model width $d_{\\text{model}}$ down to the per-head width $d_k = d_{\\text{model}} / h$.\n\n**Steps.**\n1. Compute per-head dimension: $d_k = d_{\\text{model}} / h = 768 / 12 = 64$.\n2. Count parameters in one projection matrix (excluding bias, standard convention here): $d_{\\text{model}} \\times d_k = 768 \\times 64 = 49{,}152$.\n3. Each head has 3 projection matrices ($Q$, $K$, and $V$).\n4. Total for one head: $3 \\times 49{,}152 = 147{,}456$.\n5. This matches option D.\n\n**Watch out.** Do not include $W^O$ (the output projection happens after all 12 heads are concatenated) and do not multiply by 12 heads when the question asks for **one** head.",
    "tags": [
     "gpt",
     "parameter counting",
@@ -11172,7 +11172,7 @@
      "C"
     ]
    },
-   "sol": "**Idea.** After all $h$ attention heads finish, their outputs are concatenated side by side back into width $h \\cdot d_k = d_{model}$. The output projection matrix $W^O$ mixes information across all heads while keeping width $d_{model}$.\n\n**Steps.**\n1. Per-head output width is $d_v = d_{model} / h = 768 / 12 = 64$.\n2. Concatenating $12$ heads gives width $12 \\times 64 = 768 = d_{model}$.\n3. Therefore $W^O$ maps $\\mathbb{R}^{768} \\to \\mathbb{R}^{768}$, so its shape is $768 \\times 768$.\n4. Excluding bias, the parameter count is $768 \\times 768 = 589{,}824$.\n5. This matches option C.\n\n**Watch out.** There is only one $W^O$ matrix per Transformer block (after concatenation), not one per head, and its size is $d_{model}^2$ rather than $d_{model} \\cdot d_k$.",
+   "sol": "**Idea.** After all $h$ attention heads finish, their outputs are concatenated side by side back into width $h \\cdot d_k = d_{\\text{model}}$. The output projection matrix $W^O$ mixes information across all heads while keeping width $d_{\\text{model}}$.\n\n**Steps.**\n1. Per-head output width is $d_v = d_{\\text{model}} / h = 768 / 12 = 64$.\n2. Concatenating $12$ heads gives width $12 \\times 64 = 768 = d_{\\text{model}}$.\n3. Therefore $W^O$ maps $\\mathbb{R}^{768} \\to \\mathbb{R}^{768}$, so its shape is $768 \\times 768$.\n4. Excluding bias, the parameter count is $768 \\times 768 = 589{,}824$.\n5. This matches option C.\n\n**Watch out.** There is only one $W^O$ matrix per Transformer block (after concatenation), not one per head, and its size is $d_{\\text{model}}^2$ rather than $d_{\\text{model}} \\cdot d_k$.",
    "tags": [
     "gpt",
     "parameter counting",
@@ -11198,9 +11198,9 @@
     ]
    ],
    "w8": {
-    "A": "$768$ is the bias vector size (or $d_{model}$), not the weight matrix $W^O$.",
+    "A": "$768$ is the bias vector size (or $d_{\\text{model}}$), not the weight matrix $W^O$.",
     "B": "$49{,}152 = 768 \\times 64$ is the size of a single head's $Q$, $K$, or $V$ matrix, not the combined output projection $W^O$.",
-    "C": "Correct. $W^O$ has shape $d_{model} \\times d_{model} = 768 \\times 768 = 589{,}824$ weight parameters.",
+    "C": "Correct. $W^O$ has shape $d_{\\text{model}} \\times d_{\\text{model}} = 768 \\times 768 = 589{,}824$ weight parameters.",
     "D": "$294{,}912$ is exactly half of $589{,}824$ ($768 \\times 384$)."
    },
    "x": 1
@@ -11221,7 +11221,7 @@
      "C"
     ]
    },
-   "sol": "**Idea.** A standard Transformer Feed-Forward Network (FFN) has two linear layers separated by GELU: the first expands each token vector from $d_{model}$ to $d_{ff}$, and the second projects it back from $d_{ff}$ to $d_{model}$.\n\n**Steps.**\n1. Read dimensions: $d_{model} = 768$ and $d_{ff} = 3{,}072$.\n2. First linear layer ($W_1, b_1$): shape $(768 \\times 3{,}072)$ plus bias $(3{,}072)$:\n$$768 \\times 3{,}072 + 3{,}072 = 2{,}359{,}296 + 3{,}072 = 2{,}362{,}368$$\n3. Second linear layer ($W_2, b_2$): shape $(3{,}072 \\times 768)$ plus bias $(768)$:\n$$3{,}072 \\times 768 + 768 = 2{,}359{,}296 + 768 = 2{,}360{,}064$$\n4. Add both layers together: $2{,}362{,}368 + 2{,}360{,}064 = 4{,}722{,}432$.\n5. (Check: GELU has $0$ trainable parameters.)\n\n**Watch out.** Do not stop at $4{,}718{,}592$ (weights only). The prompt explicitly asks to include **both bias vectors**, adding $3{,}072 + 768 = 3{,}840$ parameters.",
+   "sol": "**Idea.** A standard Transformer Feed-Forward Network (FFN) has two linear layers separated by GELU: the first expands each token vector from $d_{\\text{model}}$ to $d_{\\text{ff}}$, and the second projects it back from $d_{\\text{ff}}$ to $d_{\\text{model}}$.\n\n**Steps.**\n1. Read dimensions: $d_{\\text{model}} = 768$ and $d_{\\text{ff}} = 3{,}072$.\n2. First linear layer ($W_1, b_1$): shape $(768 \\times 3{,}072)$ plus bias $(3{,}072)$:\n$$768 \\times 3{,}072 + 3{,}072 = 2{,}359{,}296 + 3{,}072 = 2{,}362{,}368$$\n3. Second linear layer ($W_2, b_2$): shape $(3{,}072 \\times 768)$ plus bias $(768)$:\n$$3{,}072 \\times 768 + 768 = 2{,}359{,}296 + 768 = 2{,}360{,}064$$\n4. Add both layers together: $2{,}362{,}368 + 2{,}360{,}064 = 4{,}722{,}432$.\n5. (Check: GELU has $0$ trainable parameters.)\n\n**Watch out.** Do not stop at $4{,}718{,}592$ (weights only). The prompt explicitly asks to include **both bias vectors**, adding $3{,}072 + 768 = 3{,}840$ parameters.",
    "tags": [
     "gpt",
     "parameter counting",
@@ -11264,13 +11264,13 @@
    "top": "attention",
    "fam": "matrix-shapes",
    "w": 0.7937,
-   "s": "In the context of Multi-Head Attention, if the model dimension $d_{model} = 512$ and we employ $h = 8$ heads, what is the dimension of the concatenated output of the 8 heads *before* it is passed through the final linear output projection $W^O$?",
+   "s": "In the context of Multi-Head Attention, if the model dimension $d_{\\text{model}} = 512$ and we employ $h = 8$ heads, what is the dimension of the concatenated output of the 8 heads *before* it is passed through the final linear output projection $W^O$?",
    "a": {
     "L": [
      "C"
     ]
    },
-   "sol": "**Idea.** Multi-Head Attention splits the model's feature dimension equally across $h$ parallel attention heads, runs attention inside each smaller head, and then joins (concatenates) their outputs side by side back into the full model width.\n\n**Steps.**\n1. Let $T$ be the sequence length (number of tokens), $d_{model} = 512$ be the embedding width, and $h = 8$ be the number of heads.\n2. The width of each head is $d_v = d_{model} / h = 512 / 8 = 64$.\n3. Each head outputs a matrix of shape $T \\times 64$.\n4. Concatenating all 8 heads along the feature axis gives shape $T \\times (h \\cdot d_v) = T \\times (8 \\times 64) = T \\times 512$.\n5. This concatenated matrix is then multiplied by the projection matrix $W^O \\in \\mathbb{R}^{512 \\times 512}$, keeping the shape $T \\times 512$.\n\n**Watch out.** Do not multiply the full model width $512$ by the number of heads $8$ to get $4096$. Each head has width $512/8 = 64$, so concatenation restores $d_{model}$, rather than inflating it.",
+   "sol": "**Idea.** Multi-Head Attention splits the model's feature dimension equally across $h$ parallel attention heads, runs attention inside each smaller head, and then joins (concatenates) their outputs side by side back into the full model width.\n\n**Steps.**\n1. Let $T$ be the sequence length (number of tokens), $d_{\\text{model}} = 512$ be the embedding width, and $h = 8$ be the number of heads.\n2. The width of each head is $d_v = d_{\\text{model}} / h = 512 / 8 = 64$.\n3. Each head outputs a matrix of shape $T \\times 64$.\n4. Concatenating all 8 heads along the feature axis gives shape $T \\times (h \\cdot d_v) = T \\times (8 \\times 64) = T \\times 512$.\n5. This concatenated matrix is then multiplied by the projection matrix $W^O \\in \\mathbb{R}^{512 \\times 512}$, keeping the shape $T \\times 512$.\n\n**Watch out.** Do not multiply the full model width $512$ by the number of heads $8$ to get $4096$. Each head has width $512/8 = 64$, so concatenation restores $d_{\\text{model}}$, rather than inflating it.",
    "tags": [
     "multi-head attention",
     "transformer",
@@ -11297,7 +11297,7 @@
    ],
    "w8": {
     "A": "$T \\times 64$ is the output shape of one single attention head, not all 8 heads concatenated together.",
-    "B": "$T \\times 4096$ wrongly multiplies $d_{model} = 512$ by $h = 8$ instead of using per-head width $d_v = 64$.",
+    "B": "$T \\times 4096$ wrongly multiplies $d_{\\text{model}} = 512$ by $h = 8$ instead of using per-head width $d_v = 64$.",
     "C": "Correct. Concatenating 8 heads of shape $T \\times 64$ along the feature dimension yields $T \\times (8 \\times 64) = T \\times 512$.",
     "D": "$T \\times 8$ keeps only one scalar per head per token, ignoring the per-head vector dimension $d_v = 64$."
    },
@@ -11844,12 +11844,12 @@
    "top": "transformer",
    "fam": "parameter-count",
    "w": 0.7937,
-   "s": "Consider a small BERT-like model with the following configuration:\n- Embedding dimension ($d_{model}$) = 128\n- Vocabulary size ($|\\mathcal{V}|$) = 5000\n- Maximum sequence length ($T$) = 64\n- Number of segment types = 2\n\nCalculate the **total number of parameters** in the **Embedding Layer** (sum of Token embeddings, Position embeddings, and Segment embeddings).\nEnter the exact integer value.",
+   "s": "Consider a small BERT-like model with the following configuration:\n- Embedding dimension ($d_{\\text{model}}$) = 128\n- Vocabulary size ($|\\mathcal{V}|$) = 5000\n- Maximum sequence length ($T$) = 64\n- Number of segment types = 2\n\nCalculate the **total number of parameters** in the **Embedding Layer** (sum of Token embeddings, Position embeddings, and Segment embeddings).\nEnter the exact integer value.",
    "a": {
     "lo": 648448.0,
     "hi": 648448.0
    },
-   "sol": "**Idea.** BERT's input embedding layer stores three separate lookup tables, each mapping an integer index to a learned vector of size $d_{model}$. A table with $N$ rows and width $d_{model}$ holds $N \\times d_{model}$ parameters.\n\n**Steps.**\n1. Use $\\text{Total} = (|\\mathcal{V}| + T + N_{\\text{seg}}) \\times d_{model}$ because all three embedding vectors have the same width $d_{model} = 128$ and are summed element-wise.\n2. Token embeddings: $5000 \\times 128 = 640{,}000$.\n3. Position embeddings: $64 \\times 128 = 8{,}192$.\n4. Segment embeddings: $2 \\times 128 = 256$.\n5. Add all three counts: $640{,}000 + 8{,}192 + 256 = 648{,}448$.\n\n**Watch out.** Do not forget the segment embeddings ($256$) or assume position embeddings are fixed sinusoidal waves with zero parameters. BERT uses **learned** position embeddings. Also note that any post-embedding LayerNorm parameters ($2 \\times 128 = 256$) are excluded here because the prompt specifies the sum of the three embedding tables.",
+   "sol": "**Idea.** BERT's input embedding layer stores three separate lookup tables, each mapping an integer index to a learned vector of size $d_{\\text{model}}$. A table with $N$ rows and width $d_{\\text{model}}$ holds $N \\times d_{\\text{model}}$ parameters.\n\n**Steps.**\n1. Use $\\text{Total} = (|\\mathcal{V}| + T + N_{\\text{seg}}) \\times d_{\\text{model}}$ because all three embedding vectors have the same width $d_{\\text{model}} = 128$ and are summed element-wise.\n2. Token embeddings: $5000 \\times 128 = 640{,}000$.\n3. Position embeddings: $64 \\times 128 = 8{,}192$.\n4. Segment embeddings: $2 \\times 128 = 256$.\n5. Add all three counts: $640{,}000 + 8{,}192 + 256 = 648{,}448$.\n\n**Watch out.** Do not forget the segment embeddings ($256$) or assume position embeddings are fixed sinusoidal waves with zero parameters. BERT uses **learned** position embeddings. Also note that any post-embedding LayerNorm parameters ($2 \\times 128 = 256$) are excluded here because the prompt specifies the sum of the three embedding tables.",
    "tags": [
     "bert",
     "parameter counting",
@@ -12089,7 +12089,7 @@
      "D"
     ]
    },
-   "sol": "**Idea.** Scaled dot-product attention computes $\\text{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_k}}\\right)V$. Dividing by $\\sqrt{d_k}$ prevents dot products from growing too large as the key dimension increases, keeping softmax gradients healthy during backpropagation.\n\n**Steps.**\n1. Suppose entries of query vector $q$ and key vector $k$ (each of length $d_k$) have mean $0$ and variance $1$. Their dot product $q \\cdot k = \\sum_{i=1}^{d_k} q_i k_i$ has mean $0$ and variance $d_k$.\n2. If $d_k$ is large (for example, $d_k = 64$), typical raw scores spread wide with standard deviation $\\sqrt{64} = 8$. Large positive or negative inputs push softmax toward $1$ or $0$ (saturation).\n3. Where softmax saturates, its slope (gradient) becomes nearly zero, stalling weight updates and risking numerical overflow in $e^x$.\n4. Dividing by $\\sqrt{d_k}$ rescales the variance back to $\\frac{d_k}{(\\sqrt{d_k})^2} = 1$, avoiding vanishing gradients and numerical issues. Select Option D.\n\n**Watch out.** Do not confuse scaling by $\\sqrt{d_k}$ with normalization by softmax. Softmax alone makes attention weights sum to 1; dividing by $\\sqrt{d_k}$ only controls the spread of inputs entering softmax.",
+   "sol": "**Idea.** Scaled dot-product attention computes $\\operatorname{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_k}}\\right)V$. Dividing by $\\sqrt{d_k}$ prevents dot products from growing too large as the key dimension increases, keeping softmax gradients healthy during backpropagation.\n\n**Steps.**\n1. Suppose entries of query vector $q$ and key vector $k$ (each of length $d_k$) have mean $0$ and variance $1$. Their dot product $q \\cdot k = \\sum_{i=1}^{d_k} q_i k_i$ has mean $0$ and variance $d_k$.\n2. If $d_k$ is large (for example, $d_k = 64$), typical raw scores spread wide with standard deviation $\\sqrt{64} = 8$. Large positive or negative inputs push softmax toward $1$ or $0$ (saturation).\n3. Where softmax saturates, its slope (gradient) becomes nearly zero, stalling weight updates and risking numerical overflow in $e^x$.\n4. Dividing by $\\sqrt{d_k}$ rescales the variance back to $\\frac{d_k}{(\\sqrt{d_k})^2} = 1$, avoiding vanishing gradients and numerical issues. Select Option D.\n\n**Watch out.** Do not confuse scaling by $\\sqrt{d_k}$ with normalization by softmax. Softmax alone makes attention weights sum to 1; dividing by $\\sqrt{d_k}$ only controls the spread of inputs entering softmax.",
    "tags": [
     "scaled dot-product attention",
     "softmax",
@@ -12483,7 +12483,7 @@
      "D"
     ]
    },
-   "sol": "**Idea.** Beam search and top-$k$ sampling both filter down to the top $k$ highest-probability tokens, but they act differently next. Beam search deterministically keeps **all $k$** candidates as active hypotheses, whereas top-$k$ sampling randomly picks **one** token from those $k$ candidates.\n\n**Steps.**\n1. Sort the vocabulary by probability: A ($0.40$), B ($0.30$), C ($0.20$), D ($0.05$), E ($0.05$). The top-2 tokens are **A and B**.\n2. Trace **beam search with beam size 2**: it deterministically retains **both** A and B as the two active beams for step 2.\n3. Trace **Top-2 sampling**: it restricts the pool to $\\{A, B\\}$, renormalizes their probabilities to $\\frac{0.40}{0.70} \\approx 0.571$ (A) and $\\frac{0.30}{0.70} \\approx 0.429$ (B), and randomly samples **one** token (either A or B).\\n4. Evaluate each option: A reverses the two methods (false); B matches the exact outcome for this table (true); C is completely wrong (false); D accurately states the general rule (true). Select B and D.\n\n**Watch out.** Do not stop reading after finding one correct option in an MSQ. Here B gives the concrete result (`A` and `B` vs either `A` or `B`), and D states the exact same distinction in general terms.",
+   "sol": "**Idea.** Beam search and top-$k$ sampling both filter down to the top $k$ highest-probability tokens, but they act differently next. Beam search deterministically keeps **all $k$** candidates as active hypotheses, whereas top-$k$ sampling randomly picks **one** token from those $k$ candidates.\n\n**Steps.**\n1. Sort the vocabulary by probability: A ($0.40$), B ($0.30$), C ($0.20$), D ($0.05$), E ($0.05$). The top-2 tokens are **A and B**.\n2. Trace **beam search with beam size 2**: it deterministically retains **both** A and B as the two active beams for step 2.\n3. Trace **Top-2 sampling**: it restricts the pool to $\\{A, B\\}$, renormalizes their probabilities to $\\frac{0.40}{0.70} \\approx 0.571$ (A) and $\\frac{0.30}{0.70} \\approx 0.429$ (B), and randomly samples **one** token (either A or B).\n4. Evaluate each option: A reverses the two methods (false); B matches the exact outcome for this table (true); C is completely wrong (false); D accurately states the general rule (true). Select B and D.\n\n**Watch out.** Do not stop reading after finding one correct option in an MSQ. Here B gives the concrete result (`A` and `B` vs either `A` or `B`), and D states the exact same distinction in general terms.",
    "tags": [
     "beam search",
     "top-k sampling",
@@ -12672,7 +12672,7 @@
     "lo": 0.0,
     "hi": 0.0
    },
-   "sol": "**Idea.** WordPiece is a subword tokenizer that scores adjacent token pairs by how strongly they appear together relative to their individual frequencies. A pair that never appears side by side gets a score of zero.\n\n**Steps.**\n1. State the WordPiece pair score formula: $\\text{score}(a, b) = \\frac{\\text{freq}(a, b)}{\\text{freq}(a) \\times \\text{freq}(b)}$, where $\\text{freq}(a)$ counts occurrences of token $a$ weighted by word frequency.\n2. Count individual occurrences of `'p'` and `'a'`: `'p'` appears in all five words, so $\\text{freq}(\\text{`p'}) = 3 + 2 + 1 + 5 + 4 = 15$. Token `'a'` appears in `play`, `played`, and `pray`, so $\\text{freq}(\\text{`a'}) = 3 + 2 + 1 = 6$.\n3. Scan every word for adjacent `('p', 'a')`: `play` has `p,l,a,y`, `played` has `p,l,a,y,e,d`, `pray` has `p,r,a,y`, `prey` has `p,r,e,y`, and `reply` has `r,e,p,l,y`. None contain `'p'` followed immediately by `'a'`, so $\\text{freq}(\\text{`p'}, \\text{`a'}) = 0$.\n4. Substitute into the formula: $\\text{score}(\\text{`p'}, \\text{`a'}) = \\frac{0}{15 \\times 6} = 0$.\n\n**Watch out.** Do not count co-occurrence in the same word (`play`, `played`, `pray`). WordPiece only scores strictly adjacent pairs, so `'p'` separated from `'a'` by `'l'` or `'r'` contributes zero.",
+   "sol": "**Idea.** WordPiece is a subword tokenizer that scores adjacent token pairs by how strongly they appear together relative to their individual frequencies. A pair that never appears side by side gets a score of zero.\n\n**Steps.**\n1. State the WordPiece pair score formula: $\\text{score}(a, b) = \\frac{\\text{freq}(a, b)}{\\text{freq}(a) \\times \\text{freq}(b)}$, where $\\text{freq}(a)$ counts occurrences of token $a$ weighted by word frequency.\n2. Count individual occurrences of `'p'` and `'a'`: `'p'` appears in all five words, so $\\text{freq}(\\text{'p'}) = 3 + 2 + 1 + 5 + 4 = 15$. Token `'a'` appears in `play`, `played`, and `pray`, so $\\text{freq}(\\text{'a'}) = 3 + 2 + 1 = 6$.\n3. Scan every word for adjacent `('p', 'a')`: `play` has `p,l,a,y`, `played` has `p,l,a,y,e,d`, `pray` has `p,r,a,y`, `prey` has `p,r,e,y`, and `reply` has `r,e,p,l,y`. None contain `'p'` followed immediately by `'a'`, so $\\text{freq}(\\text{'p'}, \\text{'a'}) = 0$.\n4. Substitute into the formula: $\\text{score}(\\text{'p'}, \\text{'a'}) = \\frac{0}{15 \\times 6} = 0$.\n\n**Watch out.** Do not count co-occurrence in the same word (`play`, `played`, `pray`). WordPiece only scores strictly adjacent pairs, so `'p'` separated from `'a'` by `'l'` or `'r'` contributes zero.",
    "tags": [
     "wordpiece",
     "tokenization",
@@ -12696,7 +12696,7 @@
     "lo": 0.06,
     "hi": 0.07
    },
-   "sol": "**Idea.** WordPiece scores an adjacent token pair by dividing the pair's corpus frequency by the product of the two individual token frequencies. Dividing prevents very common letters from dominating merges by sheer count.\n\n**Steps.**\n1. State the standard WordPiece scoring formula: $\\text{score}(a, b) = \\frac{\\text{freq}(a, b)}{\\text{freq}(a) \\times \\text{freq}(b)}$.\n2. Count weighted occurrences of `'p'`: it appears once in all five words, giving $\\text{freq}(\\text{`p'}) = 3 + 2 + 1 + 5 + 4 = 15$.\n3. Count weighted occurrences of `'l'`: it appears in `play` (3), `played` (2), and `reply` (4), giving $\\text{freq}(\\text{`l'}) = 3 + 2 + 4 = 9$.\n4. Count adjacent pair `('p', 'l')`: it appears in `play` (3), `played` (2), and `reply` (4), giving $\\text{freq}(\\text{`p'}, \\text{`l'}) = 3 + 2 + 4 = 9$.\n5. Compute the score: $\\text{score}(\\text{`p'}, \\text{`l'}) = \\frac{9}{15 \\times 9} = \\frac{1}{15} \\approx 0.0667$ (rounded to four decimals; $0.067$ to three decimals).\n\n**Watch out.** Do not forget `reply` when counting `'p'`, `'l'`, and `('p', 'l')`. The pair appears inside `reply`, not only at the start of `play` and `played`.",
+   "sol": "**Idea.** WordPiece scores an adjacent token pair by dividing the pair's corpus frequency by the product of the two individual token frequencies. Dividing prevents very common letters from dominating merges by sheer count.\n\n**Steps.**\n1. State the standard WordPiece scoring formula: $\\text{score}(a, b) = \\frac{\\text{freq}(a, b)}{\\text{freq}(a) \\times \\text{freq}(b)}$.\n2. Count weighted occurrences of `'p'`: it appears once in all five words, giving $\\text{freq}(\\text{'p'}) = 3 + 2 + 1 + 5 + 4 = 15$.\n3. Count weighted occurrences of `'l'`: it appears in `play` (3), `played` (2), and `reply` (4), giving $\\text{freq}(\\text{'l'}) = 3 + 2 + 4 = 9$.\n4. Count adjacent pair `('p', 'l')`: it appears in `play` (3), `played` (2), and `reply` (4), giving $\\text{freq}(\\text{'p'}, \\text{'l'}) = 3 + 2 + 4 = 9$.\n5. Compute the score: $\\text{score}(\\text{'p'}, \\text{'l'}) = \\frac{9}{15 \\times 9} = \\frac{1}{15} \\approx 0.0667$ (rounded to four decimals; $0.067$ to three decimals).\n\n**Watch out.** Do not forget `reply` when counting `'p'`, `'l'`, and `('p', 'l')`. The pair appears inside `reply`, not only at the start of `play` and `played`.",
    "tags": [
     "wordpiece",
     "tokenization",
@@ -12721,7 +12721,7 @@
      "B"
     ]
    },
-   "sol": "**Idea.** In each step, WordPiece merges the adjacent pair with the highest score $\\text{freq}(a, b) / (\\text{freq}(a) \\times \\text{freq}(b))$, not the highest raw count. That favors pairs whose letters appear together much more often than by chance.\n\n**Steps.**\n1. List individual frequencies from Table 1: `'p' = 15`, `'l' = 9`, `'a' = 6`, `'y' = 15`, `'r' = 10`, `'e' = 11`, `'d' = 2`, `` `<w>` `` `= 15`.\n2. State the formula $\\text{score}(a, b) = \\frac{\\text{freq}(a, b)}{\\text{freq}(a) \\times \\text{freq}(b)}$ and evaluate the four candidate pairs:\n   - `'pl'`: $\\frac{9}{15 \\times 9} = \\frac{1}{15} \\approx 0.0667$\n   - `'la'`: $\\text{freq}(\\text{`l'}, \\text{`a'}) = 3 + 2 = 5$, so $\\frac{5}{9 \\times 6} = \\frac{5}{54} \\approx 0.0926$\n   - `'ly'`: $\\text{freq}(\\text{`l'}, \\text{`y'}) = 4$, so $\\frac{4}{9 \\times 15} = \\frac{4}{135} \\approx 0.0296$\n   - `'re'`: $\\text{freq}(\\text{`r'}, \\text{`e'}) = 5 + 4 = 9$, so $\\frac{9}{10 \\times 11} = \\frac{9}{110} \\approx 0.0818$\n3. Check the remaining corpus pairs too: `'ed'` gives $\\frac{2}{11 \\times 2} \\approx 0.0909$, and all others are at most $0.0667$. Thus `'la'` has the highest score overall.\n\n**Watch out.** Do not pick the most frequent pair (`'y'`, `` `<w>` `` with count 13, or `'pl'` and `'re'` with count 9). Raw frequency is the BPE rule, whereas WordPiece divides by both individual token counts.",
+   "sol": "**Idea.** In each step, WordPiece merges the adjacent pair with the highest score $\\text{freq}(a, b) / (\\text{freq}(a) \\times \\text{freq}(b))$, not the highest raw count. That favors pairs whose letters appear together much more often than by chance.\n\n**Steps.**\n1. List individual frequencies from Table 1: `'p' = 15`, `'l' = 9`, `'a' = 6`, `'y' = 15`, `'r' = 10`, `'e' = 11`, `'d' = 2`, `` `<w>` `` `= 15`.\n2. State the formula $\\text{score}(a, b) = \\frac{\\text{freq}(a, b)}{\\text{freq}(a) \\times \\text{freq}(b)}$ and evaluate the four candidate pairs:\n   - `'pl'`: $\\frac{9}{15 \\times 9} = \\frac{1}{15} \\approx 0.0667$\n   - `'la'`: $\\text{freq}(\\text{'l'}, \\text{'a'}) = 3 + 2 = 5$, so $\\frac{5}{9 \\times 6} = \\frac{5}{54} \\approx 0.0926$\n   - `'ly'`: $\\text{freq}(\\text{'l'}, \\text{'y'}) = 4$, so $\\frac{4}{9 \\times 15} = \\frac{4}{135} \\approx 0.0296$\n   - `'re'`: $\\text{freq}(\\text{'r'}, \\text{'e'}) = 5 + 4 = 9$, so $\\frac{9}{10 \\times 11} = \\frac{9}{110} \\approx 0.0818$\n3. Check the remaining corpus pairs too: `'ed'` gives $\\frac{2}{11 \\times 2} \\approx 0.0909$, and all others are at most $0.0667$. Thus `'la'` has the highest score overall.\n\n**Watch out.** Do not pick the most frequent pair (`'y'`, `` `<w>` `` with count 13, or `'pl'` and `'re'` with count 9). Raw frequency is the BPE rule, whereas WordPiece divides by both individual token counts.",
    "tags": [
     "wordpiece",
     "tokenization",
@@ -12839,7 +12839,7 @@
      "F"
     ]
    },
-   "sol": "**Idea.** Deterministic decoding always picks tokens by a fixed score rule, so running the same prompt twice gives the exact same output. Sampling methods (top-$k$ and top-$p$) draw randomly from a candidate pool, so repeated runs can differ.\n\n**Steps.**\n1. Separate sampling methods from search methods. Top-$k$ keeps the $k$ most likely tokens and samples randomly from them. Top-$p$ (nucleus sampling) keeps the smallest set of top tokens whose probabilities sum to at least $p$ and samples randomly from that set.\n2. Check options A and B: both use top-$k$ sampling with $k = 3$. Changing temperature reshapes the probabilities, but neither sets temperature to 0, so both stay random.\n3. Check options C and D: both use top-$p$ sampling with $p = 0.2$. Whenever no single token reaches probability 0.2, multiple tokens enter the nucleus and the choice is random.\n4. Check options E and F: beam search deterministically tracks the top $b$ highest-scoring partial sequences at every step (with $b = 1$ equal to greedy decoding). Neither uses randomness, so both give identical output every time.\n\n**Watch out.** Do not assume a low threshold like $p = 0.2$ makes top-$p$ deterministic. Even with $p = 0.2$, uncertainty across many words leaves multiple tokens in the nucleus, and temperature = 1 does not turn off sampling.",
+   "sol": "**Idea.** Deterministic decoding always picks tokens by a fixed score rule, so running the same prompt twice gives the exact same output. Sampling methods (top-$k$ and top-$p$) draw randomly from a candidate pool, so repeated runs can differ.\n\n**Steps.**\n1. Separate sampling methods from search methods. Top-$k$ keeps the $k$ most likely tokens and samples randomly from them. Top-$p$ (nucleus sampling) keeps the smallest set of top tokens whose probabilities sum to at least $p$ and samples randomly from that set.\n2. Check options A and B: both use top-$k$ sampling with $k = 3$. Changing temperature reshapes the probabilities, but neither sets temperature to 0, so both stay random.\n3. Check options C and D: both use top-$p$ sampling with $p = 0.2$. Whenever no single token reaches probability 0.2, multiple tokens enter the nucleus and the choice is random.\n4. Check options E and F: beam search deterministically tracks the top $b$ highest-scoring partial sequences at every step (with $b = 1$ equal to greedy decoding). Neither uses randomness, so both give identical output every time.\n\n**Watch out.** Do not assume a low threshold like $p = 0.2$ makes top-$p$ deterministic. Even with $p = 0.2$, uncertainty across many words leaves multiple tokens in the nucleus, and temperature $= 1$ does not turn off sampling.",
    "tags": [
     "decoding",
     "beam search",
@@ -12849,19 +12849,19 @@
    "o": [
     [
      "A",
-     "Top-k with k = 3, temperature > 1"
+     "Top-$k$ with $k = 3$, temperature $> 1$"
     ],
     [
      "B",
-     "Top-k with k = 3, temperature = 1"
+     "Top-$k$ with $k = 3$, temperature $= 1$"
     ],
     [
      "C",
-     "Top-p with p = 0.2, Temperature > 1"
+     "Top-$p$ with $p = 0.2$, Temperature $> 1$"
     ],
     [
      "D",
-     "Top-p with p = 0.2, Temperature = 1"
+     "Top-$p$ with $p = 0.2$, Temperature $= 1$"
     ],
     [
      "E",
@@ -12873,10 +12873,10 @@
     ]
    ],
    "w8": {
-    "A": "Incorrect. Top-k sampling with $k=3$ and temperature $> 1$ randomly draws from three candidate tokens, with probabilities flattened by the high temperature.",
-    "B": "Incorrect. Even at temperature $= 1$, top-k still samples randomly among the top 3 tokens rather than picking the top one.",
-    "C": "Incorrect. Top-p sampling with temperature $> 1$ flattens the distribution and randomly samples from the nucleus set.",
-    "D": "Incorrect. Top-p sampling with $p = 0.2$ and temperature $= 1$ is still stochastic whenever the highest token probability is below $0.2$.",
+    "A": "Incorrect. Top-$k$ sampling with $k=3$ and temperature $> 1$ randomly draws from three candidate tokens, with probabilities flattened by the high temperature.",
+    "B": "Incorrect. Even at temperature $= 1$, top-$k$ still samples randomly among the top 3 tokens rather than picking the top one.",
+    "C": "Incorrect. Top-$p$ sampling with temperature $> 1$ flattens the distribution and randomly samples from the nucleus set.",
+    "D": "Incorrect. Top-$p$ sampling with $p = 0.2$ and temperature $= 1$ is still stochastic whenever the highest token probability is below $0.2$.",
     "E": "Correct. Beam search with beam size 5 is a deterministic search algorithm that always keeps the 5 highest log-probability sequences.",
     "F": "Correct. Beam search with beam size 1 is greedy decoding, which always picks the single highest-probability token at each step."
    },
@@ -13379,7 +13379,7 @@
      "A"
     ]
    },
-   "sol": "**Idea.** Cross-attention connects the encoder and decoder so every token being generated can read the full encoded source sentence. Think of a search: the decoder asks a question (Query), while the encoder stores the searchable index (Keys) and content (Values).\n\n**Steps.**\n1. Identify what is being generated: the decoder's masked self-attention sub-layer produces hidden states representing the target prefix generated so far. Those states form the **Queries ($Q$)**.\n2. Identify what is being read: the encoder produces final hidden states representing every token of the input sequence. Those states are projected into **Keys ($K$)** and **Values ($V$)**.\n3. Check the output shape: $\\text{softmax}(QK^\\top / \\sqrt{d_k}) V$ has one output vector per query position, matching the target sequence length needed by the next decoder layer.\n4. Select Option A.\n\n**Watch out.** Do not swap $Q$ with $K, V$. The number of output vectors always equals the number of rows in $Q$, so if $Q$ came from the encoder, the output would have the encoder's length instead of the decoder's length.",
+   "sol": "**Idea.** Cross-attention connects the encoder and decoder so every token being generated can read the full encoded source sentence. Think of a search: the decoder asks a question (Query), while the encoder stores the searchable index (Keys) and content (Values).\n\n**Steps.**\n1. Identify what is being generated: the decoder's masked self-attention sub-layer produces hidden states representing the target prefix generated so far. Those states form the **Queries ($Q$)**.\n2. Identify what is being read: the encoder produces final hidden states representing every token of the input sequence. Those states are projected into **Keys ($K$)** and **Values ($V$)**.\n3. Check the output shape: $\\operatorname{softmax}(QK^\\top / \\sqrt{d_k}) V$ has one output vector per query position, matching the target sequence length needed by the next decoder layer.\n4. Select Option A.\n\n**Watch out.** Do not swap $Q$ with $K, V$. The number of output vectors always equals the number of rows in $Q$, so if $Q$ came from the encoder, the output would have the encoder's length instead of the decoder's length.",
    "tags": [
     "cross-attention",
     "encoder-decoder",
@@ -13461,13 +13461,13 @@
    "top": "decoding",
    "fam": "top-k-by-hand",
    "w": 0.5,
-   "s": "In Top-K sampling for language generation, increasing the value of K typically has which of the following effects?",
+   "s": "In Top-$K$ sampling for language generation, increasing the value of $K$ typically has which of the following effects?",
    "a": {
     "L": [
      "C"
     ]
    },
-   "sol": "**Idea.** Top-K sampling restricts the next-token choice to the $K$ most probable tokens, renormalizes their probabilities to sum to $1$, and randomly samples one token from that pool. The parameter $K$ controls the trade-off between variety and safety.\n\n**Steps.**\n1. At $K = 1$, the pool holds only the single highest-probability token (greedy decoding), which is deterministic and often repetitive.\n2. As $K$ increases, more lower-probability candidate tokens enter the sampling pool.\n3. A larger pool gives more possible word choices, so generated text becomes more diverse.\n4. If $K$ is too large, unlikely or off-topic tokens enter the pool and can be sampled, reducing coherence.\n\n**Watch out.** Increasing $K$ never guarantees grammatical correctness and does not stop high-probability tokens from remaining the most likely choices in the renormalized pool.",
+   "sol": "**Idea.** Top-$K$ sampling restricts the next-token choice to the $K$ most probable tokens, renormalizes their probabilities to sum to $1$, and randomly samples one token from that pool. The parameter $K$ controls the trade-off between variety and safety.\n\n**Steps.**\n1. At $K = 1$, the pool holds only the single highest-probability token (greedy decoding), which is deterministic and often repetitive.\n2. As $K$ increases, more lower-probability candidate tokens enter the sampling pool.\n3. A larger pool gives more possible word choices, so generated text becomes more diverse.\n4. If $K$ is too large, unlikely or off-topic tokens enter the pool and can be sampled, reducing coherence.\n\n**Watch out.** Increasing $K$ never guarantees grammatical correctness and does not stop high-probability tokens from remaining the most likely choices in the renormalized pool.",
    "tags": [
     "decoding",
     "top-k",
@@ -13486,7 +13486,7 @@
     ],
     [
      "C",
-     "It increases the diversity of the generated text but may reduce coherence if K is too large."
+     "It increases the diversity of the generated text but may reduce coherence if $K$ is too large."
     ],
     [
      "D",
@@ -13497,7 +13497,7 @@
     "A": "Wrong. Making the output more deterministic and repetitive happens when *decreasing* $K$ (especially to $K=1$), not increasing it.",
     "B": "Wrong. High-probability tokens stay at the top of the list; adding low-probability tail tokens only slightly shifts their normalized share.",
     "C": "Right. A larger $K$ widens the candidate pool, boosting diversity while risking incoherent choices from low-probability tokens.",
-    "D": "Wrong. Top-K is a stochastic truncation method and provides no guarantee of grammatical correctness."
+    "D": "Wrong. Top-$K$ is a stochastic truncation method and provides no guarantee of grammatical correctness."
    },
    "x": 1
   },
@@ -13611,13 +13611,13 @@
    "top": "decoding",
    "fam": "top-p-by-hand",
    "w": 0.5,
-   "s": "How does Top-p (nucleus) sampling differ from Top-K sampling in language generation?",
+   "s": "How does Top-$p$ (nucleus) sampling differ from Top-$K$ sampling in language generation?",
    "a": {
     "L": [
      "B"
     ]
    },
-   "sol": "**Idea.** Top-K sampling keeps a fixed count $K$ of tokens regardless of how sharp or flat the probability distribution is. Top-p (nucleus) sampling adapts the pool size at every step by keeping the smallest set of highest-probability tokens whose probabilities add up to at least $p$.\n\n**Steps.**\n1. Sort all vocabulary tokens in descending order of probability.\n2. Walk down the list adding probabilities until the cumulative sum first reaches or exceeds $p$ (for example, $p = 0.9$).\n3. Keep only that nucleus set, renormalize those probabilities to sum to $1$, and sample according to their relative weights.\n4. When one token has probability $0.95$, the set has just $1$ token; when probabilities are flat, the set grows automatically.\n\n**Watch out.** Even in an MSQ question, only one option can be true. Evaluate each statement independently: Option A describes Top-K, Option C falsely claims uniform weights, and Option D describes the opposite of truncation.",
+   "sol": "**Idea.** Top-$K$ sampling keeps a fixed count $K$ of tokens regardless of how sharp or flat the probability distribution is. Top-$p$ (nucleus) sampling adapts the pool size at every step by keeping the smallest set of highest-probability tokens whose probabilities add up to at least $p$.\n\n**Steps.**\n1. Sort all vocabulary tokens in descending order of probability.\n2. Walk down the list adding probabilities until the cumulative sum first reaches or exceeds $p$ (for example, $p = 0.9$).\n3. Keep only that nucleus set, renormalize those probabilities to sum to $1$, and sample according to their relative weights.\n4. When one token has probability $0.95$, the set has just $1$ token; when probabilities are flat, the set grows automatically.\n\n**Watch out.** Even in an MSQ question, only one option can be true. Evaluate each statement independently: Option A describes Top-$K$, Option C falsely claims uniform weights, and Option D describes the opposite of truncation.",
    "tags": [
     "decoding",
     "top-p",
@@ -13632,11 +13632,11 @@
     ],
     [
      "B",
-     "It samples from the smallest set of tokens whose cumulative probability exceeds p."
+     "It samples from the smallest set of tokens whose cumulative probability exceeds $p$."
     ],
     [
      "C",
-     "It always selects the top-p tokens with equal probability."
+     "It always selects the top-$p$ tokens with equal probability."
     ],
     [
      "D",
@@ -13644,10 +13644,10 @@
     ]
    ],
    "w8": {
-    "A": "Wrong. Sampling from a fixed count of tokens at every step is the definition of Top-K sampling, not Top-p.",
-    "B": "Right. Nucleus (Top-p) sampling dynamically picks the smallest high-probability token set whose cumulative probability crosses threshold $p$.",
-    "C": "Wrong. Top-p keeps each token's original probability (renormalized to sum to 1), not equal/uniform probabilities.",
-    "D": "Wrong. Top-p discards the low-probability tail instead of including all low-probability tokens."
+    "A": "Wrong. Sampling from a fixed count of tokens at every step is the definition of Top-$K$ sampling, not Top-$p$.",
+    "B": "Right. Nucleus (Top-$p$) sampling dynamically picks the smallest high-probability token set whose cumulative probability crosses threshold $p$.",
+    "C": "Wrong. Top-$p$ keeps each token's original probability (renormalized to sum to 1), not equal/uniform probabilities.",
+    "D": "Wrong. Top-$p$ discards the low-probability tail instead of including all low-probability tokens."
    },
    "x": 1
   },
@@ -13660,12 +13660,12 @@
    "top": "positions",
    "fam": "sinusoidal-facts",
    "w": 0.5,
-   "s": "Consider the embedding vector for a word, $x = [0.5, -0.4, 0.3, -0.2]^T$. Suppose the word is at position 3 in the given sentence. Add the corresponding position embedding $p$ to the word embedding to get $h$, i.e. the sum of the elements in $h = x + p$. Use the fixed sinusoidal position embedding vector calculated using the formula given below\n\n$$PE(pos, 2i) = \\sin\\left(\\frac{pos}{10000^{2i/d_{\\text{model}}}}\\right)$$\n$$PE(pos, 2i+1) = \\cos\\left(\\frac{pos}{10000^{2i/d_{\\text{model}}}}\\right)$$\n\nWhat is the value of $h[0] - h[1]$ i.e. substract second element from the first element of $h$ vector ? (Answer correct up to 2 values after the decimal)",
+   "s": "Consider the embedding vector for a word, $x = [0.5, -0.4, 0.3, -0.2]^T$. Suppose the word is at position 3 in the given sentence. Add the corresponding position embedding $p$ to the word embedding to get $h$, i.e. the sum of the elements in $h = x + p$. Use the fixed sinusoidal position embedding vector calculated using the formula given below\n\n$$PE(\\text{pos}, 2i) = \\sin\\left(\\frac{\\text{pos}}{10000^{2i/d_{\\text{model}}}}\\right)$$\n$$PE(\\text{pos}, 2i+1) = \\cos\\left(\\frac{\\text{pos}}{10000^{2i/d_{\\text{model}}}}\\right)$$\n\nWhat is the value of $h[0] - h[1]$ i.e. substract second element from the first element of $h$ vector ? (Answer correct up to 2 values after the decimal)",
    "a": {
     "lo": 1.98,
     "hi": 2.08
    },
-   "sol": "**Idea.** Sinusoidal positional encoding gives each token position a unique vector of sines (even indices) and cosines (odd indices) in radians, which is added element-wise to the word embedding vector $x$.\n\n**Steps.**\n1. We only need indices $0$ and $1$, both of which use pair index $i = 0$ with $pos = 3$ and $d_{\\text{model}} = 4$.\n2. Compute the denominator for $i = 0$: $10000^{2(0)/4} = 10000^0 = 1$.\n3. Compute the first two positional encoding entries (in radians):\n   - $PE(3, 0) = \\sin(3 / 1) = \\sin(3) \\approx 0.1411$.\n   - $PE(3, 1) = \\cos(3 / 1) = \\cos(3) \\approx -0.9900$.\n4. Add them to the first two entries of $x = [0.5, -0.4, 0.3, -0.2]^T$:\n   - $h[0] = 0.5 + 0.1411 = 0.6411$.\n   - $h[1] = -0.4 + (-0.9900) = -1.3900$.\n5. Subtract: $h[0] - h[1] = 0.6411 - (-1.3900) = 2.0311 \\approx 2.03$.\n\n**Watch out.** Always evaluate $\\sin(3)$ and $\\cos(3)$ in **radians**, not degrees, and watch the double negative when subtracting a negative $h[1]$.",
+   "sol": "**Idea.** Sinusoidal positional encoding gives each token position a unique vector of sines (even indices) and cosines (odd indices) in radians, which is added element-wise to the word embedding vector $x$.\n\n**Steps.**\n1. We only need indices $0$ and $1$, both of which use pair index $i = 0$ with $\\text{pos} = 3$ and $d_{\\text{model}} = 4$.\n2. Compute the denominator for $i = 0$: $10000^{2(0)/4} = 10000^0 = 1$.\n3. Compute the first two positional encoding entries (in radians):\n   - $PE(3, 0) = \\sin(3 / 1) = \\sin(3) \\approx 0.1411$.\n   - $PE(3, 1) = \\cos(3 / 1) = \\cos(3) \\approx -0.9900$.\n4. Add them to the first two entries of $x = [0.5, -0.4, 0.3, -0.2]^T$:\n   - $h[0] = 0.5 + 0.1411 = 0.6411$.\n   - $h[1] = -0.4 + (-0.9900) = -1.3900$.\n5. Subtract: $h[0] - h[1] = 0.6411 - (-1.3900) = 2.0311 \\approx 2.03$.\n\n**Watch out.** Always evaluate $\\sin(3)$ and $\\cos(3)$ in **radians**, not degrees, and watch the double negative when subtracting a negative $h[1]$.",
    "tags": [
     "positional encoding",
     "sinusoidal",
@@ -13731,7 +13731,7 @@
    "top": "decoding",
    "fam": "top-k-by-hand",
    "w": 0.5,
-   "s": "If we use top-k sampling with k=2 at timestep 1, what is the normalized probability of selecting token “sky” at the timestep=1?",
+   "s": "If we use top-$k$ sampling with $k=2$ at timestep 1, what is the normalized probability of selecting token “sky” at the timestep=1?",
    "a": {
     "lo": 0.40499999999999997,
     "hi": 0.415,
@@ -13902,7 +13902,7 @@
    "top": "tokenizers",
    "fam": "unigram-best-split",
    "w": 0.5,
-   "s": "Given the input string:\n\n`peanutbutter`\n\nAnd the following vocabulary of subword tokens with their corresponding log-probabilities:\n\n| Subword | Log-Probability (base $e$) |\n| :--- | :---: |\n| `pea` | `-1.0` |\n| `nut` | `-0.8` |\n| `but` | `-1.2` |\n| `ter` | `-0.7` |\n| `butter` | `-1.0` |\n| `peanut` | `-0.5` |\n| `t` | `-2.0` |\n| `er` | `-1.5` |\n\nUsing the Viterbi algorithm (as used in the SentencePiece tokenizer), determine the most probable tokenization of the input string. The probability of a tokenized sequence is the sum of the log-probabilities of the selected subwords. Only subwords from the vocabulary may be used.",
+   "s": "Given the input string:\n\n`peanutbutter`\n\nAnd the following vocabulary of subword tokens with their corresponding log-probabilities:\n\n| Subword | Log-Probability (base $e$) |\n| :--- | :---: |\n| `pea` | $-1.0$ |\n| `nut` | $-0.8$ |\n| `but` | $-1.2$ |\n| `ter` | $-0.7$ |\n| `butter` | $-1.0$ |\n| `peanut` | $-0.5$ |\n| `t` | $-2.0$ |\n| `er` | $-1.5$ |\n\nUsing the Viterbi algorithm (as used in the SentencePiece tokenizer), determine the most probable tokenization of the input string. The probability of a tokenized sequence is the sum of the log-probabilities of the selected subwords. Only subwords from the vocabulary may be used.",
    "a": {
     "L": [
      "C"
@@ -13951,7 +13951,7 @@
    "top": "data",
    "fam": "scaling-and-repetition",
    "w": 0.5,
-   "s": "Suppose you are given 4x more compute budget to scale a Transformer-based language model. According to scaling laws, what is the **best way** to utilize this increased compute for optimal model performance?",
+   "s": "Suppose you are given $4\\times$ more compute budget to scale a Transformer-based language model. According to scaling laws, what is the **best way** to utilize this increased compute for optimal model performance?",
    "a": {
     "L": [
      "C"
@@ -13967,15 +13967,15 @@
    "o": [
     [
      "A",
-     "Increase the model size (number of parameters) by 4x and keep the dataset size and training steps the same."
+     "Increase the model size (number of parameters) by $4\\times$ and keep the dataset size and training steps the same."
     ],
     [
      "B",
-     "Train the same model on 4x more data for 4x more steps without changing the model size."
+     "Train the same model on $4\\times$ more data for $4\\times$ more steps without changing the model size."
     ],
     [
      "C",
-     "Increase the model size by approximately 2x and increase the amount of training data by approximately 2x."
+     "Increase the model size by approximately $2\\times$ and increase the amount of training data by approximately $2\\times$."
     ],
     [
      "D",
@@ -13983,9 +13983,9 @@
     ]
    ],
    "w8": {
-    "A": "Wrong. Scaling only parameters by 4x without adding training data leaves the larger model undertrained and compute-suboptimal.",
-    "B": "Wrong. Training a fixed-size model on 4x more data hits capacity limits and underperforms balanced scaling.",
-    "C": "Right. Since $C \\approx 6ND$ and Chinchilla scales $N$ and $D$ equally with $C^{0.5}$, 4x compute gives $\\sqrt{4} = 2\\times$ parameters and $2\\times$ data.",
+    "A": "Wrong. Scaling only parameters by $4\\times$ without adding training data leaves the larger model undertrained and compute-suboptimal.",
+    "B": "Wrong. Training a fixed-size model on $4\\times$ more data hits capacity limits and underperforms balanced scaling.",
+    "C": "Right. Since $C \\approx 6ND$ and Chinchilla scales $N$ and $D$ equally with $C^{0.5}$, $4\\times$ compute gives $\\sqrt{4} = 2\\times$ parameters and $2\\times$ data.",
     "D": "Wrong. Doubling $N$ and halving $D$ leaves compute at $2 \\times 0.5 = 1\\times$, wasting the extra budget and making the model severely undertrained."
    },
    "x": 1

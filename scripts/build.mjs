@@ -19,7 +19,7 @@ ${S('store.js')}${quiz ? S('katex/katex.min.js') + S('markdown-it.min.js') + S('
 const accepted = a => a.v !== undefined ? a.v : a.lo === a.hi ? a.lo : `${a.lo} to ${a.hi}`, used = new Set();
 function pyq(id) {
   const q = byId[id]; if (!q) throw Error('lesson uses unknown question ' + id); used.add(id); const g = q.g && B.groups[q.g], F = (f, a) => f ? `<figure><div class="paperfig"><img src="${f}" alt="${esc(a)}" loading="lazy"></div></figure>` : '';
-  return `<div class="panel" style="margin:0 0 20px"><div class="q-head"><b>From a real paper</b><span>${q.m} ${q.m === 1 ? 'mark' : 'marks'}</span><span class="sp"></span><span>${esc(P[q.p].label)}, Q${q.n}</span></div>${g ? `<div class="md">${R.block(g.s)}</div>${F(g.f, g.fa)}` : ''}<div class="md">${R.block(q.s)}</div>${F(q.f, q.fa)}${q.o ? `<ul style="list-style:none;padding:0">${q.o.map(o => `<li><b class="dim">${o[0]}</b>&nbsp; ${R.inline(o[1])}</li>`).join('')}</ul>` : ''}<details><summary class="btn">Show the worked answer</summary><div class="md" style="margin-top:16px"><p><b>Official answer:</b> ${q.t === 'txt' ? esc(q.a.T.join(' or ')) : q.t === 'num' ? accepted(q.a) : q.a.L.join(', ')}</p>${q.flag ? `<div class="note trap"><b>About this answer key</b><p>${R.inline(q.flag)}</p></div>` : ''}${R.block(q.sol)}</div></details></div>`;
+  return `<div class="panel" style="margin:0 0 20px"><div class="q-head"><b>From a real paper</b><span>${q.m} ${q.m === 1 ? 'mark' : 'marks'}</span><span class="sp"></span><span>${esc(P[q.p].label)}, Q${q.n}</span></div>${g ? `<div class="md">${R.block(g.s)}</div>${F(g.f, g.fa)}` : ''}<div class="md">${R.block(q.s)}</div>${F(q.f, q.fa)}${q.o ? `<ul style="list-style:none;padding:0">${q.o.map(o => `<li><b class="dim">${o[0]}</b>&nbsp; ${R.inline(o[1])}</li>`).join('')}</ul>` : ''}<details><summary class="btn">Show the worked answer</summary><div class="md" style="margin-top:16px"><p><b>Official answer:</b> ${q.t === 'txt' ? q.a.T.map(t => /[_^]/.test(t) ? `<code>${esc(t)}</code>` : esc(t)).join(' or ') : q.t === 'num' ? accepted(q.a) : q.a.L.join(', ')}</p>${q.flag ? `<div class="note trap"><b>About this answer key</b><p>${R.inline(q.flag)}</p></div>` : ''}${R.block(q.sol)}</div></details></div>`;
 }
 function lesson(src, where) {
   const heads = [], terms = [], hold = []; const keep = h => { hold.push(h); return `\n\n<div data-hold="${hold.length - 1}"></div>\n\n`; };
@@ -27,7 +27,7 @@ function lesson(src, where) {
   src = src.replace(/\{\{pyq:(\w+)\}\}/g, (_, id) => keep(pyq(id))).replace(/\{\{widget:(\w+)\}\}/g, (_, w) => keep(`<div class="widget" data-w="${w}"></div>`));
   const box = s => s.replace(/^:::(key|trap|pre|note) ?(.*)\n([\s\S]*?)^:::\s*$/gm, (_, k, t, b) => keep(`<div class="note ${k}">${t ? `<b>${R.inline(t)}</b>` : ''}${R.block(b, true)}</div>`));
   let html = R.block(box(src), true); for (let i = 0; i < 3; i++) html = html.replace(/<div data-hold="(\d+)"><\/div>/g, (_, k) => hold[+k]);
-  html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, t) => { const p = t.replace(/<annotation[\s\S]*?<\/annotation>|<[^>]+>/g, ''), id = slug(p); heads.push([id, p]); return `<h2 id="${id}">${t}</h2>`; });
+  html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, t) => { const p = t.replace(/<annotation[\s\S]*?<\/annotation>|<[^>]+>/g, ''), id = slug(p); heads.push([id, t]); return `<h2 id="${id}">${t}</h2>`; });
   if (/\{\{|:::/.test(html)) throw Error('unprocessed marker in ' + where); return { html, heads, terms };
 }
 const glossary = [];

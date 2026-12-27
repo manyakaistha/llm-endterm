@@ -34,8 +34,8 @@ BERT is an encoder-only model for understanding; GPT is a decoder-only model for
 | Attention | Bidirectional (left and right) | Causal (past and current only) |
 | Objective | MLM + NSP | CLM (next-token prediction) |
 | Tokenizer | WordPiece (`30,000`) | BPE (`40,478` in GPT-1) |
-| Positions | Learned (`T_max = 512`) | Learned (`512` GPT-1, `2048` GPT-3) |
-| Pair boundary | `[SEP]` + `E_A`, `E_B` | `Delim` (&#36;) in GPT-1 |
+| Positions | Learned ($T_{\text{max}} = 512$) | Learned (`512` GPT-1, `2048` GPT-3) |
+| Pair boundary | `[SEP]` + $E_A$, $E_B$ | `Delim` (&#36;) in GPT-1 |
 | Readout | First token `[CLS]` | Final token `<e>` |
 
 **Decoder block and GPT-3 facts.** A GPT block keeps only causal masked multi-head self-attention, a position-wise FFN, and Add & Norm around both (no cross-attention, no RNN). **GPT-3 (175B)** is decoder-only, uses learned absolute positions up to `2048`, and trains on a composite dataset (Common Crawl, WebText2, Books1, Books2, Wikipedia).
@@ -109,7 +109,7 @@ Every option on BERT inputs flips one rule from this table.
 | Corpus order | Contiguous documents | Shuffled sentences |
 | Boundaries | `[CLS]` start; `[SEP]` split/end | `[MASK]` between sentences |
 | Embeddings | `Token + Position + Segment` | No position for NSP |
-| Single sentence | All tokens get `E_A` | Disabled or split in half |
+| Single sentence | All tokens get $E_A$ | Disabled or split in half |
 | NSP `NotNext` | Random sentence (`50%`) | Preceding sentence (SOP) |
 
 At every position $i$, BERT sums three learned vectors of dimension $d_{\text{model}}$:
@@ -149,14 +149,14 @@ If a start token such as `<s>` is prepended before $T$ real tokens, there are $B
 
 The masked self-attention layer enforces left-to-right causality by adding a mask matrix $M$ to the scaled dot-product score matrix $A = QK^\top / \sqrt{d_k}$ **before** softmax, where $M_{i,j} = 0$ for $j \le i$ and $M_{i,j} = -\infty$ for $j > i$:
 
-$$Z = \text{softmax}(A + M)V$$
+$$Z = \operatorname{softmax}(A + M)V$$
 
 Since $e^{-\infty} = 0$, every future position $j > i$ receives exact attention weight $0$, and the remaining visible weights renormalize to sum to $1$.
 
 **Worked masking example.** At position $i = 2$ (0-indexed: positions `0, 1, 2` visible, position `3` in the future), suppose the raw attention scores are $[1.5, 0.5, 2.0, 4.0]$. Notice that future position `3` has the largest raw score.
 
 - **Without the mask:** $\exp([1.5, 0.5, 2.0, 4.0]) = [4.4817, 1.6487, 7.3891, 54.5982]$. Softmax gives position `3` a weight of $54.5982 / 68.1177 = 0.8015$ (massive future leak).
-- **With $M = [0, 0, 0, -\infty]$:** masked scores are $[1.5, 0.5, 2.0, -\infty]$. Exponentials are $[4.4817, 1.6487, 7.3891, 0]$, summing to $13.5195$.
+- **With** $M = [0, 0, 0, -\infty]$: masked scores are $[1.5, 0.5, 2.0, -\infty]$. Exponentials are $[4.4817, 1.6487, 7.3891, 0]$, summing to $13.5195$.
 - **Masked weights:** $[4.4817 / 13.5195,\; 1.6487 / 13.5195,\; 7.3891 / 13.5195,\; 0] = [0.3315, 0.1220, 0.5465, 0.0000]$, summing to $1.0000$.
 
 Masking is applied to the scores before softmax, never to the value vectors $V$. Causal masking also does **not** make training linear in sequence length: for $T = 6$, the lower triangle holds $T(T+1)/2 = 21$ entries out of $36$, so training remains quadratic, $O(T^2 d)$.
@@ -241,7 +241,7 @@ Once a backbone is pre-trained, exam questions test three separate choices: whet
 | Single-label ($K$ classes) | `[CLS] text [SEP]` | `[CLS]` | Softmax |
 | Multi-label ($K$ topics) | `[CLS] text [SEP]` | `[CLS]` | Sigmoid per label |
 | NER | `[CLS] text [SEP]` | Every $h_i$ | Softmax over BIO tags |
-| Multiple-Choice QA | `[CLS] Q [SEP] Choice_n [SEP]` | Each `[CLS]` | Logit + softmax |
+| Multiple-Choice QA | `[CLS]` $Q$ `[SEP]` $\text{Choice}_n$ `[SEP]` | Each `[CLS]` | Logit + softmax |
 | Entailment (GPT-1) | `<s>` Premise &#36; Hypothesis `<e>` | Final `<e>` | Softmax |
 
 - **Feature-based versus fine-tuning:** Feature-based **freezes** pretrained weights and trains only the head. Fine-tuning **updates** pretrained weights (plus head) via backpropagation.
@@ -295,7 +295,7 @@ Use this checklist to judge options describing zero-shot transfer:
 - **Tokenizers:** BERT = WordPiece (`30,000`), GPT = BPE, T5 = SentencePiece. Never swap them.
 - **Preprocessing:** Keep punctuation in BERT; lowercase text for uncased checkpoints.
 - **NSP negatives:** `50%` random corpus sentence (`NotNext`). Previous sentence is ALBERT's SOP.
-- **Special tokens:** `[SEP]` splits sentences (`[MASK]` is MLM only); single-sentence tasks use `E_A` everywhere.
+- **Special tokens:** `[SEP]` splits sentences (`[MASK]` is MLM only); single-sentence tasks use $E_A$ everywhere.
 - **Multi-label head:** Use sigmoid per label (binary cross-entropy), not softmax.
 - **Causal mask:** Adds $-\infty$ to scores before softmax (never to $V$); training stays $O(T^2 d)$, not linear.
 - **Teacher forcing:** True dataset past tokens in parallel during training (no larger teacher model, no future leak). Inference feeds back predictions and suffers exposure bias.
@@ -305,7 +305,7 @@ Use this checklist to judge options describing zero-shot transfer:
 ## Two-minute recap
 
 - **BERT vs GPT:** Encoder, bidirectional, MLM + NSP, WordPiece, `[CLS]` vs Decoder, causal, CLM (no cross-attention), BPE, final token `<e>`.
-- **BERT input:** `Token + Position + Segment` (`E_A` for single sentences), max `512`, contiguous documents, punctuation kept.
+- **BERT input:** `Token + Position + Segment` ($E_A$ for single sentences), max `512`, contiguous documents, punctuation kept.
 - **MLM/NSP:** `15%` chosen (`80%` `[MASK]`, `10%` random, `10%` unchanged); `50%` random `NotNext`.
 - **CLM targets:** No BOS means $B(T - 1)$ targets per batch.
 - **Training vs inference:** Teacher forcing runs in parallel with a causal mask; free-running inference hits exposure bias.
@@ -318,7 +318,7 @@ Use this checklist to judge options describing zero-shot transfer:
 - **GPT**: Decoder-only Transformer pre-trained with causal language modeling left to right.
 - **Masked Language Modeling (MLM)**: Predicts 15% selected tokens (80% `[MASK]`, 10% random, 10% unchanged) from both sides.
 - **Next Sentence Prediction (NSP)**: Binary task checking if sentence B follows A (`IsNext`) or is random (`NotNext`).
-- **Segment embedding**: Learned vector (`E_A` or `E_B`) identifying each token's sentence in BERT.
+- **Segment embedding**: Learned vector ($E_A$ or $E_B$) identifying each token's sentence in BERT.
 - **WordPiece**: BERT's 30,000-token subword tokenizer.
 - **Causal Language Modeling (CLM)**: Predicts each next token from only preceding tokens.
 - **Causal mask**: Lower-triangular $-\infty$ score mask applied before softmax to zero future weights.

@@ -45,7 +45,7 @@ A language model cannot read raw text. Input goes through **normalization** (suc
 <text x="642" y="59" text-anchor="middle" fill="#f2c57c" font-size="16" font-weight="600">Embed</text>
 <text x="642" y="80" text-anchor="middle" fill="#e9eef4" font-size="15">|V| x d</text>
 <text x="350" y="128" text-anchor="middle" fill="#b4c0cd" font-size="15">Larger |V| shrinks sequence length T, but grows the |V| x d table and output softmax.</text>
-</svg><figcaption>Pipeline from raw text to token embeddings. A fixed context window limits T, while |V| sets the embedding and softmax size.</figcaption></figure>
+</svg><figcaption>Pipeline from raw text to token embeddings. A fixed context window limits $T$, while $\lvert V \rvert$ sets the embedding and softmax size.</figcaption></figure>
 
 Think of tokens as reusable building blocks. You can cut text at three granularities:
 
@@ -128,8 +128,8 @@ $$\text{score}(a, b) = \frac{\text{freq}(a, b)}{\text{freq}(a) \times \text{freq
 Because the denominator multiplies $\text{freq}(a)$ and $\text{freq}(b)$, WordPiece prefers pairs whose pieces appear together often relative to how often they appear alone. If the problem omits the full corpus frequencies of $a$ or $b$, or if two candidates tie, you cannot pick a winner from pair counts alone.
 
 **Worked example (missing denominator counts).** Given `undo` (80) and `unpack` (4), compare `un + do` and `un + pack`. Using only those two words, `un`:84, `do`:80, `pack`:4:
-- `score(un, do)` $= 80 / (84 \times 80) = 1/84$.
-- `score(un, pack)` $= 4 / (84 \times 4) = 1/84$.
+- $\text{score}(\text{un}, \text{do}) = 80 / (84 \times 80) = 1/84$.
+- $\text{score}(\text{un}, \text{pack}) = 4 / (84 \times 4) = 1/84$.
 They tie. If `do` appears 400 more times elsewhere (480 total) and `pack` 6 more times (10 total), `un + pack` scores $4/(84\times10)\approx0.00476$ and beats `un + do` at $80/(84\times480)\approx0.00198$. Full counts are required.
 
 **Worked example (`walk/walker/talk/wall`).** Using the BPE-section counts (`w`:8, `a`:11, `l`:13, `k`:9, `</w>`:11, `e`:2, `r`:2, `t`:3):
@@ -200,12 +200,12 @@ Store the winning split point $s$ at each index $t$. When you reach $t = n$, bac
 | $\log P$ | $-0.4$ | $-0.5$ | $-1.2$ | $-1.1$ | $-0.6$ | $-0.7$ | $-1.0$ | $-0.5$ | $-0.5$ | $-1.4$ | $-2.4$ | $-3.1$ |
 
 Walk forward from $\text{best}[0] = 0.0$:
-- $t=1$ (`c`): `c` gives $0.0-0.4=-0.4$. `best[1]=-0.4` ($s=0$).
-- $t=2$ (`ca`): `ca` ($-1.2$) vs `best[1]+a` ($-0.9$). `best[2]=-0.9` ($s=1$).
-- $t=3$ (`car`): `car` ($-1.1$) vs `best[2]+r` ($-1.5$). `best[3]=-1.1` ($s=0$).
-- $t=4$ (`carp`): `carp` ($-2.4$) vs `best[3]+p` ($-1.8$). `best[4]=-1.8` ($s=3$).
-- $t=5$ (`carpe`): `best[4]+e` ($-2.3$). `best[5]=-2.3` ($s=4$).
-- $t=6$ (`carpet`): `carpet` ($-3.1$), `best[3]+pet` ($-2.1$), `best[4]+et` ($-3.2$), `best[5]+t` ($-2.8$).
+- $t=1$ (`c`): `c` gives $0.0-0.4=-0.4$. $\text{best}[1]=-0.4$ ($s=0$).
+- $t=2$ (`ca`): `ca` ($-1.2$) vs $\text{best}[1]+\text{a}$ ($-0.9$). $\text{best}[2]=-0.9$ ($s=1$).
+- $t=3$ (`car`): `car` ($-1.1$) vs $\text{best}[2]+\text{r}$ ($-1.5$). $\text{best}[3]=-1.1$ ($s=0$).
+- $t=4$ (`carp`): `carp` ($-2.4$) vs $\text{best}[3]+\text{p}$ ($-1.8$). $\text{best}[4]=-1.8$ ($s=3$).
+- $t=5$ (`carpe`): $\text{best}[4]+\text{e}$ ($-2.3$). $\text{best}[5]=-2.3$ ($s=4$).
+- $t=6$ (`carpet`): `carpet` ($-3.1$), $\text{best}[3]+\text{pet}$ ($-2.1$), $\text{best}[4]+\text{et}$ ($-3.2$), $\text{best}[5]+\text{t}$ ($-2.8$).
 
 The maximum is $-2.1$ from $s=3$. Backtrack $6\to3$ (`pet`), $3\to0$ (`car`): winning split `car,pet` ($e^{-2.1}\approx0.1225$), beating whole-word `carpet` ($-3.1$, $0.0450$).
 
@@ -252,7 +252,7 @@ The maximum is $-2.1$ from $s=3$. Backtrack $6\to3$ (`pet`), $3\to0$ (`car`): wi
 <text x="630" y="159" text-anchor="middle" fill="#e9eef4" font-size="15" font-weight="600">6</text>
 <text x="630" y="192" text-anchor="middle" fill="#86c5ff" font-size="15" font-weight="600">-2.1</text>
 <text x="350" y="280" text-anchor="middle" fill="#b4c0cd" font-size="15">Numbers below each node show best[t]. Backtrack from 6 to 3 to 0 for [car, pet].</text>
-</svg><figcaption>Selected edges for the Viterbi prefix graph on "carpet". Solid blue arcs form the winning path with total log-probability -2.1.</figcaption></figure>
+</svg><figcaption>Selected edges for the Viterbi prefix graph on "carpet". Solid blue arcs form the winning path with total log-probability $-2.1$.</figcaption></figure>
 
 ### When a question gives raw counts instead of logs
 
@@ -278,10 +278,10 @@ For example, from `"he is at home"` ($4$ whole words plus $10$ characters, $N = 
 - **Using BPE's rule for WordPiece.** Wrong: picking `un + play` because $100>3$. Right: divide by $\text{freq}(a)\times\text{freq}(b)$; pick "insufficient information" if full counts are missing or tied.
 - **Choosing the most negative log-prob.** Wrong: $-3.1$ beats $-2.1$. Right: $-2.1>-3.1$.
 - **Splitting `</w>` into four tokens.** Wrong: counting `<`, `/`, `w`, `>`. Right: `</w>` is $1$ atomic token.
-- **Subtracting $2f$ per BPE merge.** Wrong: $59-22=37$. Right: $59-11=48$.
-- **Deleting merged constituents from $V$.** Wrong: shrinking $V$ after merging. Right: $|V_M|=|V_0|+M$.
+- **Subtracting** $2f$ **per BPE merge.** Wrong: $59-22=37$. Right: $59-11=48$.
+- **Deleting merged constituents from** $V$. Wrong: shrinking $V$ after merging. Right: $|V_M|=|V_0|+M$.
 - **Skipping normalization in BPE inference.** Wrong: turning `S` and `T` into `<unk>` when text is normalized. Right: lowercase first.
-- **Confusing $|V|$ with $T$ or $d$.** Wrong: thinking bigger $|V|$ raises $T$ or widens embeddings. Right: $T$ and $d$ are fixed; bigger $|V|$ cuts tokens per sentence and grows the $|V|\times d$ table and softmax.
+- **Confusing** $|V|$ **with** $T$ **or** $d$. Wrong: thinking bigger $|V|$ raises $T$ or widens embeddings. Right: $T$ and $d$ are fixed; bigger $|V|$ cuts tokens per sentence and grows the $|V|\times d$ table and softmax.
 - **Ignoring word frequencies.** Wrong: counting each word once. Right: weight by corpus frequency.
 
 ## Two-minute recap
